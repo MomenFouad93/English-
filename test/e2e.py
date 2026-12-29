@@ -52,8 +52,8 @@ with sync_playwright() as p:
     ok('check finishes','from memory' in g.inner_text('#ck')); A('text=Done')
     # drill with speech recognition
     A('#nav [data-v=speak]'); shot('speak',True); A('[data-v=drill]'); g.wait_for_selector('[data-b=mic]'); shot('drill')
-    g.evaluate('window.__say=()=>document.querySelector(".sign .big").textContent.split(" ").slice(0,-1).join(" ")+" banana"'); A('[data-b=mic]'); g.wait_for_selector('.words',timeout=9000); shot('drill-miss'); ok('missed word shown',g.locator('.words .n').count()>=1)
-    g.evaluate('window.__say=()=>document.querySelector(".sign .big").textContent'); A('[data-b=mic2]'); g.wait_for_selector('[data-b=good]',timeout=9000); ok('clear shown','Clear' in g.inner_text('#dr')); A('[data-b=good]'); ok('sentence next',g.locator('.sign .big').inner_text().count(' ')>4)
+    g.evaluate('window.__say=()=>(document.querySelector(".sign .big")||{textContent:""}).textContent.split(" ").slice(0,-1).join(" ")+" banana"'); A('[data-b=mic]'); g.wait_for_selector('.words',timeout=9000); shot('drill-miss'); ok('missed word shown',g.locator('.words .n').count()>=1)
+    g.evaluate('window.__say=()=>(document.querySelector(".sign .big")||{textContent:""}).textContent'); A('[data-b=mic2]'); g.wait_for_selector('[data-b=good]',timeout=9000); ok('clear shown','Clear' in g.inner_text('#dr')); A('[data-b=good]'); ok('sentence next',g.locator('.sign .big').inner_text().count(' ')>4)
     A('[data-b2=auto]'); time.sleep(14); prog=g.evaluate('document.querySelector(".meter i").style.width'); ok('hands-free moves on',prog not in('0%','6.25%'),prog); 
     if g.locator('[data-b2=auto]').count(): g.evaluate('document.querySelector("[data-b2=auto]").click()')
     # silent recogniser
