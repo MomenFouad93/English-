@@ -1,6 +1,6 @@
-24070 clips, 310 to record
-total MB 399.940704 minutes 1110.9464
-suspicious 555
+24070 clips, 2 to record
+total MB 399.94632 minutes 1110.962
+suspicious 554
 (0.0, 'acc-a24.o0', 'Thirteen, thirteen.', '13 13')
 (0.0, 'acc-a24.o0@af', 'Thirteen, thirteen.', '13. 13.')
 (0.0, 'acc-a24.o0@bf', 'Thirteen, thirteen.', '13, 13')
@@ -58,6 +58,6 @@ suspicious 555
 (0.364, 'acc-a24.b20@af', 'or fifty.', 'or 50.')
 (0.364, 'acc-a24.b20@bf', 'or fifty.', 'or 50.')
 (0.364, 'acc-a24.b20@bm', 'or fifty.', 'Or 50.')
-(0.375, 'rdk-work-5-1.q', 'إزاي تقول: يلا نكمّل؟', 'الزيت قلت يلااااااااااااااااااااااا')
 (0.421, 'acc-a1.b10@bm', 'spare parts.', 'Spam Ponce.')
 (0.421, 'acc-a19.o2@bm', 'Third, third.', '3rd, 3rding.')
+(0.421, 'rd-biz-2.19', 'Forty-five days.', '45 days')
