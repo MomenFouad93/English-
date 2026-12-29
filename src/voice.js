@@ -44,7 +44,7 @@ function measure(x,sr){
   x=to16k(x,sr);const e=levels(x),sp=spans(e);if(!sp.length)return null;
   const f=pitch(x,x.length>SR*12?2:1),a=sp[0][0],b=sp[sp.length-1][1],gaps=[];
   for(let i=1;i<sp.length;i++){const g=(sp[i][0]-sp[i-1][1])/100;if(g>=.25)gaps.push(g)}
-  const talk=sp.reduce((t,q)=>t+q[1]-q[0],0)/100,span=(b-a)/100,syl=syllables(e,f,sp);
+  const talk=sp.reduce((t,q)=>t+q[1]-q[0],0)/100,span=(b-a)/100,syl=syllables(e,f,sp);if(!syl)return null; // noise, no voice
   return {start:a/100,span,talk,syl,rate:syl/span,art:syl/talk,pauses:gaps.filter(g=>g>=.4).length,longest:gaps.length?Math.max(...gaps):0,quiet:1-Math.min(1,(span-gaps.reduce((t,g)=>t+g,0))/span)};
 }
 /* 20 log bands per frame, for lining two recordings up */
@@ -76,7 +76,7 @@ function match(mx,msr,ux,usr){
   // timing: how evenly your time follows the model's, in 0.2 s pieces
   const dev=[];const H=20,rt=m/n;for(let k=0;k+H<n;k+=10)dev.push(Math.abs(Math.log(Math.max(.08,(map[k+H]-map[k])/H)/rt)));const tim=dev.length?dev.reduce((a,b)=>a+b,0)/dev.length:0;
   const pu=lu?em.map((_,k)=>lu[Math.min(m-1,Math.round(map[k]))]):null,sd=a=>{let q=0,s=0;a.forEach(v=>q+=v/a.length);a.forEach(v=>s+=(v-q)**2/a.length);return Math.sqrt(s)};
-  const gu=measure(ux,usr),gm=measure(mx,msr);
+  const gu=measure(ux,usr),gm=measure(mx,msr);if(!gu||!gm)return null;
   return {speed:m/n,same:cost/len,energy:corr(em,eu2),timing:tim,tune:lm&&pu?corr(lm,pu):null,range:lm&&lu?sd(lu)/Math.max(.3,sd(lm)):null,extra:Math.max(0,gu.pauses-gm.pauses),longest:gu.longest,start:gu.start,
     model:{e:em,p:lm,n},you:{e:eu,p:lu,n:m}};
 }

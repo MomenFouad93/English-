@@ -24,7 +24,7 @@ with sync_playwright() as p:
     A('.say >> nth=0'); A('[data-a=lesson]'); g.wait_for_function('__sa.D&&__sa.D.P'); time.sleep(2); ok('lesson plays',g.evaluate('__sa.D.P.playing()')); shot('c-drive')
     g.evaluate('()=>{const D=__sa.D,k=D.line.findIndex(s=>s.turn&&s.show.arb);D.P.seek(D.line[k].t0+.2)}'); time.sleep(.5); shot('c-drive-ar'); ok('Arabic prompt on your turn','Say it in English' in g.inner_text('#dstate'))
     g.evaluate('()=>{const D=__sa.D,k=D.line.findIndex(s=>s.open&&s.show.sub);D.P.seek(D.line[k].t0+.2)}'); time.sleep(.5); shot('c-drive-free')
-    g.evaluate('()=>{const D=__sa.D,u=D.pl.units.find(x=>x.les);for(let i=0;i<25;i++)D.said.add(i);D.P.seek(D.line.find(s=>s.u===u.i).t0)}'); g.wait_for_function('!__sa.D',timeout=60000); time.sleep(.3); ok('lesson done',"l1-1" in g.evaluate('Object.keys(__sa.S.course.done)') and 'Lesson done' in g.inner_text('#app')); shot('c-after')
+    g.evaluate('()=>{const D=__sa.D,P=D.line.map((s,k)=>[s,k]).filter(([s])=>D.pl.units[s.u].part==="l1-1");P.slice(0,P.length*.8|0).forEach(([s,k])=>s.turn&&D.said.add(k));D.P.seek(D.line[P[P.length-1][1]].t0-3)}'); g.wait_for_function('!__sa.D',timeout=60000); time.sleep(.3); ok('lesson done',"l1-1" in g.evaluate('Object.keys(__sa.S.course.done)') and 'Lesson done' in g.inner_text('#app')); shot('c-after')
     A('#nav [data-v=today]'); ok('next lesson is 2','lesson 2' in g.inner_text('.sign'))
     # from Arabic
     A('#nav [data-v=course]'); A('[data-v=lesson]'); A('[data-v=fromar]'); shot('c-fromar'); g.evaluate("window.__say=()=>'I am in charge of bananas'")

@@ -33,9 +33,9 @@ function planner(dur,o){
   const steps=[],G=GAPS[o.gap]||1.35;let t=0,u=-1,cell=0;
   const units=[];
   const push=s=>{s.u=u;s.cell=cell;s.t0=t;t+=s.d;s.t1=t;steps.push(s)};
-  const P={
+  const P={part:'',
     get t(){return t},steps,units,
-    unit(kind,item,label){u++;cell++;units.push({kind,item,label,t0:t,i:u})},
+    unit(kind,item,label){u++;cell++;units.push({kind,item,label,t0:t,i:u,part:P.part})},
     clip(id,show){push({k:'clip',id,d:dur(id),show})},
     rest(d){push({k:'gap',d})},
     open(sec,show){push({k:'gap',turn:true,open:true,d:sec,show});cell++},
@@ -86,7 +86,7 @@ function dialogue(P,d,call){
 function lesson(P,L,shuf){
   const c='crs-'+L.id,A=t=>({big:t,arb:1}),each=(k,list)=>list.forEach((t,i)=>{P.clip(c+k+i,A(t));P.rest(.4)}),it=n=>c+'-d'+n;
   const U=(kind,item)=>P.unit(kind,item||null,L.title);
-  U('teach');P.clip(c+'.i0',A(L.intro[0]));P.rest(.4);L.intro.slice(1).forEach((t,i)=>{P.clip(c+'.i'+(i+1),A(t));P.rest(.4)});
+  P.part=L.id;U('teach');P.clip(c+'.i0',A(L.intro[0]));P.rest(.4);L.intro.slice(1).forEach((t,i)=>{P.clip(c+'.i'+(i+1),A(t));P.rest(.4)});
   U('teach');P.clip(c+'.wa',A(L.warm.ar));P.rest(.3);P.clip(c+'.we',{big:L.warm.en});P.open(L.warm.sec,{big:L.warm.en});P.clip('tch.good',A('حلو أوي'));P.rest(.5);
   L.teach.forEach((t,k)=>{
     const p={big:t.p};U('teach');P.clip(c+'.p'+k,p);P.rest(.5);t.ex.forEach((x,i)=>{P.clip(c+'.x'+k+i,A(x));P.rest(.35)});
@@ -109,17 +109,17 @@ function lesson(P,L,shuf){
   U('teach');L.free.ar.forEach((t,i)=>{P.clip(c+'.f'+i,A(t));P.rest(.3)});P.clip(c+'.fe',f);P.open(Math.round(L.free.sec*1.4),f);P.clip('tch.stop',A('تمام'));P.rest(.4);
   U('teach');P.clip('tch.model',A('اسمع طريقة ممكن تتقال بيها'));P.rest(.3);L.free.model.forEach((t,i)=>{P.clip(c+'.m'+i,{big:t});P.turn(c+'.m'+i,{big:t})});
   U('teach');P.clip('tch.free2',A('قولها تاني أسرع'));P.open(L.free.sec,f);P.clip('tch.stop',A('تمام'));P.rest(.4);
-  U('teach');P.units[P.units.length-1].les=L.id;L.end.forEach((t,i)=>{P.clip(c+'.e'+i,A(t));P.rest(.4)});P.rest(.4);
+  U('teach');L.end.forEach((t,i)=>{P.clip(c+'.e'+i,A(t));P.rest(.4)});P.rest(.4);P.part='';
 }
 /* One accent workout: physical cue in Arabic, words, sentences built from the end, then slow, normal and fast. */
 function accent(P,U){
   const c='acc-'+U.id,A=t=>({big:t,arb:1}),ar=(k,l)=>l.forEach((t,i)=>{P.clip(c+'.'+k+i,A(t));P.rest(.4)}),N=()=>P.unit('teach',null,U.title);
-  N();P.clip('tch.acc',A('تمرين أكسنت'));P.rest(.3);ar('w',U.why);ar('h',U.how);
+  P.part='acc:'+U.id;N();P.clip('tch.acc',A('تمرين أكسنت'));P.rest(.3);ar('w',U.why);ar('h',U.how);
   N();P.clip('tch.accwords',A('كلمات'));P.rest(.4);U.words.forEach((w,i)=>{const x={big:U.mark[i]};for(let r=0;r<1;r++){P.clip(c+'.o'+i,x);P.turn(c+'.o'+i,x)}});
   U.build.forEach((b,i)=>{N();if(!i){P.clip('tch.accbuild',A('من الآخر للأول'));P.rest(.4)}b.forEach((t,j)=>{const x={big:t};P.clip(c+'.b'+i+j,x);P.turn(c+'.b'+i+j,x)})});
   U.lines.forEach((l,i)=>{N();if(!i){P.clip('tch.acclines',A('بالراحة، عادي، سريع'));P.rest(.4)}const x={big:l.m};for(const k of ['s','l','f']){P.clip(c+'.'+k+i,x);P.turn(c+'.'+k+i,x)}});
   N();P.clip('tch.acctest',A('قولها مع الصوت'));P.rest(.4);const x={big:U.test.m};P.clip(c+'.lz',x);P.turn(c+'.lz',x);for(const k of ['s','l','f']){P.clip(c+'.'+k+'z',{big:U.test.m,with:1});P.rest(.9)}
-  N();P.units[P.units.length-1].acc=U.id;ar('t',U.tip);
+  N();ar('t',U.tip);P.part='';
 }
 const speakSec=steps=>steps.reduce((a,s)=>a+(s.turn?s.d:0),0);
 /* graduated recall: a new phrase comes back after about 30 s, 2 min, 5 min, 10 min */

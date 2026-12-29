@@ -13,7 +13,7 @@ const DEF={v:1,items:{},own:[],days:{},check:[],dlg:0,seen:false,
 let demo=false,S=load();
 function sound(o){const O=x=>x&&typeof x==='object'&&!Array.isArray(x),N=x=>typeof x==='number'&&isFinite(x);
   return O(o)&&o.v===1&&O(o.items)&&Object.values(o.items).every(m=>O(m)&&N(m.l)&&m.l>=0&&m.l<=7&&N(m.due))&&Array.isArray(o.own)&&o.own.every(x=>O(x)&&typeof x.p==='string'&&/^own-[a-z0-9]+$/.test(x.id))
-    &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.course==null||(O(o.course)&&O(o.course.done)&&O(o.course.exam)&&N(o.course.from)))&&(o.acc==null||(O(o.acc)&&O(o.acc.done)&&O(o.acc.best)))&&(o.flu==null||(Array.isArray(o.flu)&&o.flu.every(O)))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
+    &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.course==null||(O(o.course)&&O(o.course.done)&&O(o.course.exam)&&N(o.course.from)))&&(o.acc==null||(O(o.acc)&&O(o.acc.done)&&O(o.acc.best)))&&(o.flu==null||(Array.isArray(o.flu)&&o.flu.every(f=>O(f)&&N(f.t)&&(f.k==='fast'?N(f.start):N(f.rate)&&N(f.longest)&&N(f.ppm)))))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
 function load(){let s;try{s=JSON.parse(localStorage.getItem('sa1')||'null')}catch(e){}if(s&&!sound(s))s=null;
   s=Object.assign(JSON.parse(JSON.stringify(DEF)),s||{});s.set=Object.assign({},DEF.set,s.set);if(!s.course){s.course={done:{},exam:{},from:1};s.set.mode='course'}if(!s.acc)s.acc={done:{},best:{}};if(!Array.isArray(s.flu))s.flu=[];if(s.set.mode==='recall')s.set.mode='mixed';return s}
 function save(){if(demo)return;try{localStorage.setItem('sa1',JSON.stringify(S))}catch(e){toast('Your progress could not be saved. Free some space on the phone.')}}
@@ -112,7 +112,7 @@ async function startDrive(pl,opt={}){
   if(D)return;hush();
   const st=S.set,live=pl.steps.some(s=>s.k==='clip'&&!hasClip(s.id));
   if(!pl.units.some(u=>u.kind!=='coach')){toast(st.mode==='own'?'Add your own phrases first, in Words.':'Nothing to play yet. Choose more topics in Words.');return}
-  D={pl,live,on:false,t:0,i:-1,asked:new Set,heard:{},said:new Set,ended(){if(D&&D.P)finish(true)},opt,tick:0,wall:0};
+  D={pl,live,on:false,t:0,i:-1,asked:new Set,heard:{},said:new Set,pt:null,ended(){if(D&&D.P)finish(true)},opt,tick:0};
   const me=D;
   // iPhone only allows sound that starts inside the tap, so unlock the player now with a moment of silence
   player.loop=true;setSrc([silent(20)]);player.play().catch(()=>{});
@@ -159,19 +159,19 @@ function session(){
   set('previoustrack',cmd.again);set('nexttrack',cmd.next);['seekbackward','seekforward','seekto'].forEach(a=>set(a,null));
 }
 function meta(s){if(!('mediaSession' in navigator)||!window.MediaMetadata)return;
-  try{navigator.mediaSession.metadata=new MediaMetadata({title:s.turn?(s.show&&s.show.arb?s.show.big:'Your turn'):(s.show?s.show.big:'Say Again'),artist:D.pl.units[s.u].label,album:'Say Again',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
+  try{navigator.mediaSession.metadata=new MediaMetadata({title:s.turn?(s.show&&s.show.arb?s.show.big:'Your turn'):(s.show?s.show.big.replace(/_/g,' '):'Say Again'),artist:D.pl.units[s.u].label,album:'Say Again',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}}
 player.addEventListener('timeupdate',()=>{if(D&&D.P&&!D.live)follow()});
 player.addEventListener('play',()=>{if(D)paint()});player.addEventListener('pause',()=>{if(D)paint()});
 function follow(){ // runs with the screen locked too, because it hangs on timeupdate
-  const t=D.P.time(),i=E.at(D.line,t),now=Date.now();
-  if(D.P.playing()){if(D.wall){const w=Math.min(5,(now-D.wall)/1000);day().min+=w/60;D.tick+=w;if(D.tick>15){D.tick=0;save()}}D.wall=now}else D.wall=0;
+  const t=D.P.time(),i=E.at(D.line,t);
+  if(D.i>=0&&D.pt!=null&&t>D.pt){const w=(t-D.pt)/D.P.rate;day().min+=w/60;D.tick+=w;if(D.tick>15){D.tick=0;save()}}D.pt=t;
   if(i===D.i)return;
   // a seek sets D.i to -1, so everything between the last index and this one was really heard, even when a locked phone reports time rarely
   if(D.i>=0&&i>D.i){
     for(let k=D.i;k<i;k++)if(D.line[k].turn&&!D.said.has(k)){D.said.add(k);const y=day();y.say++;y.spk=(y.spk||0)+D.line[k].d/60}
     for(let u=D.line[D.i].u;u<D.line[i].u;u++){const it=D.pl.units[u].item;if(it)D.heard[it]=(D.heard[it]||0)+1}
   }
-  D.i=i;const s=D.line[i];if(D.pl.units[s.u].les)D.les=D.pl.units[s.u].les;if(D.pl.units[s.u].acc)(D.acc=D.acc||[]).push(D.pl.units[s.u].acc);
+  D.i=i;const s=D.line[i];
   meta(s);paint();
 }
 function drawDrive(msg){
@@ -207,11 +207,15 @@ function closeDrive(){drv.hidden=true;app.inert=nav.inert=false;drv.innerHTML=''
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=null;['play','pause','previoustrack','nexttrack'].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch(e){}}}
 function finish(done){
   if(!D)return;const d=D;if(d.P){const u=d.line[Math.max(0,d.i)];if(done&&u){const it=d.pl.units[u.u].item;if(it)d.heard[it]=(d.heard[it]||0)+1}}
+  if(done&&d.P&&d.i>=0)for(let k=d.i;k<d.line.length;k++)if(d.line[k].turn)d.said.add(k);
   D=null;clearTimeout(d.raf);quiet();if(d.P)d.P.stop();closeDrive();
   const ids=Object.keys(d.heard);ids.forEach(id=>{const f=!mem(id)||!mem(id).l;if(f)day().fresh++;S.items[id]=E.driveMark(mem(id),d.asked.has(id));if(!S.check.includes(id))S.check.push(id)});
-  if(d.les&&d.said.size<20){d.les=null;toast('You skipped most of this lesson, so it is not marked as done.')}
+  // a lesson or workout counts when you spoke in at least 60 percent of its gaps
+  const all={},did={};if(d.line)d.line.forEach((x,k)=>{const q=d.pl.units[x.u].part;if(q&&x.turn){all[q]=(all[q]||0)+1;if(d.said.has(k))did[q]=(did[q]||0)+1}});
+  const parts=Object.keys(all).filter(q=>(did[q]||0)>=all[q]*.6);d.les=parts.find(q=>!q.startsWith('acc:'))||null;d.acc=parts.filter(q=>q.startsWith('acc:')).map(q=>q.slice(4));
+  if(done&&!d.les&&Object.keys(all).some(q=>!q.startsWith('acc:')))toast('You skipped much of this lesson, so it is not marked as done.');
   if(d.les)S.course.done[d.les]=S.course.done[d.les]||Date.now();
-  if(d.acc&&d.said.size>=15*new Set(d.acc).size)d.acc.forEach(a=>S.acc.done[a]=S.acc.done[a]||Date.now());
+  d.acc.forEach(a=>S.acc.done[a]=S.acc.done[a]||Date.now());
   S.check=S.check.slice(-40);if(d.pl.units.some(u=>u.kind==='talk')&&done)S.dlg++;
   save();
   if(d.opt.back)go(...d.opt.back);else go('after',{n:ids.length,said:d.said.size,les:d.les||null,spk:Math.round([...d.said].reduce((a,k)=>a+d.line[k].d,0)/60)});
@@ -311,9 +315,9 @@ today(){
   ${link('Fast answers','Answer before you have time to translate. It times you.','data-a="go" data-v="fast"',ico.game)}
   ${link('Play a quick game','One minute, against the clock.','data-a="go" data-v="speak"',ico.game)}
   ${link('How it works','The method, the car buttons, the microphone.','data-a="go" data-v="help"',ico.ear)}</div>`},
-after(x){return `<h1>${x&&x.les?'Lesson done':x&&x.said?`You spoke ${x.said} times`:'Drive ended'}</h1>${x&&x.les?`<p>${h(LES[x.les].title)}. You spoke for about ${Math.max(1,x.spk)} ${x.spk>1?'minutes':'minute'}, ${x.said} times.</p>`:''}<p class="soft">${x&&x.n?`${x.n} phrases heard. Can you still say them without help?`:'Too short to count any phrase. Start again whenever you like.'}</p>
+after(x){return `<h1>${x&&x.les?'Lesson done':x&&x.said?`You spoke ${x.said} times`:'Drive ended'}</h1>${x&&x.les?`<p>${h(LES[x.les].title)}. You spoke for about ${Math.max(1,x.spk)} ${x.spk>1?'minutes':'minute'}, ${x.said} times.</p>`:''}<p class="soft">${x&&x.n?`${x.n} phrases heard. Can you still say them without help?`:x&&x.said>9?'Now use one of those sentences today, out loud.':'Too short to count. Start again whenever you like.'}</p>
   <div class="row mt">${S.check.length?`<button class="btn yes" data-a="go" data-v="check" data-x="drive">Check them now</button>`:''}<button class="btn" data-a="go" data-v="today">Later</button></div>
-  <div class="note mt">Still driving? Leave this for later. It waits for you on the Today page.</div>`},
+  <div class="note mt" ${S.check.length?'':'hidden'}>Still driving? Leave this for later. It waits for you on the Today page.</div>`},
 course(){const u=nextUp();if(!LV.length)return '<h1>Course</h1><p>The lessons are not ready yet.</p>';
   return `<h1>Course</h1><p class="soft">Eight levels, five lessons each. Every level ends with a spoken exam and a video of you.</p>
   ${u?`<section class="sign"><div><p style="margin:0 0 4px">${u.all?'All levels passed':`Level ${u.v.n}, ${u.les?`lesson ${u.les.no} of 5`:'exam'}`}</p><p class="big">${h(u.les?u.les.title:u.v.title)}</p>${ar(u.les?u.les.ar:u.v.ar)}<button class="btn paint wide mt" data-a="go" data-v="${u.les?'lesson':'exam'}" data-x="${u.les?u.les.id:u.v.n}">${u.les?'Open the lesson':'Open the exam'}</button></div></section>`:''}
@@ -341,7 +345,7 @@ unit(id){const u=unit(id),pl=unitPlan(u),c='acc-'+id;return `${back('Accent prog
   ${u.why.concat(u.how).map(t=>`<p class="ar" lang="ar" dir="rtl">${h(t)}</p>`).join('')}
   <button class="btn yes wide" style="min-height:64px;font-size:20px" data-a="workout" data-x="${id}">${ico.play}Start the workout, ${Math.round(pl.dur/60)} min</button>
   <button class="btn wide mt" data-a="go" data-v="match" data-x="${id}">${ico.mic}Match the voice and get measured</button>
-  <h2>Words</h2><div class="opts" style="grid-template-columns:1fr 1fr">${u.words.map((w,i)=>`<button class="opt" data-a="say" data-x="${c}.o${i}">${stress(u.mark[i])}</button>`).join('')}</div>
+  <h2>Words</h2><div class="opts" style="grid-template-columns:1fr 1fr">${u.words.map((w,i)=>`<button class="opt" data-a="say" data-x="${c}.o${i}">${wordMark(u,u.mark[i])}</button>`).join('')}</div>
   <h2>Sentences</h2><p class="soft small">Big letters are the beats. Everything between them is quick.</p><div class="list">${u.lines.concat(u.test).map((l,i)=>`<button class="say" data-a="say" data-x="${c}.l${i===6?'z':i}"><span class="beat">${stress(l.m)}</span></button>`).join('')}</div>
   <div class="note ar" lang="ar" dir="rtl" style="border-left:0;border-right:6px solid var(--lane)">${u.tip.map(h).join(' ')}</div>`},
 match(id){return `${back('Workout','unit',id)}<div id="mt"></div>`},
@@ -514,6 +518,7 @@ after.videos=async()=>{const e=$('#vl'),urls=[];onLeave(()=>urls.forEach(u=>URL.
 
 /* ---------- accent and speed, measured on the phone ---------- */
 const stress=m=>h(m).split(/([A-Z][A-Z']+|\b[A-Z]\b(?!'))/).map((t,i)=>i%2&&t!=='I'||i%2&&t.length>1?`<b>${t}</b>`:t).join('').replace(/_/g,'<i class="tie"></i>');
+const LET=['a3','a17','a18','a19','a20','a21','a22','a23'],wordMark=(u,m)=>LET.includes(u.id)?h(m).replace(/[A-Z]+/g,'<b>$&</b>'):stress(m);
 let cap=null;
 const OAC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
 async function decode(buf){if(!OAC)return null;const c=new OAC(1,16000,16000);return new Promise(res=>{const ok=b=>res(b.getChannelData(0)),no=()=>res(null);try{const p=c.decodeAudioData(buf,ok,no);if(p&&p.then)p.then(ok,no)}catch(e){no()}})}
@@ -522,12 +527,13 @@ async function clipPcm(id){try{await getPack(DATA.idx[id][0])}catch(e){return nu
 async function take({max=20,auto=true,live}={}){
   if(cap)return null;if(!navigator.mediaDevices||!window.MediaRecorder){toast('This browser cannot record. Open the app in Safari or Chrome.');return null}
   const me=cap={off:false,stop(){this.end=true},cancel(){this.off=this.end=true}};let st;
-  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:true}})}catch(e){cap=null;toast('The microphone is blocked. Allow it in your browser settings for this page.');return null}
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}catch(e){cap=null;toast('The microphone is blocked. Allow it in your browser settings for this page.');return null}
   const kill=()=>st.getTracks().forEach(t=>t.stop());if(me.off){kill();cap=null;return null}
   const b=[];let mr,ctx=null,an=null,d=null;try{mr=new MediaRecorder(st)}catch(e){kill();cap=null;return null}
   mr.ondataavailable=e=>{if(e.data.size)b.push(e.data)};const done=new Promise(r=>mr.onstop=r);
   try{ctx=new (window.AudioContext||window.webkitAudioContext)();ctx.resume&&ctx.resume();an=ctx.createAnalyser();an.fftSize=1024;ctx.createMediaStreamSource(st).connect(an);d=new Float32Array(1024)}catch(e){an=null}
-  mr.start();const t0=performance.now();let floor=1,talk=0,hush0=0,last=t0;if(live)live('on');
+  try{await new Promise((r,no)=>{mr.onstart=r;setTimeout(r,500);try{mr.start()}catch(e){no(e)}})}catch(e){kill();if(ctx)try{ctx.close()}catch(x){}cap=null;toast('The recorder did not start. Close other apps that use the microphone and try again.');return null}
+  const t0=performance.now();let floor=1,talk=0,hush0=0,last=t0;if(live)live('on');
   while(!me.end){await wait(40);const t=performance.now(),dt=t-last;last=t;if(t-t0>max*1000)break;
     if(an&&ctx.state==='running'){an.getFloatTimeDomainData(d);let q=0;for(const v of d)q+=v*v;q=Math.sqrt(q/1024);if(q>0)floor=Math.min(floor*1.002,Math.max(q,.0008));const on=q>Math.max(floor*3.5,.008);if(live)live('level',Math.min(1,q*9));if(on){talk+=dt;hush0=0}else hush0+=dt;if(auto&&talk>300&&hush0>1100)break;if(auto&&talk<150&&t-t0>8000)break}}
   if(mr.state!=='inactive')mr.stop();await done;kill();if(ctx)try{ctx.close()}catch(e){}cap=null;if(me.off)return null;
@@ -540,37 +546,37 @@ function advise(o,g){if(o.extra>=1)return `You stopped ${o.extra===1?'once':o.ex
 function lanes(o){const W=360,H=54,sc=W/Math.max(o.model.n,o.you.n),row=(q,y,c)=>{const e=q.e,mx=Math.max(...e),k=Math.max(1,Math.floor(e.length/150));let p=`M0 ${y+H}`;for(let i=0;i<e.length;i+=k)p+=`L${(i*sc).toFixed(1)} ${(y+H-Math.max(0,1+(e[i]-mx)/34)*H*.62).toFixed(1)}`;p+=`L${(e.length*sc).toFixed(1)} ${y+H}Z`;let l='';if(q.p){for(let i=0;i<q.p.length;i+=k)l+=`${i?'L':'M'}${(i*sc).toFixed(1)} ${(y+18-Math.max(-7,Math.min(7,q.p[i]))*2).toFixed(1)}`}return `<path d="${p}" fill="${c}"/>${l?`<path d="${l}" fill="none" stroke="#1C2126" stroke-width="2.4"/>`:''}`};
   return `<svg class="lanes" viewBox="0 0 ${W} 146" role="img" aria-label="Loudness and tune of the voice above, yours below"><text x="0" y="11">The voice</text>${row(o.model,14,'#7FA6DB')}<text x="0" y="87">You</text>${row(o.you,90,'#7CC5A0')}</svg>`}
 after.match=id=>{
-  const u=unit(id),c='acc-'+id,box=$('#mt'),L=u.lines.concat(u.test).map((l,i)=>({l,k:i===6?'z':String(i)}));let i=0,tk=0,sp='l',best=0,mineB=null;onLeave(()=>{tk=-1;uncap()});
+  const u=unit(id),c='acc-'+id,box=$('#mt'),L=u.lines.concat(u.test).map((l,i)=>({l,k:i===6?'z':String(i)}));let i=0,tk=0,sp='l',best=0,mineB=null,took=0;onLeave(()=>{tk=-1;uncap()});
   const cid=()=>`${c}.${sp}${L[i].k}`,spd=()=>`<div class="pick mt" role="group">${[['s','Slow'],['l','Normal'],['f','Fast']].map(([k,t])=>`<button data-b="sp" data-k="${k}" aria-pressed="${sp===k}">${t}</button>`).join('')}</div>`;
   const face=()=>{box.innerHTML=`<div class="meter"><i style="width:${i/L.length*100}%"></i></div><section class="sign"><div><p class="big beat" style="font-size:27px">${stress(L[i].l.m)}</p></div></section>${spd()}<div class="row mt"><button class="btn" data-b="hear">${ico.play}Listen</button><button class="btn yes" data-b="rec" style="flex:2">${ico.mic}Your turn</button></div><p class="soft mt" id="lv" aria-live="polite">Listen first, then copy the beat and the tune. It stops when you stop.</p><button class="btn wide" data-b="next">Skip</button>`};
   async function rec(){if(cap){cap.stop();return}hush();const n=++tk;await clipPcm(cid());if(n!==tk)return;const b=box.querySelector('[data-b=rec]');if(!b)return;b.innerHTML=ico.mic+'Getting ready';
     const r=await take({max:14,live:(k,v)=>{const z=$('#lv');if(k==='on'){b.innerHTML=ico.stop+'Speak now';if(z)z.innerHTML='<span class="vu"><i></i></span>'}else if(z&&z.querySelector('i'))z.querySelector('i').style.width=v*100+'%'}});
     if(n!==tk)return;if(!r){face();return}const m=await clipPcm(cid());if(n!==tk)return;mineB=r.blob;day().say++;save();
-    const o=r.x&&m?VX.match(m,16000,r.x,16000):null;if(!r.x){toast('This phone could not measure the recording.');face();return}if(!o||o.same>SAME){toast(o?'That did not sound like this sentence. Try again.':'I did not hear enough. Speak closer to the phone.');face();return}
-    const g=grade2(o);if(g.all>best)best=g.all;S.acc.best[id]=Math.max(S.acc.best[id]||0,g.all);save();
+    if(!m){toast('This voice is not on your phone yet. Connect to the internet and try again.');face();return}const o=r.x?VX.match(m,16000,r.x,16000):null;if(!r.x){toast('This phone could not measure the recording.');face();return}if(!o||o.same>SAME){toast(o?'That did not sound like this sentence. Try again.':'I did not hear enough. Speak closer to the phone.');face();return}
+    took++;const g=grade2(o);if(g.all>best)best=g.all;S.acc.best[id]=Math.max(S.acc.best[id]||0,g.all);save();
     box.innerHTML=`<div class="meter"><i style="width:${i/L.length*100}%"></i></div><p class="big beat" style="font-weight:600;font-size:22px;margin:0 0 6px">${stress(L[i].l.m)}</p>${lanes(o)}
       <ul class="legs dark"><li><span>Rhythm</span><b>${g.rh}%</b></li>${g.me===null?'':`<li><span>Tune</span><b>${g.me}%</b></li>`}<li><span>Speed</span><b>${o.speed>1.07?`${o.speed.toFixed(1)}x slower`:o.speed<.93?`${(1/o.speed).toFixed(1)}x faster`:'Same as the voice'}</b></li></ul>
       <div class="note"><b>${h(advise(o,g))}</b></div><div class="row"><button class="btn" data-b="both">${ico.play}Voice, then you</button><button class="btn main" data-b="rec">${ico.again}Again</button></div><button class="btn ${g.all>=60?'yes':''} wide mt" data-b="next">Next sentence</button><p class="soft small mt" id="lv"></p>`}
   box.onclick=async e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;
     if(a==='rec'){if(!cap)face();rec();return}tk++;uncap();
-    if(a==='sp'){sp=b.dataset.k;hush();face();play(cid())}if(a==='hear')play(cid());
+    if(a==='sp'){sp=b.dataset.k;hush();face();play(cid())}if(a==='hear'){if(box.querySelector('[data-b=hear]'))face();play(cid())}
     if(a==='both'){const n=tk;await play(cid());if(n!==tk)return;await wait(200);if(n===tk&&mineB){mine=mineB;playMine()}}
-    if(a==='next'){hush();i++;if(i<L.length)face();else{S.acc.done[id]=S.acc.done[id]||Date.now();save();const nx=accQueue()[0];box.innerHTML=`<h1>${best?`Best match ${best}%`:'Done'}</h1><p>These numbers compare rhythm, tune and speed with the voice. They do not judge single sounds, so trust your ear for those.</p><div class="row"><button class="btn" data-a="go" data-v="match" data-x="${id}">Once more</button><button class="btn yes" data-a="go" data-v="unit" data-x="${nx.id}">Next workout</button></div>`}}};
+    if(a==='next'){hush();i++;if(i<L.length)face();else{if(took){S.acc.done[id]=S.acc.done[id]||Date.now();save()}const nx=accQueue()[0];box.innerHTML=`<h1>${best?`Best match ${best}%`:'Nothing recorded yet'}</h1><p>These numbers compare rhythm, tune and speed with the voice. They do not judge single sounds, so trust your ear for those.</p><div class="row"><button class="btn" data-a="go" data-v="match" data-x="${id}">Once more</button><button class="btn yes" data-a="go" data-v="unit" data-x="${nx.id}">Next workout</button></div>`}}};
   face();
 };
-const SAME=16;
+const SAME=13;
 after.fast=()=>{
   const box=$('#fs');let q=E.shuffle(learned().filter(i=>!i.own)).slice(0,10);if(q.length<10){const u=nextUp();q=q.concat(E.shuffle(u?lvItems(u.v).slice(0,24):pool())).slice(0,10)}
   let i=0,tk=0,res=[];onLeave(()=>{tk=-1;uncap()});
   box.innerHTML=`<h1>Fast answers</h1><p>You see and hear a prompt. Answer in English as soon as it says go. The clock measures how long you need to start. Aim for under two seconds, because in a meeting nobody waits longer.</p><p class="ar" lang="ar" dir="rtl">ما تترجمش في دماغك. ابدأ بأول كلمة تيجي، وكمّل.</p><button class="btn yes wide" data-b="go">Start</button>`;
-  async function run(){const n=++tk;if(i>=q.length)return end();const x=q[i];box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><h1 dir="auto" style="font-size:27px">${h(x.cue)}</h1>${ar(x.ar)}<p class="clock" id="gs" style="font-size:44px">Listen</p><p id="lv"></p><button class="btn wide" data-b="stop">Stop here</button>`;
+  async function run(){const n=++tk;if(i>=q.length)return end();const x=q[i];box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><h1 dir="auto" style="font-size:27px">${h(x.cue)}</h1>${ar(x.ar)}<p class="clock" id="gs" style="font-size:44px">Listen</p><p id="lv"></p><button class="btn main wide" data-b="done">I finished my answer</button><button class="btn wide mt" data-b="stop">End the round</button>`;
     await play(x.id+'.q');if(n!==tk)return;const r=await take({max:12,live:(k,v)=>{const g=$('#gs');if(k==='on'){if(g){g.textContent='Go';g.style.color='var(--go)'}$('#lv').innerHTML='<span class="vu"><i></i></span>'}else{const z=document.querySelector('#lv i');if(z)z.style.width=v*100+'%'}}});if(n!==tk)return;
     if(!r){box.innerHTML='<h1>Stopped</h1><p>The microphone did not open. Allow it for this page, then start again.</p><button class="btn main" data-a="go" data-v="fast">Try again</button>';return}
-    const m=r.x&&VX.measure(r.x,16000);day().say++;res.push(m?m.start:null);save();
+    if(!r.x){box.innerHTML='<h1>Cannot measure here</h1><p>This phone could not read the recording. Update the phone, or use the other practice.</p><button class="btn main" data-a="go" data-v="speak">Other practice</button>';return}const m=VX.measure(r.x,16000);day().say++;res.push(m?m.start:null);save();
     box.innerHTML=`<div class="meter"><i style="width:${(i+1)/q.length*100}%"></i></div><section class="sign ${m&&m.start<2?'go':''}"><div><p style="margin:0">${m?`You started after ${m.start.toFixed(1)} seconds`:'No answer heard'}</p><p class="big" style="font-size:26px">${h(x.p)}</p></div></section>`;await play(x.id+'.p');if(n!==tk)return;await wait(500);if(n!==tk)return;i++;run()}
   function end(){tk++;uncap();const v=res.filter(z=>z!==null).sort((a,b)=>a-b);if(!v.length){box.innerHTML='<h1>No answers yet</h1><button class="btn main" data-a="go" data-v="fast">Start again</button>';return}const md=v[v.length>>1],pr=S.flu.filter(f=>f.k==='fast');if(v.length>=5)S.flu.push({k:'fast',t:Date.now(),start:+md.toFixed(2)});S.flu=S.flu.slice(-300);save();
     box.innerHTML=`<h1>You start in ${md.toFixed(1)} seconds</h1><p>${v.filter(z=>z<2).length} of ${res.length} answers began in under two seconds.${pr.length?` Your first time was ${pr[0].start.toFixed(1)}.`:''}</p><div class="row"><button class="btn main" data-a="go" data-v="fast">Again</button><button class="btn" data-a="go" data-v="speak">Done</button></div>`}
-  box.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='go')run();if(b.dataset.b==='stop'){hush();end()}};
+  box.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='go')run();if(b.dataset.b==='done'&&cap)cap.stop();if(b.dataset.b==='stop'){hush();end()}};
 };
 const fluRow=(a,b)=>{const F=[['Speed','rate',v=>v.toFixed(1)+' syllables a second',1],['Longest silence','longest',v=>v.toFixed(1)+' s',-1],['Silences a minute','ppm',v=>v.toFixed(0),-1]];return `<table class="tb"><tr><th></th><th>${b?'First':'You'}</th>${b?'<th>Now</th>':''}</tr>${F.map(([n,k,f,d])=>`<tr><td>${n}</td><td>${f(a[k])}</td>${b?`<td class="${(b[k]-a[k])*d>0?'up':''}">${f(b[k])}</td>`:''}</tr>`).join('')}</table>`};
 const flat=m=>({rate:+m.rate.toFixed(2),longest:+m.longest.toFixed(2),ppm:+(m.pauses/Math.max(.2,m.span/60)).toFixed(1)});
@@ -580,7 +586,7 @@ after.meter=()=>{
   box.innerHTML=`<h1>Speaking test</h1><p>Talk for 45 seconds. The phone measures your speed and your silences. Nothing leaves the phone and the recording is not kept.</p><section class="sign"><div><p class="big" style="font-size:26px">${h(x.q)}</p>${ar(x.ar)}</div></section><button class="btn yes wide" data-b="go">${ico.mic}Start talking</button>`;
   box.onclick=async e=>{const b=e.target.closest('[data-b]');if(!b)return;if(b.dataset.b==='end'){if(cap)cap.stop();return}if(b.dataset.b!=='go'||cap)return;hush();const n=++tk;
     const r=await take({max:45,auto:false,live:(k,v)=>{if(k==='on'){let l=45;box.innerHTML=`<h1>${h(x.q)}</h1><p class="clock" id="cl">45</p><p id="lv"><span class="vu"><i></i></span></p><p style="font-size:19px">${x.use.map(h).join('<br>')}</p><button class="btn main wide" data-b="end">Finish</button>`;t=setInterval(()=>{l--;const c=$('#cl');if(c)c.textContent=Math.max(0,l)},1000)}else{const z=document.querySelector('#lv i');if(z)z.style.width=v*100+'%'}}});clearInterval(t);if(n!==tk)return;
-    const m=r&&r.x&&VX.measure(r.x,16000);if(!m||m.span<12){box.innerHTML='<h1>Too short to measure</h1><p>Keep talking for at least fifteen seconds, even with mistakes.</p><button class="btn main" data-a="go" data-v="meter">Try again</button>';return}
+    if(!r||!r.x){box.innerHTML=`<h1>${r?'Cannot measure here':'The microphone did not open'}</h1><p>${r?'This phone could not read the recording.':'Allow the microphone for this page in your browser settings, then try again.'}</p><button class="btn main" data-a="go" data-v="meter">Try again</button>`;return}const m=VX.measure(r.x,16000);if(!m||m.span<12){box.innerHTML='<h1>Too short to measure</h1><p>Keep talking for at least fifteen seconds, even with mistakes.</p><button class="btn main" data-a="go" data-v="meter">Try again</button>';return}
     const f=Object.assign({k:'test',t:Date.now()},flat(m)),old=S.flu.filter(z=>z.k==='test'||z.k==='video')[0];S.flu.push(f);S.flu=S.flu.slice(-300);const d=day();d.say+=5;d.spk=(d.spk||0)+m.span/60;d.min+=m.span/60;save();
     box.innerHTML=`<h1>Your numbers</h1>${old?fluRow(old,f):fluRow(f)}<p id="mv" class="soft"></p><div class="note"><b>${f.longest>2.5?'Work on the long silences first. Fill them with a phrase like: let me think for a second.':f.ppm>14?'You stop often. Speak in groups of four or five words, then pause.':f.rate<2.6?'Few stops, but slow. The accent workouts on weak words and linking will speed you up.':'Good flow. Now push the speed on longer answers.'}</b></div><div class="row"><button class="btn main" data-a="go" data-v="progress">See my progress</button><button class="btn" data-a="go" data-v="accent">Accent workouts</button></div>`;
     const c=await clipPcm(`talk-${x.id}.a0`),w=c&&VX.measure(c,16000),z=$('#mv');if(w&&z)z.textContent=`The voice in this app speaks at about ${w.rate.toFixed(1)} syllables a second. Counting is automatic, so compare yourself with yourself.`}

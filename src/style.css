@@ -25,7 +25,7 @@ p{margin:0 0 10px}.soft{color:var(--soft)}.small{font-size:15px}
 .legs{list-style:none;margin:16px 0 0;padding:0}
 .legs li{display:flex;justify-content:space-between;gap:14px;font-weight:600;font-size:19px;padding:4px 0}
 .legs b{font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 20px;border:2px solid var(--ink);background:none;border-radius:10px;font-weight:600;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:50px;padding:10px 20px;border:2px solid var(--ink);background:none;border-radius:10px;font-weight:600;text-align:center;overflow-wrap:normal}
 .btn.main{background:var(--ink);color:#fff}.btn.yes{background:var(--go);border-color:var(--go);color:#fff}
 .btn.paint{background:var(--paint);color:var(--sign);border-color:var(--paint);font-weight:800;font-size:20px;min-height:60px}
 .btn.wide{width:100%}.btn[disabled]{opacity:.45}
