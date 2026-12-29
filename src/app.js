@@ -258,7 +258,7 @@ function draw(){
 }
 const after={today(){applyUpdate()}};
 const MODES=[['mixed','Mixed'],['recall','Recall'],['shadow','Shadow'],['dialogue','Talks'],['own','Mine']];
-const MODEINFO={mixed:'New phrases, old ones from memory, then one conversation.',recall:'You hear a situation and say the phrase before the voice does.',shadow:'Repeat whole sentences until you speak together with the voice.',dialogue:'Meetings and calls. First you repeat, then you answer.',own:'Your own words. Uses the phone voice, so the screen stays on.'};
+const MODEINFO={mixed:'New phrases and old ones from memory. Longer drives end with a conversation.',recall:'You hear a situation and say the phrase before the voice does.',shadow:'Repeat whole sentences until you speak together with the voice.',dialogue:'Meetings and calls. First you repeat, then you answer.',own:'Your own words. Uses the phone voice, so the screen stays on.'};
 let curPlan=null;
 const V={
 today(){
