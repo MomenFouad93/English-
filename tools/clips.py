@@ -71,7 +71,7 @@ def build():
                 for i, x in enumerate(t["ex"]): ar(f"{c}.x{k}{i}", pk, x)
                 for j, x in enumerate(t["drills"]):
                     iid = f"{c}-d{k*3+j}"; ar(iid + ".q", pk, x["ar"]); add(iid + ".p", pk, x["en"], ME)
-            T = l["talk"]; fr = "france" in T["who"].lower() or "french" in T["who"].lower()
+            T = l["talk"]; fr = lv["n"] >= 5 and ("france" in T["who"].lower() or "french" in T["who"].lower())  # clear voices first, harder accents later
             v = ("ff_siwis" if fr else ["bf_emma", "af_bella"][li % 2]) if T["sex"] == "f" else ["bm_george", "am_fenrir"][li % 2]
             for i, t in enumerate(T["set"]): ar(f"{c}.s{i}", pk, t)
             for i, x in enumerate(T["lines"]):
