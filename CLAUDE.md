@@ -31,6 +31,14 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 - A change in the teaching text is recorded in every voice: about 6 times the clips. Same words in the same voice are recorded once (by hash).
 - Test: `python3 test/e2e_voices.py`.
 
+## Moving inside a drive, and Stories (2026-12-29)
+- Drive: `cmd.seek` is the only way to jump (bar `seekBar`, the moving lane, list of parts, 10 seconds, lock screen `seekto`). A jump never counts as heard or spoken. Slower = `D.P.setRate`. `d.fin`: a lesson that was finished stays finished when he goes back.
+- Stories: `content/reads/*.txt` (format in its README, checker `python3 tools/reads.py`), 7 topics x 5. Narrator and "You" use his chosen English voice; other people use fixed voices.
+- Web texts: only free sources. Two are VOA's own public domain texts, shortened (work-4, fac-5); seven are US government reports retold in our own words with the link. Never copy articles from news or business sites.
+- `after.read` = the text player `R` (one file, plays locked). Any other sound calls `R.halt()`, so the two never share the player.
+- Phrases to keep are items `rdk-<text>-<0..4>` in the memory system (Arabic cue by the teacher). `S.read[id]` = done.
+- Reviewed by one instructor reviewer and one QA reviewer (2026-12-29). Test: `python3 test/e2e_stories.py`.
+
 ## Accent and speed
 - `content/accent.json`: 24 workouts for Egyptian speakers (spec `content/ACCENT-SPEC.md`, checker `tools/accent_check.py`). Rhythm and stress first, then sounds.
 - `src/voice.js` (VX) measures on the phone: speed, silences, time to start, and rhythm and tune against the model (DTW on mel bands). It does not judge single sounds; never claim it does. Calibrated 2026-12-29 on two voices saying the same sentences: same sentence loudness match 0.86, other sentence 0.48.
@@ -40,7 +48,7 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 ## Update steps
 1. Content change: edit `content/`, run `python3 tools/clips.py`, push main. GitHub Actions records only new clips and commits `audio/`.
 2. Read `audio/report.json` (speech-to-text check) for clips with low `r`.
-3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`; `python3 test/e2e_time.py`; `python3 test/e2e_voices.py`.
+3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`; `python3 test/e2e_time.py`; `python3 test/e2e_voices.py`; `python3 test/e2e_stories.py`.
 4. `tools/publish.sh "message"` (pushes `dist/` to `gh-pages`). Installed copies compare `version.json` when opened and reload by themselves.
 
 ## Not verified on a real iPhone

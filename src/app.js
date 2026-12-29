@@ -92,17 +92,17 @@ function speak(text,rate=1){return new Promise(res=>{if(!('speechSynthesis' in w
 document.addEventListener('click',()=>{if(!D&&player.paused){setSrc([silent(4)]);player.play().catch(()=>{})}},{capture:true,once:true});
 let playSeq=0;
 async function play(id,rate=1){ // plays one clip, resolves when finished
-  if(D)return false;const q=++playSeq;endClip(false);
+  if(D)return false;if(R)R.halt();const q=++playSeq;endClip(false);player.loop=false;
   if(!hasClip(id))return speak(textOf(id),/\.w$/.test(id)?.7:rate);
   try{await getPack(ix()[id][0])}catch(e){toast('This voice is not on your phone yet. Connect to the internet and try again.');return false}
   if(q!==playSeq||D)return false;
   return new Promise(res=>{clipDone=res;setSrc([clipBytes(id)]);player.playbackRate=player.defaultPlaybackRate=rate;player.play().catch(()=>endClip(false))});
 }
-async function playJoined(ids,gap){if(D)return false;const q=++playSeq;endClip(false);
+async function playJoined(ids,gap){if(D)return false;if(R)R.halt();const q=++playSeq;endClip(false);player.loop=false;
   try{for(const id of ids)await getPack(ix()[id][0])}catch(e){toast('This voice is not on your phone yet. Connect to the internet and try again.');return false}
   if(q!==playSeq||D)return false;
   return new Promise(res=>{clipDone=res;setSrc(ids.flatMap((id,i)=>i?[silent(gap),clipBytes(id)]:[clipBytes(id)]));player.playbackRate=player.defaultPlaybackRate=1;player.play().catch(()=>endClip(false))})}
-function hush(){if(R)R.on=false;unlisten();playSeq++;endClip(false);if(!D)player.pause();try{speechSynthesis.cancel()}catch(e){}}
+function hush(){if(R)R.on=false;player.loop=false;unlisten();playSeq++;endClip(false);if(!D)player.pause();try{speechSynthesis.cancel()}catch(e){}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- drive session ---------- */
@@ -133,14 +133,14 @@ const LIGHT=[
   ['A story to listen to',()=>{const r=nextRead()||READS[Object.keys(S.days).length%READS.length];return r?{mode:'reads',reads:[r]}:null}],
   ['One accent workout',()=>({mode:'accent',acc:accQueue().slice(0,1)})],
   ['Phrases you already know',()=>{const l=learned().filter(i=>!i.own&&(!i.crs||hasClip(i.id+'.q'))).sort((a,b)=>mem(b.id).l-mem(a.id).l).slice(0,14);return l.length<6?null:{mode:'recall',review:E.shuffle(l)}}]];
-function light(){for(let k=0;k<LIGHT.length;k++){const j=((S.light||0)+k)%LIGHT.length,o=LIGHT[j][1]();if(o)return {j,name:LIGHT[j][0],plan:()=>E.plan(Object.assign({min:5,gap:S.set.gap,call:S.set.call,hi:'light',bye:'lightend'},o),clipSec)}}}
+function light(){for(let k=0;k<LIGHT.length;k++){const j=((S.light||0)+k)%LIGHT.length,o=LIGHT[j][1]();if(o)return {j,read:o.reads,name:LIGHT[j][0],plan:()=>E.plan(Object.assign({min:5,gap:S.set.gap,call:S.set.call,hi:'light',bye:'lightend'},o),clipSec)}}}
 function summary(pl){const c={new:new Set,recall:new Set,shadow:new Set,talk:new Set,drill:new Set};pl.units.forEach(u=>{if(c[u.kind])c[u.kind].add(u.item||u.label)});
   const nw=c.new.size,rv=[...c.recall].filter(i=>!c.new.has(i)).length;return {nw,rv,sh:c.shadow.size,tk:c.talk.size,turns:pl.steps.filter(s=>s.turn).length,min:Math.round(pl.dur/60),spk:Math.round(E.speakSec(pl.steps)/60)}}
 async function startDrive(pl,opt={}){
-  if(D)return;hush();
+  if(D)return;hush();if(rec)recStop();
   const st=S.set,live=pl.steps.some(s=>s.k==='clip'&&!hasClip(s.id));
   if(!pl.units.some(u=>u.kind!=='coach')){toast(st.mode==='own'?'Add your own phrases first, in Words.':'Nothing to play yet. Choose more topics in Words.');return}
-  D={pl,live,on:false,t:0,i:-1,asked:new Set,heard:{},said:new Set,pt:null,ended(){if(D&&D.P)finish(true)},opt,tick:0};
+  D={pl,live,on:false,t:0,i:-1,asked:new Set,heard:{},said:new Set,pt:null,ended(){if(D&&D.P){if(D.scrub!=null){D.over=true;return}finish(true)}},opt,tick:0};
   const me=D;
   // iPhone only allows sound that starts inside the tap, so unlock the player now with a moment of silence
   player.loop=true;setSrc([silent(20)]);player.play().catch(()=>{});
@@ -229,6 +229,7 @@ function keepPlace(d,done){
   if(done)u=p.to;else if(un.lu!=null){u=un.lu;const k=d.pl.units.filter(x=>x.lu!=null&&x.lu<=u&&x.kind==='teach').pop();u=k?k.lu:p.from}else if(d.line.slice(0,cur).some(x=>d.pl.units[x.u].lu!=null))u=p.to;
   const said=new Set(d.base);d.said.forEach(k=>{const x=d.line[k];if(d.pl.units[x.u].lu!=null&&x.lt!=null)said.add(x.lt)});
   const r={id:p.id,u,n:p.n,end:u>=p.n,ok:said.size>=p.turns*.6};
+  if(d.fin)return d.fin;if(r.end&&r.ok)d.fin=r;
   if(!r.end)S.course.at[p.id]={u,n:p.n,p:p.ts[u]||0,s:[...said]};
   else{delete S.course.at[p.id];if(r.ok)S.course.done[p.id]=S.course.done[p.id]||Date.now()} // at once, in case the app is closed during the extra part
   return r;
@@ -242,15 +243,15 @@ function drawDrive(msg){
   <div id="dparts" hidden></div>
   <div class="mid"><canvas id="lane" aria-hidden="true"></canvas>
   <div class="seek" id="dseek"></div><div class="times"><span id="dt0">0:00</span><span id="dleft"></span><span id="dt1"></span></div>
-  <div class="mini"><button data-a="dback">${ico.again}10 seconds back</button><button data-a="dslow" id="dslow" aria-pressed="false">Slower</button><button data-a="dfwd">10 seconds on</button></div></div>
+  <div class="mini"><button data-a="dback">${ico.again}10 seconds back</button><button data-a="dslow" id="dslow" aria-pressed="false">Slower</button><button data-a="dfwd">10 seconds ahead</button></div></div>
   <div class="ctl"><button data-a="dagain">${ico.again}Say again</button><button class="pp" data-a="dtoggle" id="dpp">${ico.pause}Pause</button><button data-a="dnext">${ico.next}Skip</button></div></div>`;
   lastPP=null;
-  if(D)D.bar=seekBar($('#dseek'),{dur:()=>D&&D.line?D.dur:0,move:t=>{if(D){D.scrub=t;paint()}},done:t=>{if(!D)return;if(t==null){D.scrub=null;paint()}else cmd.seek(t)}});
+  if(D)D.bar=seekBar($('#dseek'),{dur:()=>D&&D.line?D.dur:0,move:t=>{if(D){D.scrub=t;paint()}},done:t=>{if(!D)return;if(t==null){D.scrub=null;paint()}else cmd.seek(t,D.over);if(D)D.over=false}});
   // the moving lane can be pulled too, like a tape
   const c=$('#lane');let x0=null,t0=0;
   c.addEventListener('pointerdown',e=>{if(!D||!D.P)return;x0=e.clientX;t0=D.P.time();try{c.setPointerCapture(e.pointerId)}catch(x){}});
   c.addEventListener('pointermove',e=>{if(x0==null||!D||Math.abs(e.clientX-x0)<4&&D.scrub==null)return;D.scrub=Math.max(0,Math.min(D.dur,t0-(e.clientX-x0)/(c.clientWidth/12)));paint()});
-  const end=e=>{if(x0==null)return;x0=null;if(D&&D.scrub!=null){if(e.type==='pointerup')cmd.seek(D.scrub);else{D.scrub=null;paint()}}};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
+  const end=e=>{if(x0==null)return;x0=null;if(D&&D.scrub!=null){if(e.type==='pointerup'){cmd.seek(D.scrub,D.over);D.over=false}else{D.scrub=null;paint()}}};c.addEventListener('pointerup',end);c.addEventListener('pointercancel',end);
 }
 const KIND={teach:'Your teacher',drill:'Sentence',talkline:'Conversation',talk:'Conversation',new:'New phrase',recall:'From memory',shadow:'Shadowing',read:'Text',coach:'Start'};
 function parts(show){
@@ -289,7 +290,7 @@ function closeDrive(){drv.hidden=true;app.inert=nav.inert=false;drv.innerHTML=''
 function finish(done){
   if(!D)return;const d=D;if(d.P){const u=d.line[Math.max(0,d.i)];if(done&&u){const it=d.pl.units[u.u].item;if(it)d.heard[it]=(d.heard[it]||0)+1}}
   if(done&&d.P&&d.i>=0)for(let k=d.i;k<d.line.length;k++)if(d.line[k].turn)d.said.add(k);
-  if(d.line)for(const r of d.opt.read||[]){const l=d.line.filter(x=>x.k==='clip'&&x.id.startsWith('rd-'+r.id+'.'));if(l.filter(x=>d.clips&&d.clips.has(x.id)).length>=l.length*.6&&!S.read[r.id])S.read[r.id]=Date.now()}
+  if(d.line)for(const r of d.opt.read||[]){const l=d.line.filter(x=>x.k==='clip'&&x.id.startsWith('rd-'+r.id+'.'));if(l.filter(x=>d.clips&&d.clips.has(x.id)).length>=l.length*.6){S.read[r.id]=S.read[r.id]||Date.now();d.rd=r.id}}
   D=null;clearTimeout(d.raf);quiet();if(d.P)d.P.stop();closeDrive();
   const ids=Object.keys(d.heard);S.pend={ids,asked:[...d.asked]};settleHeard();
   // an accent workout counts when you spoke in at least 60 percent of its gaps
@@ -299,7 +300,7 @@ function finish(done){
   d.acc.forEach(a=>S.acc.done[a]=S.acc.done[a]||Date.now());
   S.check=S.check.slice(-40);if(d.pl.units.some(u=>u.kind==='talk')&&done)S.dlg++;
   save();
-  if(d.opt.back)go(...d.opt.back);else go('after',{n:ids.length,said:d.said.size,les:d.les||null,part:lp&&!lp.end?{id:lp.id,pc:Math.round(((S.course.at[lp.id]||{}).p||0)*100)}:null,spk:Math.round([...d.said].reduce((a,k)=>a+d.line[k].d,0)/60)});
+  if(d.opt.back)go(...d.opt.back);else go('after',{rd:d.rd||null,n:ids.length,said:d.said.size,les:d.les||null,part:lp&&!lp.end?{id:lp.id,pc:Math.round(((S.course.at[lp.id]||{}).p||0)*100)}:null,spk:Math.round([...d.said].reduce((a,k)=>a+d.line[k].d,0)/60)});
 }
 
 /* ---------- microphone ---------- */
@@ -353,6 +354,7 @@ const TABS=[['today','Today',ico.road],['course','Course',ico.cap],['stories','S
 const PARENT={topic:'stories',read:'stories',after:'today',check:'today',settings:'progress',help:'today',drill:'speak',dialogue:'speak',talk:'speak',ai:'speak',sprint:'speak',gap:'speak',builder:'speak',ear:'speak',level:'course',lesson:'course',fromar:'course',accent:'course',unit:'course',match:'course',fast:'speak',meter:'progress',exam:'course',video:'course',videos:'progress',voices:'course',pack:'library',own:'library',item:'library'};
 function go(v,a=null,push=true){
   if(leave){const f=leave;leave=null;f()}
+  if(v==='item'&&item(a)&&item(a).rd){v='read';a=item(a).rd}
   unlisten(true);hush();if(rec)recStop();view=v;arg=a;draw();scrollTo(0,0);
   if(push)try{history.pushState({v,a},'')}catch(e){}
 }
@@ -397,7 +399,7 @@ read(id){const r=RD[id],nx=READS[READS.indexOf(r)+1],has=keepIds(r).every(i=>mem
   <h2>Did you get it?</h2><div id="rq"></div>
   <h2>Now you tell it</h2><p>${h(r.tell)}</p><div id="rt"></div>
   ${nx?`<h2>Next</h2><div class="list">${readRow(nx)}</div>`:''}<div class="rpad"></div>
-  <div id="rp"><div class="seek" id="rseek"></div><div class="rc"><span class="tm" id="rtm">0:00</span><button data-a="rprev" aria-label="Sentence before">${ico.again}</button><button class="pp" data-a="rplay" id="rpp" aria-label="Listen">${ico.play}</button><button data-a="rnext" aria-label="Next sentence">${ico.next}</button><button data-a="rrate" id="rrt" aria-label="Speed">1x</button></div></div>`},
+  <div id="rp"><div class="seek" id="rseek"></div><div class="rc"><span class="tm" id="rtm">0:00</span><button data-a="rprev" aria-label="Sentence before">${ico.again}</button><button class="pp" data-a="rplay" id="rpp" aria-label="Listen">${ico.play}</button><button data-a="rnext" aria-label="Next sentence">${ico.next}</button><button data-a="rrate" id="rrt" aria-label="Speed 1">1x</button></div></div>`},
 today(){
   const st=S.set,lt=light();curPlan=buildPlan();const s=summary(curPlan),ck=S.check.filter(item).length,d=S.days[E.dayKey()]||{min:0,say:0},du=due().length;
   const u=st.mode==='course'?nextUp():null,ac=st.mode==='accent'?accQueue()[0]:null,legs=[];if(u){legs.push(['You speak',`${s.spk} of ${s.min} min`]);const pt=curPlan.part;if(pt&&pt.to<pt.n)legs.push(['Left for next time',`${Math.max(1,Math.round(pt.left/60))} min`]);if(s.rv)legs.push(['Then review',s.rv])}else if(ac){legs.push(['You speak',`${s.spk} of ${s.min} min`])}else{if(s.nw)legs.push(['New phrases',s.nw]);if(s.rv)legs.push(['From memory',s.rv]);if(s.sh)legs.push(['Sentences to shadow',s.sh]);if(s.tk)legs.push(['Conversations',s.tk]);legs.push(['Times you speak',s.turns])}
@@ -420,7 +422,8 @@ today(){
   ${link('Fast answers','Answer before you have time to translate. It times you.','data-a="go" data-v="fast"',ico.game)}
   ${link('Play a quick game','One minute, against the clock.','data-a="go" data-v="speak"',ico.game)}
   ${link('How it works','The method, the car buttons, the microphone.','data-a="go" data-v="help"',ico.ear)}</div>`},
-after(x){return `<h1>${x&&x.part?'Your place is saved':x&&x.les?'Lesson done':x&&x.said?`You spoke ${x.said} times`:'Drive ended'}</h1>${x&&x.les?`<p>${h(LES[x.les].title)}. You spoke for about ${Math.max(1,x.spk)} ${x.spk>1?'minutes':'minute'}, ${x.said} times.</p>`:''}${x&&x.part?`<p>${x.part.pc}% of ${h(LES[x.part.id].title)} is done. Next time the teacher continues from here.</p><p><button class="btn" data-a="more">Five more minutes now</button></p>`:''}<p class="soft">${x&&x.n?`${x.n} phrases heard. Can you still say them without help?`:x&&x.said>9?'Now use one of those sentences today, out loud.':'Too short to count. Start again whenever you like.'}</p>
+after(x){if(x&&x.rd&&!x.les&&!x.part){const r=RD[x.rd];return `<h1>You heard a whole story</h1><p>${h(r.t)}. When you are parked, tell it in your own words for one minute.</p><div class="row mt"><button class="btn yes" data-a="go" data-v="read" data-x="${r.id}">Open the story</button><button class="btn" data-a="go" data-v="today">Later</button></div>`}
+  return `<h1>${x&&x.part?'Your place is saved':x&&x.les?'Lesson done':x&&x.said?`You spoke ${x.said} times`:'Drive ended'}</h1>${x&&x.les?`<p>${h(LES[x.les].title)}. You spoke for about ${Math.max(1,x.spk)} ${x.spk>1?'minutes':'minute'}, ${x.said} times.</p>`:''}${x&&x.part?`<p>${x.part.pc}% of ${h(LES[x.part.id].title)} is done. Next time the teacher continues from here.</p><p><button class="btn" data-a="more">Five more minutes now</button></p>`:''}<p class="soft">${x&&x.n?`${x.n} phrases heard. Can you still say them without help?`:x&&x.said>9?'Now use one of those sentences today, out loud.':'Too short to count. Start again whenever you like.'}</p>
   <div class="row mt">${S.check.length?`<button class="btn yes" data-a="go" data-v="check" data-x="drive">Check them now</button>`:''}<button class="btn" data-a="go" data-v="today">Later</button></div>
   <div class="note mt" ${S.check.length?'':'hidden'}>Still driving? Leave this for later. It waits for you on the Today page.</div>`},
 course(){const u=nextUp();if(!LV.length)return '<h1>Course</h1><p>The lessons are not ready yet.</p>';
@@ -867,7 +870,7 @@ function example(){ // three weeks of believable use, kept apart from the real d
   s.acc={done:{},best:{}};ACC.slice(0,7).forEach((u,i)=>{s.acc.done[u.id]=Date.now();s.acc.best[u.id]=[58,66,71,63,74,69,77][i]});s.flu=[[20,2.1,3.4,22],[13,2.5,2.6,17],[2,2.9,1.7,12]].map(([d,rate,longest,ppm])=>({k:'test',t:Date.now()-d*E.DAY,rate,longest,ppm})).concat({k:'fast',t:Date.now()-18*E.DAY,start:3.1},{k:'fast',t:Date.now()-E.DAY,start:1.8});
   s.course={done:{},exam:{},from:1,at:{}};LV.slice(0,2).forEach((v,k)=>{v.lessons.slice(0,k?3:5).forEach(l=>{s.course.done[l.id]=Date.now()-E.DAY});if(!k)s.course.exam[v.n]={p1:9,p2:4,pass:Date.now()-5*E.DAY}});Object.values(s.days).forEach(d=>{d.spk=d.min*.5});
   s.check=bank.slice(78,84).map(i=>i.id);
-  s.own=[{id:'own-example',p:"let's circle back on that",ar:'نرجع للموضوع ده بعدين',s:"Let's circle back on that after lunch.",cue:'You want to return to a topic later.'}];return s}
+  s.own=[{id:'own-example',p:"let's circle back on that",ar:'نرجع للموضوع ده بعدين',s:"Let's circle back on that after lunch.",cue:'You want to return to a topic later.'}];s.read={'life-1':Date.now(),'fac-1':Date.now(),'fac-3':Date.now()};return s}
 
 /* ---------- stories ---------- */
 const keyRe=en=>new RegExp('\\b'+en.split(/[^A-Za-z0-9']+/).filter(Boolean).map(w=>w.replace(/'/g,"['\u2019]")).join("[^A-Za-z0-9']+")+'\\b','i');
@@ -875,7 +878,7 @@ function keyMark(t,keep){const m=[];keep.forEach((k,j)=>{const x=keyRe(k[0]).exe
   let o='',i=0;m.forEach(x=>{o+=h(t.slice(i,x.a))+`<mark role="button" tabindex="0" data-a="kw" data-j="${x.j}">${h(t.slice(x.a,x.b))}</mark>`;i=x.b});return o+h(t.slice(i))}
 /* the listening player of one text: one file, so it goes on with the phone locked */
 after.read=id=>{
-  const r=RD[id],me=R={id,on:false,i:-1,rate:1,t:0,heard:new Set,pt:null};onLeave(()=>{if(R===me){R=null;if('mediaSession' in navigator)try{navigator.mediaSession.metadata=null;['play','pause','previoustrack','nexttrack','seekto'].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch(e){}}});
+  const r=RD[id],me=R={id,on:false,i:-1,rate:1,t:0,heard:new Set,pt:null};const leave0=()=>{if(R===me){R=null;if('mediaSession' in navigator)try{navigator.mediaSession.metadata=null;['play','pause','previoustrack','nexttrack','seekto'].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch(e){}}};
   const pl=readPlan([r]);me.dur=pl.dur;me.est=pl.steps;
   me.n=t=>{const l=me.line||pl.steps,s=l[E.at(l,t)];let k=E.at(l,t);while(k>0&&l[k].k!=='clip')k--;return l[k].k==='clip'?+l[k].id.split('.').pop():0};
   me.start=n=>{const l=me.line||pl.steps,s=l.find(x=>x.k==='clip'&&x.id===`rd-${id}.${n}`);return s?s.t0+.005:0};
@@ -887,20 +890,22 @@ after.read=id=>{
   me.paint=btn;
   me.load=async()=>{const q=playSeq;for(const p of new Set(pl.steps.filter(s=>s.k==='clip').map(s=>ix()[s.id][0])))await getPack(p);if(q!==playSeq||R!==me)return false;const s=E.stitch(pl.steps,clipBytes,SIL,1);me.line=s.line;me.dur=s.dur;me.parts=s.parts;return true};
   me.play=async t=>{
-    if(D||me.busy)return;if(t!=null)me.t=t;if(me.t>me.dur-.3)me.t=0;
+    if(D)return;me.hold=false;if(t!=null)me.t=t;if(me.t>me.dur-.3)me.t=0;if(me.busy)return;
     if(!me.on){hush();me.busy=true;player.loop=true;setSrc([silent(20)]);player.play().catch(()=>{}); // keeps the iPhone tap valid while the voice downloads
-      let ok=false;try{ok=await me.load()}catch(e){if(R===me)toast('This voice is not on your phone yet. Connect to the internet and try again.')}me.busy=false;if(R!==me)return;player.pause();player.loop=false;if(!ok)return;
+      const q0=playSeq;let ok=false;try{ok=await me.load()}catch(e){if(R===me)toast('This voice is not on your phone yet. Connect to the internet and try again.')}me.busy=false;if(R!==me||q0!==playSeq)return;player.pause();player.loop=false;if(!ok){btn();return}
       setSrc(me.parts);me.on=true;media()}
     player.currentTime=me.t;player.playbackRate=player.defaultPlaybackRate=me.rate;me.pt=null;shown=-1;player.play().catch(()=>{});tick()};
   me.to=t=>{me.t=Math.max(0,Math.min(t,me.dur-.2));me.pt=null;if(me.on){player.currentTime=me.t;shown=-1}mark2(me.n(me.t),me.t)};
   me.step=d=>{const n=me.n(me.t);me.play(me.start(Math.max(0,Math.min(r.lines.length-1,d<0&&me.t-me.start(n)>1.2?n:n+d))))};
   const tick=()=>{if(R!==me||!me.on||player.loop)return;const t=player.currentTime,n=me.n(t);if(me.pt!=null&&t>me.pt&&t-me.pt<40){day().min+=(t-me.pt)/me.rate/60;for(let k=me.n(me.pt);k<=n;k++)me.heard.add(k)}me.pt=me.t=t;if(!$('#rseek').classList.contains('drag'))mark2(n,t);me.i=n};
-  me.tick=tick;
+  me.tick=tick;me.halt=()=>{if(me.on){tick();player.pause();me.on=false;save();btn()}};
   me.ended=()=>{tick();me.on=false;me.t=0;shown=-1;if(me.heard.size>=r.lines.length*.6)doneRead(id);save();mark2(0,0);btn()};
   const media=()=>{if(!('mediaSession' in navigator)||!window.MediaMetadata)return;const M=navigator.mediaSession,set=(a,f)=>{try{M.setActionHandler(a,f)}catch(e){}};
     try{M.metadata=new MediaMetadata({title:r.t,artist:r.tp.t,album:'Say Again',artwork:[{src:'icon-512.png',sizes:'512x512',type:'image/png'}]})}catch(e){}
     set('play',()=>me.play());set('pause',()=>player.pause());set('previoustrack',()=>me.step(-1));set('nexttrack',()=>me.step(1));set('seekbackward',null);set('seekforward',null);set('seekto',e=>{if(e&&e.seekTime!=null)me.to(e.seekTime)})};
   $('#txt').addEventListener('click',e=>{if(e.target.closest('mark'))return;const s=e.target.closest('.s');if(s)me.play(me.start(+s.dataset.n))});
+  const free=()=>{me.hold=true};['wheel','touchmove'].forEach(e=>app.addEventListener(e,free,{passive:true}));onLeave((f=>()=>{['wheel','touchmove'].forEach(e=>app.removeEventListener(e,free));f()})(leave0));
+  const fit=()=>{const e=$('#rp');if(e)e.style.bottom=nav.offsetHeight+'px'};fit();addEventListener('resize',fit);const l1=leave;leave=()=>{removeEventListener('resize',fit);l1()};
   me.bar.show(0);quiz(r);tell(r);
 };
 player.addEventListener('timeupdate',()=>{if(R&&R.on&&!D)R.tick()});['play','pause'].forEach(e=>player.addEventListener(e,()=>{if(R&&!D){R.paint();if(e==='pause'&&R.on)save()}}));
@@ -917,11 +922,11 @@ const act={
   go(d){go(d.v,d.x||null)},
   set(d){const v=['min','rate'].includes(d.k)?+d.v:d.v;S.set[d.k]=v;save();const y=scrollY;draw();scrollTo(0,y)},
   drive(){startDrive(curPlan||buildPlan())},seen(){S.seen=true;save();draw()},
-  light(){const l=light();S.light=l.j+1;save();startDrive(l.plan())},more(){const l=arg&&arg.part&&LES[arg.part.id];if(!l){go('today');return}startDrive(E.plan({mode:'course',min:5,les:l,from:place(l),gap:S.set.gap},clipSec))},over(d){startDrive(lessonPlan(LES[d.x],0))},
+  light(){const l=light();S.light=l.j+1;save();startDrive(l.plan(),{read:l.read})},more(){const l=arg&&arg.part&&LES[arg.part.id];if(!l){go('today');return}startDrive(E.plan({mode:'course',min:5,les:l,from:place(l),gap:S.set.gap},clipSec))},over(d){startDrive(lessonPlan(LES[d.x],0))},
   workout(d){startDrive(unitPlan(unit(d.x)),{back:['unit',d.x]})},lesson(d){startDrive(lessonPlan(LES[d.x]),{back:null})},startAt(d){if(!confirm('Continue the course from level '+d.x+'?'))return;S.course.from=+d.x;save();draw()},async delVideo(d){if(!confirm('Delete this video for good?'))return;await VDB.del(d.x);go('videos',null,false)},
   dstop(){finish(false)},dtoggle:cmd.toggle,dagain:cmd.again,dnext:cmd.next,dback(){cmd.by(-10)},dfwd(){cmd.by(10)},dslow:cmd.slow,dparts(){parts($('#dparts').hidden)},dgo(d){parts(false);cmd.seek(+d.t+.01,true)},
   rplay(){if(!R)return;if(R.on&&!player.paused)player.pause();else R.play()},rprev(){if(R)R.step(-1)},rnext(){if(R)R.step(1)},
-  rrate(d,b){if(!R)return;R.rate={1:.8,.8:.65,.65:1.15,1.15:1}[R.rate];b.textContent=R.rate+'x';if(R.on)player.playbackRate=player.defaultPlaybackRate=R.rate},
+  rrate(d,b){if(!R)return;R.rate={1:.8,.8:.65,.65:1.15,1.15:1}[R.rate];b.textContent=R.rate+'x';b.setAttribute('aria-label','Speed '+R.rate);if(R.on)player.playbackRate=player.defaultPlaybackRate=R.rate},
   rhide(d,b){const on=$('#txt').classList.toggle('hid');b.setAttribute('aria-pressed',on);b.textContent=on?'Show the text':'Listen without the text'},
   kw(d){const r=RD[arg];if(r)toast(r.keep[+d.j][0]+' = '+r.keep[+d.j][1])},
   keep(d){const r=RD[d.x];keepIds(r).forEach(i=>{if(!mem(i)||!mem(i).l){S.items[i]=E.driveMark(mem(i),false);day().fresh++}});save();toast('Added. They come back tomorrow, in your drives and reviews.');const b=document.querySelector('[data-a=keep]');b.disabled=true;b.textContent='These are in your reviews'},
@@ -962,5 +967,5 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.
 if(S.pend){settleHeard();save()}
 try{history.replaceState({v:'today',a:null},'')}catch(e){}
 draw();look();
-window.__sa={get S(){return S},get D(){return D},E,cmd,ix,player,go,buildPlan,setSR(v){srBad=v}};
+window.__sa={get S(){return S},get D(){return D},get R(){return R},E,cmd,ix,player,go,buildPlan,setSR(v){srBad=v}};
 })();
