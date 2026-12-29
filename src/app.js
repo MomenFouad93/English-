@@ -80,21 +80,22 @@ async function play(id,rate=1){ // plays one clip, resolves when finished
   if(q!==playSeq||D)return false;
   return new Promise(res=>{clipDone=res;setSrc([clipBytes(id)]);player.playbackRate=player.defaultPlaybackRate=rate;player.play().catch(()=>endClip(false))});
 }
-function hush(){playSeq++;endClip(false);if(!D)player.pause();try{speechSynthesis.cancel()}catch(e){}}
+function hush(){unlisten();playSeq++;endClip(false);if(!D)player.pause();try{speechSynthesis.cancel()}catch(e){}}
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
 /* ---------- drive session ---------- */
 let D=null,lock=null;
 async function wake(on){try{if(on&&!lock&&navigator.wakeLock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>lock=null)}else if(!on&&lock){await lock.release();lock=null}}catch(e){}}
 function driveItems(){
-  const st=S.set,n=st.min,rev=due();
+  // outside the course, sentences whose Arabic is not recorded are left out, so these drives keep playing with the phone locked
+  const st=S.set,n=st.min,free=st.mode==='course'?()=>true:i=>!i.crs||hasClip(i.id+'.q'),rev=due().filter(free);
   if(st.mode==='course'){const u=nextUp();if(u&&u.exam)return {review:E.shuffle(lvItems(u.v)).slice(0,40),fresh:[]};
     let r=rev.filter(i=>!i.own);if(r.length<12)r=r.concat(E.shuffle(learned().filter(i=>!i.own&&!r.includes(i))).slice(0,30));return {review:r,fresh:[]}}
   if(st.mode==='own'){const o=ownItems();return {review:o.filter(i=>mem(i.id)&&mem(i.id).l),fresh:o.filter(i=>!mem(i.id)||!mem(i.id).l)}}
-  if(st.mode==='shadow'){const l=E.shuffle(learned().filter(i=>!i.own));return {review:l,fresh:pool().filter(i=>!l.includes(i)).concat(bank.filter(i=>!S.set.focus.includes(i.pack)))}}
+  if(st.mode==='shadow'){const l=E.shuffle(learned().filter(i=>!i.own&&!i.crs));return {review:l,fresh:pool().filter(i=>!l.includes(i)).concat(bank.filter(i=>!S.set.focus.includes(i.pack)))}}
   const f2=pool().filter(i=>!mem(i.id)||!mem(i.id).l).slice(0,E.NEWCAP(n));
   let r=rev.filter(i=>!i.own);
-  if(!f2.length&&r.length<8)r=r.concat(E.shuffle(learned().filter(i=>!i.own&&!r.includes(i))).slice(0,30));
+  if(!f2.length&&r.length<8)r=r.concat(E.shuffle(learned().filter(i=>!i.own&&free(i)&&!r.includes(i))).slice(0,30));
   return {review:r,fresh:f2};
 }
 function buildPlan(){
@@ -132,16 +133,16 @@ function filePlayer(rate){
     time:()=>player.currentTime,seek(t){player.currentTime=t},playing:()=>!player.paused,stop(){player.pause()},rate};
 }
 function livePlayer(d){ // for the user's own phrases: device voice, screen must stay on
-  let k=0,run=0,on=false,base=0,started=0;
+  let k=0,run=0,on=false,base=0,started=0,warned=false;const rate=S.set.rate;
   const go=async()=>{const r=++run;on=true;
     while(on&&r===run&&k<d.line.length){const s=d.line[k];base=s.t0;started=Date.now();
       if(s.k==='gap')await wait(s.d*1000);
-      else if(hasClip(s.id))await new Promise(res=>{const f=()=>{player.removeEventListener('pause',f);res()};d.ended=f;player.addEventListener('pause',f);setSrc([clipBytes(s.id)]);player.play().catch(f)});
-      else await speak(textOf(s.id),/\.w$/.test(s.id)?.7:1);
+      else if(hasClip(s.id))await new Promise(res=>{const f=()=>{player.removeEventListener('pause',f);res()};d.ended=f;player.addEventListener('pause',f);setSrc([clipBytes(s.id)]);player.playbackRate=player.defaultPlaybackRate=rate;player.play().catch(f)});
+      else{const said=await speak(textOf(s.id),(/\.w$/.test(s.id)?.7:1)*rate),el=Date.now()-started;if(!said&&el<s.d*600){if(!warned&&/[\u0600-\u06FF]/.test(textOf(s.id))){warned=true;toast('Your phone has no Arabic voice. Add one in Settings, Accessibility, Spoken Content, Voices.')}await wait(s.d*1000-el)}}
       if(on&&r===run)k++}
     if(on&&r===run){on=false;finish(true)}};
   const halt=()=>{on=false;run++;player.pause();try{speechSynthesis.cancel()}catch(e){}};
-  return {play:go,pause:halt,stop:halt,playing:()=>on,rate:1,time:()=>Math.min((d.line[k]||d.line[d.line.length-1]).t1-.01,base+(on?(Date.now()-started)/1000:0)),
+  return {play:go,pause:halt,stop:halt,playing:()=>on,rate,time:()=>Math.min((d.line[k]||d.line[d.line.length-1]).t1-.01,base+(on?(Date.now()-started)/1000:0)),
     seek(t){const w=on;halt();k=E.at(d.line,t);base=d.line[k].t0;started=Date.now();if(w)go()}};
 }
 const cmd={
@@ -205,6 +206,7 @@ function finish(done){
   if(!D)return;const d=D;if(d.P){const u=d.line[Math.max(0,d.i)];if(done&&u){const it=d.pl.units[u.u].item;if(it)d.heard[it]=(d.heard[it]||0)+1}}
   D=null;clearTimeout(d.raf);quiet();if(d.P)d.P.stop();closeDrive();
   const ids=Object.keys(d.heard);ids.forEach(id=>{const f=!mem(id)||!mem(id).l;if(f)day().fresh++;S.items[id]=E.driveMark(mem(id),d.asked.has(id));if(!S.check.includes(id))S.check.push(id)});
+  if(d.les&&d.said.size<20){d.les=null;toast('You skipped most of this lesson, so it is not marked as done.')}
   if(d.les)S.course.done[d.les]=S.course.done[d.les]||Date.now();
   S.check=S.check.slice(-40);if(d.pl.units.some(u=>u.kind==='talk')&&done)S.dlg++;
   save();
@@ -213,16 +215,18 @@ function finish(done){
 
 /* ---------- microphone ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let srBad=!SR,srUsed=0;
+let srBad=!SR,srUsed=0,srNow=null;
+const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* stopping early can trigger the iPhone bug, so there it is done only when the screen is left */
+const unlisten=left=>{const r=srNow;if(r&&(left||!IOS)){srNow=null;try{r.abort()}catch(e){}}};
 /* iPhone bug (WebKit 321436): recognition can hang with no result and no error. A short spoken "Go" right before
    start() and never calling stop() early works around it; the watchdog switches to Record and compare. */
 async function listen(maxMs){
   if(srBad)return {fail:SR?'stuck':'none'};
-  const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-  if(ios||srUsed)await speak('Go',1.1);
+  if(IOS||srUsed)await speak('Go',1.1);
   srUsed++;
   return new Promise(res=>{
-    let fin=false,last='',r;const end=v=>{if(!fin){fin=true;clearTimeout(w);clearTimeout(w2);res(v)}};
+    let fin=false,last='',r;const end=v=>{if(!fin){fin=true;if(srNow===r)srNow=null;clearTimeout(w);clearTimeout(w2);res(v)}};
     const w=setTimeout(()=>{if(last)end({text:last,alts:[last]});else{srBad=true;end({fail:'stuck'})}},maxMs+6000),
       w2=setTimeout(()=>{if(last)end({text:last,alts:[last]})},maxMs+1500);
     try{r=new SR();r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=4;
@@ -230,7 +234,7 @@ async function listen(maxMs){
         last=t.trim();const live=$('#heard');if(live)live.textContent=last;if(f)end({text:last,alts:e.results.length===1?a:[last]})};
       r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){srBad=true;end({fail:'denied'})}else if(e.error==='no-speech')end({fail:'quiet'});else if(e.error!=='aborted')end(last?{text:last,alts:[last]}:{fail:'quiet'})};
       r.onend=()=>end(last?{text:last,alts:[last]}:{fail:'quiet'});
-      r.start();
+      r.start();srNow=r;
     }catch(e){srBad=true;end({fail:'stuck'})}
   });
 }
@@ -247,9 +251,10 @@ let mine=null;
 async function playMine(){if(!mine)return;hush();const q=playSeq;return new Promise(res=>{clipDone=res;if(purl)URL.revokeObjectURL(purl);purl=URL.createObjectURL(mine);player.src=purl;player.playbackRate=1;player.play().catch(()=>endClip(false))})}
 
 /* ---------- videos of yourself, kept on this phone ---------- */
-const VDB={open:()=>new Promise((ok,no)=>{const r=indexedDB.open('sa-video',1);r.onupgradeneeded=()=>r.result.createObjectStore('v',{keyPath:'id'});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
-  async tx(m,f){const db=await this.open();try{return await new Promise((ok,no)=>{const t=db.transaction('v',m),q=f(t.objectStore('v'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
-  put(o){return this.tx('readwrite',s=>s.put(o))},all(){return this.tx('readonly',s=>s.getAll())},get(id){return this.tx('readonly',s=>s.get(id))},del(id){return this.tx('readwrite',s=>s.delete(id))}};
+const VDB={open:()=>new Promise((ok,no)=>{const r=indexedDB.open('sa-video',1);r.onupgradeneeded=()=>{r.result.createObjectStore('v',{keyPath:'id'});r.result.createObjectStore('m',{keyPath:'id'})};r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}),
+  async tx(m,f){const db=await this.open();try{return await new Promise((ok,no)=>{const t=db.transaction(['v','m'],m),q=f(t.objectStore('v'),t.objectStore('m'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error)})}finally{db.close()}},
+  put(o){const m=Object.assign({},o,{mb:o.buf.byteLength/1e6});delete m.buf;return this.tx('readwrite',(v,k)=>{v.put(o);return k.put(m)})},
+  all(){return this.tx('readonly',(v,k)=>k.getAll())},get(id){return this.tx('readonly',v=>v.get(id))},del(id){return this.tx('readwrite',(v,k)=>{v.delete(id);return k.delete(id)})}};
 const vUrl=v=>URL.createObjectURL(new Blob([v.buf],{type:v.type}));
 
 /* ---------- views ---------- */
@@ -259,7 +264,7 @@ const TABS=[['today','Today',ico.road],['course','Course',ico.cap],['speak','Pra
 const PARENT={after:'today',check:'today',settings:'progress',help:'today',drill:'speak',dialogue:'speak',talk:'speak',ai:'speak',sprint:'speak',gap:'speak',builder:'speak',ear:'speak',level:'course',lesson:'course',fromar:'course',exam:'course',video:'course',videos:'progress',pack:'library',own:'library',item:'library'};
 function go(v,a=null,push=true){
   if(leave){const f=leave;leave=null;f()}
-  hush();if(rec)recStop();view=v;arg=a;draw();scrollTo(0,0);
+  unlisten(true);hush();if(rec)recStop();view=v;arg=a;draw();scrollTo(0,0);
   if(push)try{history.pushState({v,a},'')}catch(e){}
 }
 addEventListener('popstate',e=>{if(D){finish(false);return}const s=e.state;go(s?s.v:'today',s?s.a:null,false)});
@@ -282,7 +287,7 @@ today(){
   const st=S.set;curPlan=buildPlan();const s=summary(curPlan),ck=S.check.filter(item).length,d=S.days[E.dayKey()]||{min:0,say:0},du=due().length;
   const u=st.mode==='course'?nextUp():null,legs=[];if(u){legs.push(['You speak',`${s.spk} of ${s.min} min`]);if(s.rv)legs.push(['Then review',s.rv])}else{if(s.nw)legs.push(['New phrases',s.nw]);if(s.rv)legs.push(['From memory',s.rv]);if(s.sh)legs.push(['Sentences to shadow',s.sh]);if(s.tk)legs.push(['Conversations',s.tk]);legs.push(['Times you speak',s.turns])}
   return `<h1>${d.min>=1?`${Math.round(d.min)} minutes done today`:'Ready for the road'}</h1>
-  <p class="soft">${E.streak(S.days)?`${E.streak(S.days)} ${E.streak(S.days)===1?'day':'days'} in a row.`:'Start a drive, lock the phone, and answer out loud.'}</p>
+  <p class="soft">${E.streak(S.days)?`${E.streak(S.days)} ${E.streak(S.days)===1?'day':'days'} in a row.`:needsScreen()?'Start, and answer out loud.':'Start a drive, lock the phone, and answer out loud.'}</p>
   <section class="sign"><div>
     ${u?`<p style="margin:0 0 4px">Level ${u.v.n}, ${u.les?`lesson ${u.les.no} of 5`:'exam practice'}</p><h2 class="big" style="margin:0">${h(u.les?u.les.title:u.v.title)}</h2>${ar(u.les?u.les.ar:'جمل من الليفل كله قبل الامتحان')}`:`<h2 class="big" style="margin:0">Drive, ${s.min} min</h2>`}
     <ul class="legs">${legs.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join('')}</ul>
@@ -290,8 +295,8 @@ today(){
     <div class="mt six">${pick('mode',MODES,st.mode)}</div>
     <p class="small">${MODEINFO[st.mode]}</p>
     <button class="btn paint wide mt" data-a="drive">${ico.play}${u?(u.les?'Start the lesson':'Start practice'):'Start driving'}</button></div></section>
-  ${u&&u.exam&&!u.all?`<div class="note"><b>Level ${u.v.n} lessons are done.</b><p class="mt">When you are parked, take the speaking exam to open the next level.</p><button class="btn main" data-a="go" data-v="exam" data-x="${u.v.n}">Open the exam</button></div>`:''}${needsScreen()?`<div class="note">The teacher uses your phone's Arabic voice for now, so keep the screen on during lessons. The other modes play with the phone locked.</div>`:''}
-  ${S.seen?'':`<div class="note"><b>In the car</b><p class="mt">Press start before you move, then lock the phone. The sound keeps going.</p><p>The <b>previous</b> button on your steering wheel or headphones means say again. <b>Next</b> means skip. <b>Pause</b> stops the voice.</p><p class="ar" lang="ar">دوس ابدأ قبل ما تتحرك واقفل الشاشة. زرار «السابق» في الدركسيون يعني قول تاني، و«التالي» يعني عدّي.</p><button class="btn" data-a="seen">Got it</button></div>`}
+  ${u&&u.exam&&!u.all?`<div class="note"><b>Level ${u.v.n} lessons are done.</b><p class="mt">When you are parked, take the speaking exam to open the next level.</p><button class="btn main" data-a="go" data-v="exam" data-x="${u.v.n}">Open the exam</button></div>`:''}${st.mode==='course'&&needsScreen()?`<div class="note">The teacher uses your phone's Arabic voice for now, so keep the screen on during lessons. The other modes play with the phone locked.</div>`:''}
+  ${S.seen?'':`<div class="note"><b>In the car</b><p class="mt">${needsScreen()?'Press start before you move and leave the phone in its holder.':'Press start before you move, then lock the phone. The sound keeps going.'}</p><p>The <b>previous</b> button on your steering wheel or headphones means say again. <b>Next</b> means skip. <b>Pause</b> stops the voice.</p><p class="ar" lang="ar">دوس ابدأ قبل ما تتحرك${needsScreen()?'':' واقفل الشاشة'}. زرار «السابق» في الدركسيون يعني قول تاني، و«التالي» يعني عدّي.</p><button class="btn" data-a="seen">Got it</button></div>`}
   <h2>When you are parked</h2><div class="list">
   ${ck?link(`Check the ${ck} from your last drive`,'Two minutes. This is what makes them stay.','data-a="go" data-v="check" data-x="drive"',ico.again):''}
   ${link(du?`Review ${du} due today`:'Nothing due for review',du?'Recall it, then see the answer.':'Practice any phrase you already started.','data-a="go" data-v="check" data-x="due"',ico.book)}
@@ -311,7 +316,8 @@ level(n){const v=lvl(+n),o=open(v.n),x=S.course.exam[v.n]||{};return `${back('Co
   <h2>After this level</h2><ul class="can ar" lang="ar" dir="rtl">${v.can.map(c=>`<li>${h(c)}</li>`).join('')}</ul>
   <h2>Lessons</h2><div class="list">${v.lessons.map(l=>`<button class="item" data-a="go" data-v="lesson" data-x="${l.id}"><span class="t"><b>${h(l.title)}</b>${S.set.ar?`<span class="ar" lang="ar" style="text-align:left">${h(l.ar)}</span>`:''}</span>${S.course.done[l.id]?ico.tick:ico.go}</button>`).join('')}</div>
   <h2>Exam</h2><div class="list">${link('Say ten sentences',x.p1!=null?`Best: ${x.p1} of 10. You need 8.`:'From Arabic to English, out loud. You need 8.',`data-a="go" data-v="exam" data-x="${v.n}"`,ico.mic)}
-  ${link('Video of yourself',x.p2!=null?`Your score: ${x.p2} of 5. You need 4.`:`Speak to the camera for ${v.exam.sec} seconds, then watch it. You need 4 of 5.`,`data-a="go" data-v="video" data-x="${v.n}"`,ico.cam)}</div>`},
+  ${link('Video of yourself',x.p2!=null?`Your score: ${x.p2} of 5. You need 4.`:`Speak to the camera for ${v.exam.sec} seconds, then watch it. You need 4 of 5.`,`data-a="go" data-v="video" data-x="${v.n}"`,ico.cam)}</div>
+  ${o&&v.n!==S.course.from&&!(nextUp()&&nextUp().v.n===v.n)?`<div class="mt"><button class="btn" data-a="startAt" data-x="${v.n}">Continue the course from level ${v.n}</button></div>`:''}`},
 lesson(id){const l=LES[id],pl=lessonPlan(l),m=Math.round(pl.dur/60),k=Math.round(E.speakSec(pl.steps)/60),c='crs-'+id,tap=(cid,t,q)=>`<button class="say" data-a="say" data-x="${cid}"><span dir="ltr">${h(t)}${q?`<span class="ar" style="display:block;color:var(--soft);text-align:left" lang="ar" dir="rtl">${h(q)}</span>`:''}</span></button>`;
   return `${back('Level '+l.lv,'level',l.lv)}<h1>${h(l.title)}</h1>${ar(l.ar)}<p class="mt">${m} minutes. You speak for ${k} of them.${S.course.done[id]?' You finished this one.':''}</p>
   <button class="btn yes wide" style="min-height:64px;font-size:20px" data-a="lesson" data-x="${id}">${ico.play}Start the lesson</button>
@@ -352,7 +358,7 @@ library(){const o=ownItems();return `<h1>Words</h1><p class="soft">Whole phrases
 pack(id){const p=id==='own'?{id:'own',title:'My phrases',ar:'جملي',items:ownItems()}:DATA.packs.find(x=>x.id===id),on=S.set.focus.includes(id);
   return `${back('Words','library')}<h1>${h(p.title)}</h1>${ar(p.ar)}${id==='own'?`<div class="row mt"><button class="btn main" data-a="go" data-v="own">Add a phrase</button></div>`:`<div class="row mt"><button class="btn ${on?'':'main'}" data-a="focus" data-x="${id}">${on?'Stop using this topic':'Use this topic in my drives'}</button></div>`}
   <div class="list mt">${p.items.map(row).join('')||'<p class="item">No phrases yet.</p>'}</div>`},
-item(id){const i=item(id),m=mem(id)||{l:0};if(!i)return back('Words','library');const nx=m.l?(E.isDue(m)?'Due now':'Next review '+new Date(m.due).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Not started';
+item(id){const i=item(id),m=mem(id)||{l:0};if(!i)return back('Words','library');if(i.crs)return V.lesson(i.crs);const nx=m.l?(E.isDue(m)?'Due now':'Next review '+new Date(m.due).toLocaleDateString('en-GB',{day:'numeric',month:'short'})):'Not started';
   return `${back(i.own?'My phrases':DATA.packs.find(p=>p.id===i.pack).title,'pack',i.pack)}<h1>${h(i.p)}</h1>${ar(i.ar)}<p>${lane(m.l)} <span class="soft small">${nx}</span></p>
   <div class="row mt"><button class="btn main" data-a="say" data-x="${h(id)}.p">${ico.play}Listen</button><button class="btn" data-a="say" data-x="${h(id)}.w">Slowly</button></div>
   <h2>In a sentence</h2><p style="font-size:20px">${h(i.s)}</p><button class="btn" data-a="say" data-x="${h(id)}.s">${ico.play}Listen</button>
@@ -391,7 +397,7 @@ help(){return `${back('Today','today')}<h1>How it works</h1>
   <h2>The microphone</h2><p>Say it and get checked uses the phone's own speech recognition. It needs internet, and on some iPhone versions it freezes because of a known Apple bug. When that happens the app switches to record and compare. Closing and reopening the app usually brings it back.</p>
   <h2>Safety</h2><p>Research on voice systems in cars found that talking with a machine that must understand you takes more attention than listening. So the drive never waits for you to be understood. In heavy traffic, pause it.</p>`}
 };
-const needsScreen=()=>S.set.mode==='course'&&Object.keys(DATA.txt).length>0;
+const needsScreen=()=>!!curPlan&&curPlan.steps.some(x=>x.k==='clip'&&!hasClip(x.id));
 const row=i=>`<button class="item" data-a="go" data-v="item" data-x="${h(i.id)}"><span class="t"><b>${h(i.p)}</b>${S.set.ar&&i.ar?`<span class="ar" lang="ar" style="text-align:left">${h(i.ar)}</span>`:''}</span>${lane((mem(i.id)||{}).l)}</button>`;
 function aiPrompt(){const l=learned().filter(i=>mem(i.id).l<=3).slice(-12).concat(fresh(12)).slice(0,12).map(i=>'- '+i.p).join('\n');
   return `You are my English speaking partner. I am a maintenance and automation engineer in a pharmaceutical plant. My English is intermediate: I understand well, but I forget words when I speak.\n\nRun a voice role play about my work: a meeting, a breakdown, an audit or a supplier call. Pick one and start.\nRules:\n- One or two short sentences per turn, then stop and wait for me.\n- Push me to use these phrases, without saying them first:\n${l}\n- If I am stuck, give me the first two words only.\n- After every five turns, tell me my two most important mistakes and make me repeat the correct sentence.\n- Keep going until I say "stop".`}
@@ -404,12 +410,12 @@ after.check=k=>{
   if(!tot){box.innerHTML='<h1>Nothing to review yet</h1><p>Take your first drive, or start with a few phrases now.</p><button class="btn main" data-a="go" data-v="drill">Say it and get checked</button>';return}
   const ask=()=>{
     if(i>=q.length){box.innerHTML=`<h1>${good} of ${tot} from memory</h1><p class="soft">${good===tot?'All of them. They come back later, with more days in between.':'The ones you missed come back soon.'}</p><button class="btn main" data-a="go" data-v="today">Done</button>`;return}
-    const x=q[i];box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><h1>${h(x.cue)}</h1>${ar(x.ar)}<p class="soft mt">Say it out loud, then look.</p>
+    const x=q[i];box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><h1 dir="auto">${h(x.cue)}</h1>${ar(x.ar)}<p class="soft mt">Say it out loud, then look.</p>
       <div class="row mt"><button class="btn main" data-b="show">Show the phrase</button><button class="btn fix" data-b="cue" aria-label="Hear the situation">${ico.play}</button></div>`;
     box.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;
       if(a==='cue')play(x.id+'.q');
-      if(a==='show'){play(x.id+'.p');box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><p class="soft">${h(x.cue)}</p><section class="sign"><div><p class="big">${h(x.p)}</p>${ar(x.ar)}</div></section><p style="font-size:19px">${h(x.s)}</p>
-        <div class="row"><button class="btn" data-b="p">${ico.play}Phrase</button><button class="btn" data-b="s">${ico.play}Sentence</button></div>${x.n?`<div class="note">${h(x.n)}</div>`:''}
+      if(a==='show'){play(x.id+'.p');box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><p class="soft" dir="auto">${h(x.cue)}</p><section class="sign"><div><p class="big">${h(x.p)}</p>${ar(x.ar)}</div></section>${x.crs?'':`<p style="font-size:19px">${h(x.s)}</p>`}
+        <div class="row"><button class="btn" data-b="p">${ico.play}Phrase</button>${x.crs?'':`<button class="btn" data-b="s">${ico.play}Sentence</button>`}</div>${x.n?`<div class="note">${h(x.n)}</div>`:''}
         <h2>Did you say it?</h2><div class="row"><button class="btn" data-g="0">No</button><button class="btn" data-g="1">With effort</button><button class="btn yes" data-g="2">Yes</button><button class="btn yes" data-g="3">Easily</button></div>`}
       if(a==='p'||a==='s')play(x.id+'.'+a)};
   };
@@ -424,15 +430,15 @@ function fromArabic(box,q,o){
   function face(){if(i>=q.length){tk++;o.end(good,miss);return}
     const x=q[i];box.innerHTML=`${bar()}<p class="soft">${o.label} ${i+1} of ${q.length}</p><h1 class="ar" lang="ar" dir="rtl" style="font-size:27px">${h(x.cue)}</h1>
       <button class="btn yes wide mt" data-b="mic" style="min-height:72px;font-size:20px">${ico.mic}${srBad?'I said it, show me':'Say it in English'}</button><p id="heard" class="soft mt" aria-live="polite"></p><div class="row"><button class="btn" data-b="q">${ico.play}Hear it in Arabic</button><button class="btn" data-b="pass">I do not know</button></div>${srBad?'<p class="soft small mt">Speech recognition is not answering here, so you judge yourself. Say it out loud first.</p>':''}`}
-  function res(c,heard){const x=q[i],ok=c&&c.score>=.7;box.innerHTML=`${bar()}<section class="sign ${ok?'go':''}"><div><p style="margin:0">${c?(ok?'Good':'Compare'):'The sentence'}</p><p class="big" style="font-size:26px">${c?c.words.map(w=>w.ok?h(w.w):`<u>${h(w.w)}</u>`).join(' '):h(x.p)}</p></div></section>${heard?`<p class="soft">I heard: ${h(heard)}</p>`:''}
-      <div class="row">${ok?`<button class="btn yes" data-b="ok">Next</button>`:`<button class="btn" data-b="no">I missed it</button><button class="btn yes" data-b="ok">${c?'I said it another correct way':'I said it'}</button>`}</div><div class="row mt"><button class="btn" data-b="p">${ico.play}Listen</button>${c&&!o.exam?`<button class="btn" data-b="re">${ico.again}Again</button>`:''}</div>`;play(x.id+'.p')}
+  function res(c,heard,gave){const x=q[i],ok=c&&c.score>=.7;box.innerHTML=`${bar()}<section class="sign ${ok?'go':''}"><div><p style="margin:0">${c?(ok?'Good':'Compare'):'The sentence'}</p><p class="big" style="font-size:26px">${c?c.words.map(w=>w.ok?h(w.w):`<u>${h(w.w)}</u>`).join(' '):h(x.p)}</p></div></section>${heard?`<p class="soft">I heard: ${h(heard)}</p>`:''}
+      <div class="row">${ok?`<button class="btn yes" data-b="ok">Next</button>`:`<button class="btn ${gave&&o.exam?'main':''}" data-b="no">${gave&&o.exam?'Next':'I missed it'}</button>${gave&&o.exam?'':`<button class="btn yes" data-b="ok">${c?'I said it another correct way':'I said it'}</button>`}`}</div><div class="row mt"><button class="btn" data-b="p">${ico.play}Listen</button>${c&&!o.exam?`<button class="btn" data-b="re">${ico.again}Again</button>`:''}</div>`;play(x.id+'.p')}
   const next=ok=>{const x=q[i];if(ok)good++;else miss.push(x);if(mem(x.id)&&mem(x.id).l){if(!ok||E.isDue(mem(x.id)))S.items[x.id]=E.grade(mem(x.id),ok?2:0)}else S.items[x.id]=E.driveMark(mem(x.id),false);day().rev++;save();hush();i++;face()};
   async function mic(){if(busy)return;hush();if(srBad){day().say++;save();res();return}const n=++tk;busy=true;const b=box.querySelector('[data-b=mic]');b.disabled=true;b.innerHTML=ico.mic+'Listening';
     const r=await listen(4500+q[i].p.length*90);if(!live(n))return;busy=false;
     if(r.fail){toast(r.fail==='quiet'?'I did not hear anything. Tap and speak right away.':r.fail==='denied'?'The microphone is blocked. Allow it in your browser settings.':'Speech recognition is not answering. Judge yourself this time.');face();return}
     let best=null;for(const a of r.alts.concat(r.text)){const c=E.compare(q[i].p,a);if(!best||c.score>best.score)best=Object.assign(c,{t:a})}day().say++;save();res(best,best.t)}
   box.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;if(a!=='mic'){tk++;busy=false}
-    if(a==='mic'||a==='re'){if(a==='re')face();mic()}if(a==='q'){if(busy)return;play(q[i].id+'.q')}if(a==='p')play(q[i].id+'.p');if(a==='pass'){hush();res()}if(a==='ok')next(true);if(a==='no')next(false)};
+    if(a==='mic'||a==='re'){if(a==='re')face();mic()}if(a==='q'){hush();face();play(q[i].id+'.q')}if(a==='p')play(q[i].id+'.p');if(a==='pass'){hush();res(null,'',true)}if(a==='ok')next(true);if(a==='no')next(false)};
   face();
 }
 after.fromar=id=>{const q=[...Array(12)].map((_,n)=>byId['crs-'+id+'-d'+n]),box=$('#fa');
@@ -463,7 +469,7 @@ after.video=n=>{
   function stop(){clearInterval(t);t=null;if(mr&&mr.state!=='inactive')mr.stop()}
   async function saved(){const me=tk,sec=X.sec-left,blob=new Blob(buf,{type:(mr&&mr.mimeType)||'video/mp4'});mr=null;off();
     if(sec<8){toast('That was very short. Try again and keep talking.');start();return}
-    const o={id:'v'+Date.now(),lv:day1?'day1':+n,at:Date.now(),sec,type:blob.type,buf:await blob.arrayBuffer()};let kept=true;try{await VDB.put(o)}catch(e){kept=false}
+    const o={id:'v'+Date.now(),lv:day1?'day1':+n,at:Date.now(),sec,type:blob.type,buf:await blob.arrayBuffer()};let kept=true;if(!demo)try{await VDB.put(o)}catch(e){kept=false}
     if(me!==tk)return;const d=day();d.say+=5;d.spk=(d.spk||0)+sec/60;d.min+=sec/60;save();url=vUrl(o);
     box.innerHTML=`<h1>Watch yourself</h1><video class="vid" src="${url}" controls playsinline></video>${kept?'':'<div class="note">This phone has no space to keep the video. You can still watch it now.</div>'}
       ${X.points?`<h2>Mark what is true</h2><p class="soft">Be honest. Nobody else sees this.</p><div class="list">${X.points.map((p,i)=>`<label class="sw"><span class="ar" lang="ar" dir="rtl" style="flex:1">${h(p)}</span><input type="checkbox" data-p="${i}"></label>`).join('')}</div><button class="btn yes wide mt" data-b="score">Save my score</button>`:`<p>Saved. Watch it again after level 3.</p><button class="btn yes wide" data-a="go" data-v="course">Done</button>`}
@@ -477,7 +483,9 @@ after.video=n=>{
 };
 after.videos=async()=>{const e=$('#vl'),urls=[];onLeave(()=>urls.forEach(u=>URL.revokeObjectURL(u)));let a=[];try{a=await VDB.all()}catch(x){}if(!e.isConnected)return;
   if(!a.length){e.innerHTML='<p>No videos yet. Record your first day, so you have something to compare with.</p><button class="btn main" data-a="go" data-v="video" data-x="day1">Record my first day</button>';return}
-  a.sort((x,y)=>x.at-y.at);e.innerHTML=a.map(v=>{const u=vUrl(v);urls.push(u);return `<h2>${v.lv==='day1'?'First day':'Level '+v.lv}, ${new Date(v.at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</h2><video class="vid" src="${u}" controls playsinline preload="metadata"></video><div class="row mt"><a class="btn" href="${u}" download="say-again-${v.lv}-${E.dayKey(v.at)}.${/mp4/.test(v.type)?'mp4':'webm'}">Save to files</a><button class="btn" data-a="delVideo" data-x="${v.id}">Delete</button></div>`}).join('')};
+  a.sort((x,y)=>x.at-y.at);e.innerHTML=a.map(v=>`<h2>${v.lv==='day1'?'First day':'Level '+v.lv}, ${new Date(v.at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</h2><div data-v1="${v.id}"><button class="btn main wide" data-b="open">${ico.play}Watch (${Math.max(1,Math.round(v.mb))} MB)</button></div>`).join('');
+  e.onclick=async ev=>{const b=ev.target.closest('[data-b=open]');if(!b||b.disabled)return;b.disabled=true;const box=b.closest('[data-v1]');let v=null;try{v=await VDB.get(box.dataset.v1)}catch(x){}if(!box.isConnected)return;if(!v){toast('This video could not be opened.');b.disabled=false;return}
+    const u=vUrl(v);urls.push(u);box.innerHTML=`<video class="vid" src="${u}" controls playsinline></video><div class="row mt"><a class="btn" href="${u}" download="say-again-${v.lv}-${E.dayKey(v.at)}.${/mp4/.test(v.type)?'mp4':'webm'}">Save to files</a><button class="btn" data-a="delVideo" data-x="${v.id}">Delete</button></div>`}};
 
 /* ---------- say it and get checked ---------- */
 after.drill=one=>{
@@ -486,7 +494,7 @@ after.drill=one=>{
   if(!q.length)q=pool().slice(0,8);
   let i=0,full=false,ok=0,auto=false,tries=0,busy=false,tk=0;leave=()=>{tk=-1};const live=n=>n===tk; // every tap takes a new ticket, so older work stops
   const target=()=>full?q[i].s:q[i].p,clip=()=>q[i].id+(full?'.s':'.p');
-  const shell=(mid,foot)=>{const x=q[i];box.innerHTML=`<div class="meter"><i style="width:${(i+(full?.5:0))/q.length*100}%"></i></div><p class="soft">${h(x.cue)}</p>${mid}${foot}`};
+  const shell=(mid,foot)=>{const x=q[i];box.innerHTML=`<div class="meter"><i style="width:${(i+(full?.5:0))/q.length*100}%"></i></div><p class="soft" dir="auto">${h(x.cue)}</p>${mid}${foot}`};
   function face(){
     if(i>=q.length){box.innerHTML=`<h1>${ok} of ${q.length} clear</h1><p class="soft">${ok===q.length?'Clear every time.':'The others come back tomorrow.'}</p><div class="row"><button class="btn main" data-b="more">Another round</button><button class="btn" data-a="go" data-v="speak">Done</button></div>`;return}
     const x=q[i];shell(`<section class="sign"><div><p class="big">${h(target())}</p>${full?'':ar(x.ar)}</div></section>`,
@@ -496,7 +504,7 @@ after.drill=one=>{
       <button class="btn wide" data-b="skip">Skip</button>`);
   }
   function step(good){ // phrase, then the full sentence, then the next phrase
-    tries=0;if(!full){if(!good){mark(q[i].id,0);i++}else full=true}else{if(good)ok++;mark(q[i].id,good?2:1);full=false;i++}
+    tries=0;if(!full&&!q[i].crs){if(!good){mark(q[i].id,0);i++}else full=true}else{if(good)ok++;mark(q[i].id,good?2:1);full=false;i++}
     face();
   }
   async function mic(n=++tk){
@@ -508,7 +516,7 @@ after.drill=one=>{
     let best=null;for(const a of r.alts.concat(r.text)){const c=E.compare(target(),a);if(!best||c.score>best.score)best=Object.assign(c,{t:a})}
     day().say++;save();const good=best.score>=(full?.75:.85);tries++;
     shell(`<section class="sign ${good?'go':''}"><div><p>${good?'Clear':best.score>=.5?'Almost':'Not yet'}</p><p class="big">${Math.round(best.score*100)}%</p></div></section><p class="words">${best.words.map(w=>`<span class="${w.ok?'y':'n'}">${h(w.w)}</span>`).join(' ')}</p><p class="soft mt">I heard: ${h(best.t)}</p>`,
-     `<div class="row"><button class="btn ${good?'':'main'}" data-b="mic2">${ico.again}Say it again</button><button class="btn ${good?'yes':''}" data-b="${good?'good':'bad'}">${good?(full?'Next phrase':'Now the sentence'):'Move on'}</button></div><button class="btn wide mt" data-b="hear">${ico.play}Listen again</button>`);
+     `<div class="row"><button class="btn ${good?'':'main'}" data-b="mic2">${ico.again}Say it again</button><button class="btn ${good?'yes':''}" data-b="${good?'good':'bad'}">${good?(full||q[i].crs?'Next phrase':'Now the sentence'):'Move on'}</button></div><button class="btn wide mt" data-b="hear">${ico.play}Listen again</button>`);
     if(auto){await play(good?'coach.good':tries<3?'coach.tryagain':'coach.moveon');if(!live(n)||!auto)return;if(good||tries>=3)step(good);else face();run()}
   }
   async function run(){if(i>=q.length||tk<0)return;const n=++tk;await wait(250);if(!live(n))return;if(tries===0&&!full)await play(q[i].id+'.q');if(!live(n))return;await play(clip());if(live(n))mic(n)}
@@ -584,14 +592,14 @@ after.sprint=()=>{
   const box=$('#gm');let left=60,sc=0,miss=[],t=null,q=[],x,lockd=false;leave=()=>clearInterval(t);
   box.innerHTML='<h1>Sprint</h1><p>Read the situation and tap the phrase that fits. A wrong tap costs three seconds.</p><button class="btn yes wide" data-b="go">Start the clock</button>';
   const next=()=>{lockd=false;if(!q.length)q=E.shuffle(gamePool());x=q.pop();const o=E.shuffle([x].concat(others(x,3)));
-    box.innerHTML=`<div class="row"><span class="count" id="cl" style="font-size:32px">${left}</span><span class="count fix" style="font-size:32px">${sc}</span></div><h2 style="margin-top:10px">${h(x.cue)}</h2><div class="opts">${o.map(i=>`<button class="opt" data-o="${h(i.id)}">${h(i.p)}</button>`).join('')}</div>`};
+    box.innerHTML=`<div class="row"><span class="count" id="cl" style="font-size:32px">${left}</span><span class="count fix" style="font-size:32px">${sc}</span></div><h2 style="margin-top:10px" dir="auto">${h(x.cue)}</h2><div class="opts">${o.map(i=>`<button class="opt" data-o="${h(i.id)}">${h(i.p)}</button>`).join('')}</div>`};
   const end=()=>{clearInterval(t);const best=sc>(S.best||0);if(best){S.best=sc;save()}box.innerHTML=over(`${sc} ${sc===1?'phrase':'phrases'}`,best&&sc?'Your best so far.':`Your best is ${S.best||0}.`,'sprint')+(miss.length?`<h2>Look at these again</h2><div class="list">${[...new Set(miss)].map(row).join('')}</div>`:'')};
   box.addEventListener('click',e=>{if(e.target.closest('[data-b=go]')){next();t=setInterval(()=>{left--;const c=$('#cl');if(c)c.textContent=Math.max(0,left);if(left<=0)end()},1000);return}
     const b=e.target.closest('[data-o]');if(!b||lockd||left<=0)return;lockd=true;const ok=b.dataset.o===x.id;b.classList.add(ok?'y':'n');gmark(x.id,ok);if(ok)sc++;else{left-=3;miss.push(x);box.querySelectorAll('.opt').forEach(z=>{if(z.dataset.o===x.id)z.classList.add('y')})}
     setTimeout(()=>{if(left>0&&box.isConnected)next()},ok?260:1200)});
 };
 after.gap=()=>{
-  const box=$('#gm');let q=E.shuffle(gamePool()).slice(0,8),i=0,sc=0,done=false;
+  const box=$('#gm');let q=E.shuffle(gamePool().filter(x=>!x.crs)).slice(0,8),i=0,sc=0,done=false;if(q.length<8)q=E.shuffle(pool()).slice(0,8);
   const face=()=>{done=false;if(i>=q.length){box.innerHTML=over(`${sc} of ${q.length}`,sc===q.length?'Every one right.':'Missed phrases come back tomorrow.','gap');return}
     const x=q[i],o=E.shuffle([x].concat(others(x,3))),k=x.s.toLowerCase().indexOf(x.p.toLowerCase()),s=k<0?x.cue:x.s.slice(0,k)+'______'+x.s.slice(k+x.p.length);
     box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><h1 style="font-size:25px">${h(s)}</h1>${ar(x.ar)}<div class="opts">${o.map(z=>`<button class="opt" data-o="${h(z.id)}">${h(z.p)}</button>`).join('')}</div><div id="nx" class="mt"></div>`};
@@ -643,7 +651,7 @@ const act={
   go(d){go(d.v,d.x||null)},
   set(d){const v=['min','rate'].includes(d.k)?+d.v:d.v;S.set[d.k]=v;save();const y=scrollY;draw();scrollTo(0,y)},
   drive(){startDrive(curPlan||buildPlan())},seen(){S.seen=true;save();draw()},
-  lesson(d){startDrive(lessonPlan(LES[d.x]),{back:null})},startAt(d){if(!confirm('Start the course from level '+d.x+'?'))return;S.course.from=+d.x;save();draw()},async delVideo(d){if(!confirm('Delete this video for good?'))return;await VDB.del(d.x);go('videos',null,false)},
+  lesson(d){startDrive(lessonPlan(LES[d.x]),{back:null})},startAt(d){if(!confirm('Continue the course from level '+d.x+'?'))return;S.course.from=+d.x;save();draw()},async delVideo(d){if(!confirm('Delete this video for good?'))return;await VDB.del(d.x);go('videos',null,false)},
   dstop(){finish(false)},dtoggle:cmd.toggle,dagain:cmd.again,dnext:cmd.next,
   role(){role()},line(d){const D0=curD(),i=+d.i;hl(i);play(`dlg-${D0.id}.${i}`).then(()=>hl(-1))},allLines(){playLines('')},allCall(){playLines('t')},
   dlgdrive(){startDrive(E.plan({mode:'dialogue',min:5,dialogues:[curD()],call:S.set.call,gap:S.set.gap},clipSec),{back:['dialogue',arg]})},

@@ -24,13 +24,19 @@ with sync_playwright() as p:
     A('.say >> nth=0'); A('[data-a=lesson]'); g.wait_for_function('__sa.D&&__sa.D.P'); time.sleep(2); ok('lesson plays',g.evaluate('__sa.D.P.playing()')); shot('c-drive')
     g.evaluate('()=>{const D=__sa.D,k=D.line.findIndex(s=>s.turn&&s.show.arb);D.P.seek(D.line[k].t0+.2)}'); time.sleep(.5); shot('c-drive-ar'); ok('Arabic prompt on your turn','Say it in English' in g.inner_text('#dstate'))
     g.evaluate('()=>{const D=__sa.D,k=D.line.findIndex(s=>s.open&&s.show.sub);D.P.seek(D.line[k].t0+.2)}'); time.sleep(.5); shot('c-drive-free')
-    g.evaluate('()=>{const D=__sa.D,u=D.pl.units.find(x=>x.les);D.P.seek(D.line.find(s=>s.u===u.i).t0)}'); g.wait_for_function('!__sa.D',timeout=60000); time.sleep(.3); ok('lesson done',"l1-1" in g.evaluate('Object.keys(__sa.S.course.done)') and 'Lesson done' in g.inner_text('#app')); shot('c-after')
+    g.evaluate('()=>{const D=__sa.D,u=D.pl.units.find(x=>x.les);for(let i=0;i<25;i++)D.said.add(i);D.P.seek(D.line.find(s=>s.u===u.i).t0)}'); g.wait_for_function('!__sa.D',timeout=60000); time.sleep(.3); ok('lesson done',"l1-1" in g.evaluate('Object.keys(__sa.S.course.done)') and 'Lesson done' in g.inner_text('#app')); shot('c-after')
     A('#nav [data-v=today]'); ok('next lesson is 2','lesson 2' in g.inner_text('.sign'))
     # from Arabic
     A('#nav [data-v=course]'); A('[data-v=lesson]'); A('[data-v=fromar]'); shot('c-fromar'); g.evaluate("window.__say=()=>'I am in charge of bananas'")
     A('[data-b=mic]'); g.wait_for_selector('#fa u',timeout=8000); shot('c-fromar-miss'); A('[data-b=re]'); g.wait_for_selector('#fa u'); A('[data-b=no]')
-    for _ in range(11): A('[data-b=pass]'); A('[data-b=ok]')
+    for _ in range(11): A('[data-b=q]'); A('[data-b=pass]'); A('[data-b=ok]')
     ok('from Arabic ends','11 of 12' in g.inner_text('#fa'))
+    # locked drives stay locked after a lesson; games skip course sentences; exam cannot be passed silently
+    A('#nav [data-v=today]')
+    for m in ('mixed','recall','shadow'):
+        A(f'[data-k=mode][data-v={m}]'); A('[data-k=min][data-v="45"]'); ok(m+' plays locked',g.evaluate("__sa.buildPlan().steps.every(s=>s.k!=='clip'||DATA.idx[s.id])"))
+    A('[data-k=mode][data-v=course]'); A('[data-k=min][data-v="20"]')
+    g.evaluate("__sa.go('exam','1')"); A('[data-c1]'); A('[data-b=pass]'); ok('no free pass',g.locator('[data-b=ok]').count()==0)
     # exam gate
     A('#nav [data-v=course]'); A('[data-v=level] >> nth=1'); ok('level 2 closed','opens after' in g.inner_text('#app')); shot('c-level2',True)
     g.evaluate("()=>{__sa.S.course.done={'l1-1':1,'l1-2':1,'l1-3':1,'l1-4':1,'l1-5':1}}"); A('#nav [data-v=today]'); ok('exam practice after five lessons','exam practice' in g.inner_text('.sign')); shot('c-today-exam',True); A('[data-a=drive]'); g.wait_for_function('__sa.D&&__sa.D.P'); time.sleep(.6); d=g.evaluate('__sa.D.pl.dur/60'); ok('exam practice length',15<d<22,d); A('[data-a=dstop]')
@@ -43,9 +49,9 @@ with sync_playwright() as p:
     A('[data-b=score]'); ok('level passed','Level 1 passed' in g.inner_text('#vd')); shot('c-passed'); A('#nav [data-v=today]'); ok('level 2 starts','Level 2, lesson 1' in g.inner_text('.sign'))
     # leave with camera on
     A('#nav [data-v=course]'); A('#d1 .btn'); A('[data-b=cam]'); g.wait_for_selector('#pv'); g.evaluate('window.__st=document.querySelector("#pv").srcObject'); A('[data-b=rec]'); time.sleep(.4); A('#nav [data-v=today]'); time.sleep(.3); ok('camera off when leaving',g.evaluate('__st.getTracks().every(t=>t.readyState==="ended")'))
-    A('#nav [data-v=progress]'); A('[data-v=videos]'); time.sleep(.4); ok('video kept',g.locator('video').count()==1); shot('c-videos',True)
+    A('#nav [data-v=progress]'); A('[data-v=videos]'); time.sleep(.4); A('[data-b=open]'); g.wait_for_selector('video'); ok('video kept',g.locator('video').count()==1); shot('c-videos',True)
     with g.expect_download() as dl: A('a[download]')
-    ok('video saved',dl.value.suggested_filename.startswith('say-again-1-')); A('[data-a=delVideo]'); time.sleep(.4); ok('video deleted',g.locator('video').count()==0)
+    ok('video saved',dl.value.suggested_filename.startswith('say-again-1-')); A('[data-a=delVideo]'); time.sleep(.4); ok('video deleted',g.locator('[data-v1]').count()==0)
     A('#nav [data-v=course]'); A('[data-v=level] >> nth=3'); A('[data-a=startAt]'); A('#nav [data-v=today]'); ok('start from level 4','Level 4, lesson 1' in g.inner_text('.sign'))
     A('[data-k=min][data-v="45"]'); d=g.evaluate('__sa.buildPlan().dur/60'); ok('45 min has lesson and review',35<d<47,d)
     g.evaluate('__sa.setSR(true)'); A('#nav [data-v=course]'); A('[data-v=lesson]'); A('[data-v=fromar]'); A('[data-b=mic]'); ok('self judge without recogniser','I said it' in g.inner_text('#fa')); shot('c-self')

@@ -63,12 +63,12 @@ function recall(P,it,stage){
   P.rest(.5);
 }
 function shadow(P,it){
-  const i=it.id,s={big:it.s,ar:it.ar};
+  const i=it.id,s={big:it.s,ar:it.ar},S=i+(it.crs?'.p':'.s');
   P.unit('shadow',i,'Shadowing');
-  P.clip(i+'.s',s);P.turn(i+'.s',s);
+  P.clip(S,s);P.turn(S,s);
   if(it.c.length>1)it.c.forEach((c,k)=>{const x={big:c};P.clip(i+'.c'+k,x);P.turn(i+'.c'+k,x)});
-  P.clip(i+'.s',s);P.turn(i+'.s',s);
-  P.clip(i+'.s',{big:it.s,ar:it.ar,with:1});P.rest(.8);
+  P.clip(S,s);P.turn(S,s);
+  P.clip(S,{big:it.s,ar:it.ar,with:1});P.rest(.8);
 }
 function dialogue(P,d,call){
   const id=n=>'dlg-'+d.id+'.'+n,L=n=>({big:d.lines[n][1],who:d.lines[n][0]===d.you?'You':'Them'});
