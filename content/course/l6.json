@@ -1,0 +1,587 @@
+{
+ "n": 6,
+ "title": "Meetings",
+ "ar": "الاجتماعات",
+ "can": [
+  "أقدر أفتح اجتماع بالإنجليزي وأمشّيه في وقته",
+  "أقدر أدخل في الكلام، وأكمل فكرتي لو حد قاطعني",
+  "أقدر أختلف مع أي حد بأدب، وأقترح بديل",
+  "أقدر أطلع من الاجتماع بقرار، وكل مهمة ليها صاحب"
+ ],
+ "lessons": [
+  {
+   "id": "l6-1",
+   "title": "Open and run a meeting",
+   "ar": "افتح الاجتماع وامشّيه",
+   "intro": [
+    "كله دخل على تيمز، والكاميرات مفتوحة، وفي سكوت غريب، وكلهم مستنيينك إنت تبدأ.",
+    "أول عشر ثواني دول هم أصعب حتة، لأنك بتفكر في الموضوع وفي الإنجليزي في نفس الوقت.",
+    "فهنخلي البداية محفوظة زي اسمك: شكر، وهدف، ووقت، وبعدها تنقل من نقطة لنقطة.",
+    "ولما البداية تطلع سلسة، صدقني، باقي الاجتماع بيمشي لوحده."
+   ],
+   "warm": {
+    "ar": "جاوبني على طول: عندك كام اجتماع في الأسبوع، ومين أكتر واحد بيتكلم فيهم؟",
+    "en": "How many meetings do you have every week, and who talks the most?",
+    "sec": 18
+   },
+   "teach": [
+    {
+     "p": "Thanks for joining, everyone. Let's get started.",
+     "ex": [
+      "جملتين يكسروا السكوت: شكر سريع، وإشارة إننا بدأنا. ما تستناش لحد ما الكل يبطل كلام.",
+      "لو هتشكر حد على حاجة عملها، بعد كلمة شكرا ييجي الفعل بنفس الشكل اللي هتسمعه دلوقتي."
+     ],
+     "drills": [
+      {"ar": "شكرا إنكم جيتوا، يا جماعة. يلا نبدأ.", "en": "Thanks for coming, everyone. Let's get started."},
+      {"ar": "شكرا إنكم استنيتوا. يلا نكمل.", "en": "Thanks for waiting. Let's continue."},
+      {"ar": "شكرا إنكم جيتوا بدري. يلا نبدأ بأول نقطة.", "en": "Thanks for coming early. Let's start with the first point."}
+     ]
+    },
+    {
+     "p": "We're here to decide when to start the project.",
+     "ex": [
+      "جملة الهدف دي بتوفر عليك نص ساعة رغي، لأن أي حد يخرج برة الموضوع هترجّعه بيها.",
+      "إحنا بنفكر بكلمة عشان، فبنحط كلمتين مكان واحدة قبل الفعل. الإنجليزي بيكتفي بأصغر كلمة فيهم."
+     ],
+     "drills": [
+      {"ar": "إحنا هنا عشان نحل مشكلة واحدة.", "en": "We're here to solve one problem."},
+      {"ar": "إحنا هنا عشان نتكلم عن خطة الشهر الجاي.", "en": "We're here to talk about next month's plan."},
+      {"ar": "إحنا هنا عشان نقرر نوقف الخط إمتى.", "en": "We're here to decide when to stop the line."}
+     ]
+    },
+    {
+     "p": "We have thirty minutes, so let's be quick.",
+     "ex": [
+      "كلنا عارفين الاجتماع اللي كان ربع ساعة وبقى ساعتين. الجملة دي هي الفرامل.",
+      "وفي سر صغير فيها: إنت مش بتأمر حد، إنت بتقول يلا بينا كلنا، فمحدش بيزعل."
+     ],
+     "drills": [
+      {"ar": "معانا ساعة، فخلينا نبدأ بالميزانية.", "en": "We have an hour, so let's start with the budget."},
+      {"ar": "معانا عشر دقايق بس، فخلينا نركز.", "en": "We only have ten minutes, so let's focus."},
+      {"ar": "معانا ضيوف النهارده، فخلينا نتكلم إنجليزي.", "en": "We have guests today, so let's speak English."}
+     ]
+    },
+    {
+     "p": "Let's move on to the next point.",
+     "ex": [
+      "دي بتقفل نقطة وتفتح اللي بعدها، من غير ما تكسف اللي بيتكلم.",
+      "استنى لما ياخد نفسه، وقولها بابتسامة. لو استنيت لحد ما يخلص خالص، ممكن تستنى لبكرة."
+     ],
+     "drills": [
+      {"ar": "يلا ننقل على السؤال اللي بعده.", "en": "Let's move on to the next question."},
+      {"ar": "شكرا، ده واضح. يلا ننقل على الميزانية.", "en": "Thanks, that's clear. Let's move on to the budget."},
+      {"ar": "سؤال حلو، بس يلا ننقل على آخر نقطة.", "en": "Good question, but let's move on to the last point."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Sofia, a training manager from Spain",
+    "sex": "f",
+    "set": [
+     "إنت اللي مدير الاجتماع النهارده، وصوفيا داخلة معاكم من إسبانيا.",
+     "عايز تطلع بمعاد للتدريب، وهي بتحب تفتح مواضيع تانية."
+    ],
+    "lines": [
+     ["T", "Hello. I think everyone is here now."],
+     ["Y", "اشكرهم كلهم إنهم انضموا، وقول يلا نبدأ.", "Thanks for joining, everyone. Let's get started."],
+     ["T", "Sorry, I didn't see the agenda. What's the goal today?"],
+     ["Y", "قولها إنكم هنا عشان تقرروا تبدأوا التدريب إمتى.", "We're here to decide when to start the training."],
+     ["T", "Okay. I also have a lot of questions about the budget."],
+     ["Y", "قولها دي نقطة مهمة، بس معاكم نص ساعة، فخلينا نبدأ بالمعاد.", "That's important, but we have thirty minutes, so let's start with the date."],
+     ["T", "Fine. For me, the first week of March is good."],
+     ["Y", "قولها ممتاز، المعاد ده مناسب ليكم كمان.", "Great. That works for us too."],
+     ["T", "Wonderful. Can we talk about the money now?"],
+     ["Y", "قولها أكيد، ويلا ننقل على النقطة اللي بعدها.", "Sure. Let's move on to the next point."],
+     ["T", "Thank you. I like how you run a meeting."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "إنت مدير الاجتماع دلوقتي، والناس كلها قدامك. افتح الاجتماع لوحدك.",
+     "اشكرهم، وقول الهدف، وقول معاكم وقت قد إيه، وابدأ أول نقطة."
+    ],
+    "en": "Open a meeting with your team. Give the goal and the time, then start the first point.",
+    "sec": 40,
+    "use": ["Thanks for joining", "We're here to", "so let's"],
+    "model": [
+     "Good morning. Thanks for joining, everyone. Let's get started.",
+     "We're here to decide how to prepare for the summer shutdown.",
+     "We have thirty minutes, so let's be quick.",
+     "First, I'll show you the plan, and then I need your opinion.",
+     "At the end, we'll agree on who does what.",
+     "So, let's start with the first point, which is the date."
+    ]
+   },
+   "end": [
+    "احفظ أول عشر ثواني زي ما إنت حافظ نمرة تليفونك: شكر، هدف، وقت.",
+    "قبل أول اجتماع ليك النهارده أو بكرة، افتحه لنفسك بالإنجليزي في العربية، مرتين بصوت عالي."
+   ]
+  },
+  {
+   "id": "l6-2",
+   "title": "Interrupt, add a point, hold the floor",
+   "ar": "ادخل في الكلام وامسك دورك",
+   "intro": [
+    "بيحصلك كده؟ عندك فكرة ممتازة، تفضل ترتبها في دماغك، وعلى ما تجهز يكونوا نقلوا على موضوع تاني.",
+    "المشكلة مش في الفكرة، المشكلة إنك مستني جملة كاملة من غير ولا غلطة قبل ما تفتح بقك.",
+    "الشاطر بيحجز مكانه الأول بجملة جاهزة، والجملة دي بتديله ثانيتين يرتب فيهم الباقي.",
+    "هنتدرب نحجز المكان، ونقاطع بذوق، ونحافظ على دورنا لو حد خطفه."
+   ],
+   "warm": {
+    "ar": "بصراحة ومن غير تفكير: بتعمل إيه لما حد يقاطعك وإنت بتتكلم؟",
+    "en": "What do you do when someone interrupts you?",
+    "sec": 15
+   },
+   "teach": [
+    {
+     "p": "Can I just add something here?",
+     "ex": [
+      "دي مفتاح الباب. قولها وإنت لسه بترتب فكرتك، والناس هتسكت وتبصلك.",
+      "الكلمة الصغيرة اللي في النص معناها بس، وهي اللي بتخلي الدخول خفيف. ومحدش هيقولك لأ."
+     ],
+     "drills": [
+      {"ar": "ممكن بس أسأل سؤال هنا؟", "en": "Can I just ask a question here?"},
+      {"ar": "ممكن بس أضيف نقطة واحدة؟", "en": "Can I just add one point?"},
+      {"ar": "ممكن بس أقول حاجة قبل ما نكمل؟", "en": "Can I just say something before we continue?"}
+     ]
+    },
+    {
+     "p": "Sorry to interrupt, but we tried that last year.",
+     "ex": [
+      "دي أقوى من اللي فاتت. استخدمها لما الكلام رايح في سكة غلط، ومعاك معلومة تفرق.",
+      "اعتذر مرة واحدة، وادخل في المعلومة على طول. لو وقفت بعد الاعتذار، هيكمل كلامه وتروح عليك."
+     ],
+     "drills": [
+      {"ar": "آسف على المقاطعة، بس عندي سؤال سريع.", "en": "Sorry to interrupt, but I have a quick question."},
+      {"ar": "آسف على المقاطعة، بس الرقم ده غلط.", "en": "Sorry to interrupt, but that number is wrong."},
+      {"ar": "آسف على المقاطعة، بس العميل على التليفون.", "en": "Sorry to interrupt, but the customer is on the phone."}
+     ]
+    },
+    {
+     "p": "Let me finish this point, then I'll answer you.",
+     "ex": [
+      "حد قاطعك؟ ما تسكتش وما تعليش صوتك. قول دي بهدوء، وكمل من نفس المكان.",
+      "بعد كلمة خليني ييجي الفعل على طول، من غير أي حاجة بينهم. غلطة بنعملها كتير إننا نحط كلمة صغيرة زيادة."
+     ],
+     "drills": [
+      {"ar": "خليني أشرح السبب، وبعدين هنقرر سوا.", "en": "Let me explain the reason, then we'll decide together."},
+      {"ar": "خليني أراجع الأرقام، وبعدين هكلمك.", "en": "Let me check the numbers, then I'll call you."},
+      {"ar": "خليني أوريك الصورة الأول، وبعدين هجاوبك.", "en": "Let me show you the picture first, then I'll answer you."}
+     ]
+    },
+    {
+     "p": "As I was saying, the main problem is time.",
+     "ex": [
+      "ضحكوا، أو حد دخل، أو الخط قطع، وفكرتك راحت في النص. دي بترجّعك للسكة كأن مفيش حاجة حصلت.",
+      "قولها من غير زهق في صوتك، وبعدها عيد النقطة نفسها في كلمتين، لأنهم غالبا نسيوها."
+     ],
+     "drills": [
+      {"ar": "زي ما كنت بقول، محتاجين ناس أكتر.", "en": "As I was saying, we need more people."},
+      {"ar": "زي ما كنت بقول، السعر مش هو المشكلة.", "en": "As I was saying, the price isn't the problem."},
+      {"ar": "زي ما كنت بقول، ممكن نبدأ بخط واحد بس.", "en": "As I was saying, we can start with only one line."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Tom, an engineer from Canada",
+    "sex": "m",
+    "set": [
+     "توم مهندس شاطر من كندا، بس لما بيتحمس ما بيسيبش لحد فرصة يتكلم.",
+     "عايز يغير السيستم كله، وإنت شايف إن ده كتير. ادخل في الكلام وامسك دورك."
+    ],
+    "lines": [
+     ["T", "The system is old, so I think we should replace all of it this year."],
+     ["Y", "آسف على المقاطعة، بس عندك سؤال: ده هيتكلف كام؟", "Sorry to interrupt, but I have a question. How much will it cost?"],
+     ["T", "Well, it's not cheap. But the new one is faster, and it looks great."],
+     ["Y", "استأذنه تضيف حاجة، وقوله إن السيستم القديم لسه شغال كويس.", "Can I just add something here? The old system still works well."],
+     ["T", "Yes, but it's slow, and my friend's factory changed everything last year."],
+     ["Y", "قوله يسيبك تكمل النقطة دي، وبعدين هترد عليه.", "Let me finish this point, then I'll answer you."],
+     ["T", "Oh, sorry. Please go on."],
+     ["Y", "قوله زي ما كنت بتقول، السيستم شغال، فممكن تغيروا جزء واحد بس.", "As I was saying, the system works, so we can change only one part."],
+     ["T", "Hmm. Which part would you change first?"],
+     ["Y", "قوله الشاشات، عشان هي أبطأ حاجة.", "The screens, because they're the slowest part."],
+     ["T", "You know what? That's a good idea. Let's do that."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "كلمني عن نفسك في الاجتماعات: بتتكلم بسهولة ولا بتستنى؟ وليه؟",
+     "وقولي ناوي تستخدم أنهي جملة من بتوع النهارده في الاجتماع الجاي."
+    ],
+    "en": "Is it easy for you to speak in meetings? Why, or why not?",
+    "sec": 40,
+    "use": ["Can I just", "Sorry to interrupt, but", "As I was saying"],
+    "model": [
+     "Honestly, it depends on the language.",
+     "In Arabic, I talk a lot, but in English, I used to wait for the perfect sentence.",
+     "By the time I was ready, they were on another topic.",
+     "Now I start with a small sentence, like, can I just add something here?",
+     "When it's urgent, I say, sorry to interrupt, but I have a question.",
+     "And if someone stops me, I say, as I was saying, and I continue."
+    ]
+   },
+   "end": [
+    "اللي يهمني منك النهارده حاجة واحدة: احجز مكانك الأول، ورتب الكلام بعدين.",
+    "في أول اجتماع جاي، ادخل في الكلام مرة واحدة على الأقل، حتى لو بسؤال صغير. مرة واحدة تكفيني."
+   ]
+  },
+  {
+   "id": "l6-3",
+   "title": "Agree, disagree, push back",
+   "ar": "اتفق واختلف من غير خناق",
+   "intro": [
+    "خليني أحكيلك عن نوعين في الاجتماعات: واحد بيوافق على كل حاجة، وواحد بيقول لأ كأنه بيقفل الباب في وشك.",
+    "الغريب إن نفس الشخص ممكن يكون الاتنين، لأن إنجليزيه ما فيهوش غير كلمتين: موافق، وغلط.",
+    "اللي ناقصنا هو الدرجات اللي في النص، وهي اللي بتخلي الناس تسمعك وما تدافعش عن نفسها.",
+    "هناخد أربع درجات: متفق بس قلقان، مش متأكد، فاهمك بس، وإيه رأيك لو."
+   ],
+   "warm": {
+    "ar": "سخّن معايا: احكيلي عن حاجة بتختلف فيها مع صحابك أو مع البيت، أي حاجة، حتى لو كورة.",
+    "en": "What do you and your friends or family often disagree about?",
+    "sec": 18
+   },
+   "teach": [
+    {
+     "p": "I agree with you, but I'm worried about the cost.",
+     "ex": [
+      "ابدأ باللي متفقين عليه، وبعدها قول اللي قلقك. كده بقيتوا في فريق واحد قدام المشكلة.",
+      "أشهر غلطة عندنا هنا: متفق بالعربي صفة، فبنحط قبلها فعل زيادة. في الإنجليزي هي نفسها الفعل، فقولها بعد أنا على طول."
+     ],
+     "drills": [
+      {"ar": "أنا متفق معاك، بس قلقان من الوقت.", "en": "I agree with you, but I'm worried about the time."},
+      {"ar": "أنا متفق مع الفكرة، بس قلقان من الجودة.", "en": "I agree with the idea, but I'm worried about the quality."},
+      {"ar": "إحنا متفقين مع الخطة، بس قلقانين من السلامة.", "en": "We agree with the plan, but we're worried about safety."}
+     ]
+    },
+    {
+     "p": "I'm not sure this is the best option.",
+     "ex": [
+      "دي طريقة شيك تقول بيها لأ. ظاهرها شك، واللي قدامك فاهم كويس إنك مش موافق.",
+      "بلاش تبدأ بكلمة غلط، خصوصا قدام ناس. إنت بتناقش الفكرة، مش الشخص."
+     ],
+     "drills": [
+      {"ar": "مش متأكد إن دي فكرة كويسة.", "en": "I'm not sure this is a good idea."},
+      {"ar": "مش متأكد إن ده الوقت المناسب.", "en": "I'm not sure this is the right time."},
+      {"ar": "مش متأكد إن ده هيحل المشكلة.", "en": "I'm not sure this will solve the problem."}
+     ]
+    },
+    {
+     "p": "I see your point, but we don't have enough people.",
+     "ex": [
+      "الناس بتعاند لما تحس إن محدش سمعها. دي بتقوله سمعتك وفهمتك، وبعدها تقول اللي عندك.",
+      "الفعل هنا معناه شايف، بس المقصود فاهم وجهة نظرك. وبعد كلمة بس، هات سبب واحد حقيقي، مش كلام عام."
+     ],
+     "drills": [
+      {"ar": "فاهم وجهة نظرك، بس معندناش وقت كفاية.", "en": "I see your point, but we don't have enough time."},
+      {"ar": "فاهم وجهة نظرك، بس العميل مش هيوافق.", "en": "I see your point, but the customer won't agree."},
+      {"ar": "فاهم وجهة نظرك، بس السلامة أهم من السرعة.", "en": "I see your point, but safety is more important than speed."}
+     ]
+    },
+    {
+     "p": "What if we start with one machine?",
+     "ex": [
+      "اللي بيعترض وبس بيتعب الناس، واللي بيعترض ومعاه بديل بيكسبهم.",
+      "دي معناها إيه رأيك لو، وبعدها قول اقتراحك زي أي جملة عادية. إوعى تكبّرها، دي مجرد تجربة."
+     ],
+     "drills": [
+      {"ar": "إيه رأيك لو نستنى أسبوع؟", "en": "What if we wait a week?"},
+      {"ar": "إيه رأيك لو نشتغل يوم السبت؟", "en": "What if we work on Saturday?"},
+      {"ar": "إيه رأيك لو نجرب الفكرة على خط واحد الأول؟", "en": "What if we try the idea on one line first?"}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Anna, a finance manager from Sweden",
+    "sex": "f",
+    "set": [
+     "أنّا مديرة الحسابات من السويد، وعايزة تلغي التدريب بتاع فريقك عشان توفر.",
+     "إنت مش موافق. حافظ على التدريب، وحافظ على العلاقة معاها."
+    ],
+    "lines": [
+     ["T", "I think we should cancel the training this year and save the money."],
+     ["Y", "قولها فاهم وجهة نظرك، بس الفريق محتاج التدريب ده.", "I see your point, but the team needs this training."],
+     ["T", "I know, but the budget is really small this year."],
+     ["Y", "قولها إنك متفق معاها، بس قلقان من الأخطاء.", "I agree with you, but I'm worried about mistakes."],
+     ["T", "What about an online course? It's much cheaper."],
+     ["Y", "قولها مش متأكد إن دي أحسن طريقة، عشان محتاجين يلمسوا الماكينة.", "I'm not sure this is the best way, because they need to touch the machine."],
+     ["T", "That's true. So what do you suggest?"],
+     ["Y", "اقترح عليها تبدأوا بخمس أشخاص بس.", "What if we start with only five people?"],
+     ["T", "Five people? Yes, I can find the money for that."],
+     ["Y", "اشكرها، وقولها إنك هتبعتلها الخطة بكرة.", "Thank you. I'll send you the plan tomorrow."],
+     ["T", "Great. I'm glad we talked about it."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "الفريق عايز يخلي الاجتماع الأسبوعي الساعة سبعة الصبح، وإنت مش عاجبك الكلام ده.",
+     "رد عليهم: قول إنك فاهمهم، وقول اعتراضك، واقترح بديل."
+    ],
+    "en": "Your team wants to have the weekly meeting at seven in the morning. You don't like the idea. What do you say?",
+    "sec": 40,
+    "use": ["I see your point, but", "I'm not sure this is", "What if we"],
+    "model": [
+     "I see your point, but seven is really early for some of us.",
+     "I agree that the morning is quiet, and that's a good thing.",
+     "But people come from far away, and the traffic is terrible.",
+     "I'm not sure this is the best time to think clearly.",
+     "What if we meet at nine, right after the shift handover?",
+     "We can try it for a month and see."
+    ]
+   },
+   "end": [
+    "شيل كلمة غلط من قاموسك في الاجتماعات، وحط مكانها مش متأكد، أو فاهم وجهة نظرك.",
+    "النهارده هتختلف مع حد أكيد، ولو على الأكل. بعدها عيد اعتراضك لنفسك بالإنجليزي، ومعاه بديل."
+   ]
+  },
+  {
+   "id": "l6-4",
+   "title": "Ask sharp questions and get decisions",
+   "ar": "اسأل صح واطلع بقرار",
+   "intro": [
+    "ساعة كاملة كلام، والكل خارج مبسوط، وبعدين تسأل نفسك: هو إحنا قررنا إيه؟",
+    "اللي بيطلع القرار مش لازم يكون أعلى واحد في الأوضة، ده اللي بيسأل السؤال الصح في الوقت الصح.",
+    "وده خبر حلو ليك، لأن السؤال قصير، ومش محتاج إنجليزي كتير، وبيخلي غيرك هو اللي يتكلم.",
+    "درس النهارده أربع أسئلة، من الناعم للمباشر، ركز في ترتيب الكلام جوه السؤال."
+   ],
+   "warm": {
+    "ar": "قولي بسرعة: إيه آخر قرار كبير أخدته، في الشغل أو في البيت؟",
+    "en": "What was the last big decision you made?",
+    "sec": 15
+   },
+   "teach": [
+    {
+     "p": "Do you know when the parts will arrive?",
+     "ex": [
+      "ده سؤال ناعم. بيدي اللي قدامك فرصة يقول مش عارف من غير ما يتحرج.",
+      "السؤال الحقيقي في أول الجملة بس، واللي بعده يترتب زي جملة عادية: القطع، وبعدها هتوصل. ما تقلبش الترتيب مرتين."
+     ],
+     "drills": [
+      {"ar": "تعرف الاجتماع هيبدأ إمتى؟", "en": "Do you know when the meeting will start?"},
+      {"ar": "تعرف الماكينة وقفت ليه؟", "en": "Do you know why the machine stopped?"},
+      {"ar": "تعرف القطعة دي سعرها كام؟", "en": "Do you know how much this part costs?"}
+     ]
+    },
+    {
+     "p": "What do we need to solve this problem?",
+     "ex": [
+      "لما الكل يقعد يعدد المشاكل، اسأل السؤال ده. فجأة الكلام بيتحول من شكوى لقايمة طلبات.",
+      "وعلى فكرة، القرار عندنا بيتاخد، وعندهم بيتعمل. هتسمعها في آخر تمرين."
+     ],
+     "drills": [
+      {"ar": "محتاجين إيه عشان نبدأ المشروع؟", "en": "What do we need to start the project?"},
+      {"ar": "محتاجين إيه عشان نشغّل الماكينة تاني؟", "en": "What do we need to restart the machine?"},
+      {"ar": "محتاج إيه عشان تاخد قرار؟", "en": "What do you need to make a decision?"}
+     ]
+    },
+    {
+     "p": "Are we going with this offer or the other one?",
+     "ex": [
+      "هنا بقى بنحط الناس قدام اختيارين واضحين. السؤال المفتوح بيجيب كلام، والاختيارين بيجيبوا قرار.",
+      "الفعل هنا مالوش علاقة بالسفر، معناه هنختار إيه، زي ما بنقول هنمشي مع ده.",
+      "وفي المرة التانية ما تكررش الاسم، قول كلمة واحدة بداله."
+     ],
+     "drills": [
+      {"ar": "هنمشي مع العرض الأول ولا التاني؟", "en": "Are we going with the first offer or the second one?"},
+      {"ar": "هنمشي مع المورد القديم ولا الجديد؟", "en": "Are we going with the old supplier or the new one?"},
+      {"ar": "هنمشي مع الماكينة الصغيرة ولا الكبيرة؟", "en": "Are we going with the small machine or the big one?"}
+     ]
+    },
+    {
+     "p": "Can we agree to test it for one month?",
+     "ex": [
+      "دي ضربة النهاية. بعد ما الكل قال رأيه، اطلب الاتفاق بصوت واضح، واسكت.",
+      "السكوت ده صعب علينا، بنحب نملاه بكلام. سيبه، هو اللي بيخليهم يردوا.",
+      "ولو الاتفاق إنكم ما تعملوش حاجة، حط النفي قبل الفعل اللي بعد نتفق."
+     ],
+     "drills": [
+      {"ar": "نقدر نتفق إننا نبدأ يوم الاتنين؟", "en": "Can we agree to start on Monday?"},
+      {"ar": "نقدر نتفق إننا نراجع الأرقام كل أسبوع؟", "en": "Can we agree to check the numbers every week?"},
+      {"ar": "نقدر نتفق إننا ما نغيرش الخطة تاني؟", "en": "Can we agree not to change the plan again?"}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Kenji, a project engineer from Japan",
+    "sex": "m",
+    "set": [
+     "بقالكم تلات اجتماعات بتتكلموا عن سير جديد، ومحدش قرر حاجة.",
+     "كينجي مهندس المشروع من اليابان، مؤدب جدا، ومش هيقرر غير لو إنت سألت صح."
+    ],
+    "lines": [
+     ["T", "We're still talking about the new conveyor. There are many opinions."],
+     ["Y", "اسأله محتاجين إيه عشان تاخدوا قرار النهارده.", "What do we need to make a decision today?"],
+     ["T", "We only need to choose between the German offer and the Turkish one."],
+     ["Y", "اسأله يعرف العرض الألماني سعره كام.", "Do you know how much the German offer costs?"],
+     ["T", "It's about five percent more, but the quality is better."],
+     ["Y", "اسأله يعرف هيوصل إمتى.", "Do you know when it will arrive?"],
+     ["T", "In six weeks, if we order it now."],
+     ["Y", "حطه قدام الاختيار: هنمشي مع الألماني ولا التركي؟", "So, are we going with the German one or the Turkish one?"],
+     ["T", "I think the German one is safer for us."],
+     ["Y", "اطلب الاتفاق: نقدر نتفق إننا نطلبه النهارده؟", "Can we agree to order it today?"],
+     ["T", "Yes, we can. Thank you. Finally, we have a decision."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "الاجتماع بقاله ساعة بيلف حوالين نفسه، والموضوع: نشتري ماكينة جديدة ولا نصلّح القديمة.",
+     "اتكلم إنت، لخّص الموقف، واسأل الأسئلة اللي تطلع القرار."
+    ],
+    "en": "Should we buy a new machine or repair the old one? Speak to the team and get a decision.",
+    "sec": 40,
+    "use": ["Do you know", "Are we going with", "Can we agree to"],
+    "model": [
+     "We've talked about this for an hour, and both ideas are good.",
+     "Do you know how much the repair will cost?",
+     "If it's less than half the price of a new machine, I think we should repair it.",
+     "So, are we going with the old machine or a new one?",
+     "I hear more people saying repair.",
+     "Can we agree to repair it now, and talk again in six months?"
+    ]
+   },
+   "end": [
+    "الخلاصة: اسأل بنعومة عشان تفهم، واسأل باختيارين عشان تقرر، وبعدها اسكت.",
+    "جرب الليلة في البيت: بدل ما تقول ناكل إيه، ادي اختيارين بالإنجليزي، وشوف القرار هيطلع أسرع قد إيه."
+   ]
+  },
+  {
+   "id": "l6-5",
+   "title": "Close with actions, handle a tense moment",
+   "ar": "اقفل بمهام وهدّي الجو",
+   "intro": [
+    "آخر خمس دقايق في الاجتماع هم اللي بيبانوا بعد أسبوع، يا إما شغل اتعمل، يا إما كل واحد فاكر غيره هيعمله.",
+    "وساعات بقى، في نفس الخمس دقايق دول، حد صوته يعلى والجو يتوتر.",
+    "لما ده بيحصل بالإنجليزي، بنعمل حاجة من اتنين: يا نسكت خالص، يا نرد بحدة ما كناش نقصدها.",
+    "فالنهارده معانا حاجتين: قفلة نضيفة بأسماء ومهام، وجملتين يبردوا أي قعدة."
+   ],
+   "warm": {
+    "ar": "من غير تحضير: بتعمل إيه لما تتعصب في الشغل؟ خد نفس، وقولها ببساطة.",
+    "en": "What do you do when you get angry at work?",
+    "sec": 18
+   },
+   "teach": [
+    {
+     "p": "To sum up, we agreed on two things.",
+     "ex": [
+      "أول ما تقول خلاصة الكلام، الكل بيمسك القلم. وبعدها قول اتفقتوا على إيه، وعدّهم.",
+      "اتفقنا على حاجة، غير متفق مع شخص. والحرف هنا معناه على بالظبط، زي العربي، فدي سهلة عليك."
+     ],
+     "drills": [
+      {"ar": "خلاصة الكلام، اتفقنا على المعاد الجديد.", "en": "To sum up, we agreed on the new date."},
+      {"ar": "خلاصة الكلام، اتفقنا على تلات خطوات.", "en": "To sum up, we agreed on three steps."},
+      {"ar": "خلاصة الكلام، اتفقنا على كل حاجة إلا السعر.", "en": "To sum up, we agreed on everything except the price."}
+     ]
+    },
+    {
+     "p": "Who's going to call the supplier?",
+     "ex": [
+      "إحنا أساتذة في جملة: المفروض حد يكلم المورد. ومين حد ده؟ محدش يعرف.",
+      "المهمة اللي مالهاش صاحب، ما بتتعملش. اسأل مين، واستنى لحد ما تسمع اسم."
+     ],
+     "drills": [
+      {"ar": "مين هيبعت الإيميل؟", "en": "Who's going to send the email?"},
+      {"ar": "مين هيدرب الناس الجديدة؟", "en": "Who's going to train the new people?"},
+      {"ar": "مين هيكتب التقرير، وإمتى؟", "en": "Who's going to write the report, and when?"}
+     ]
+    },
+    {
+     "p": "Let's take a step back and look at the facts.",
+     "ex": [
+      "الجو سخن، وكل واحد بيدافع عن نفسه. دي بتقول للكل: نرجع خطوة لورا، ونبص على الحقايق.",
+      "حلاوتها إنك مش واقف في صف حد. قولها أبطأ من كلامك العادي وبصوت أوطى، والأوضة كلها هتهدى معاك."
+     ],
+     "drills": [
+      {"ar": "خلينا نرجع خطوة لورا ونبص على الأرقام.", "en": "Let's take a step back and look at the numbers."},
+      {"ar": "خلينا نرجع خطوة لورا ونفكر في العميل.", "en": "Let's take a step back and think about the customer."},
+      {"ar": "خلينا نرجع خطوة لورا ونسمع بعض.", "en": "Let's take a step back and listen to each other."}
+     ]
+    },
+    {
+     "p": "I understand you're upset. Let's find a solution.",
+     "ex": [
+      "إوعى تقول لحد متعصب اهدى. الكلمة دي بتولّع الدنيا في كل لغات العالم.",
+      "قوله إنك فاهم هو حاسس بإيه، وبعدها خطوة عملية واحدة. إنك تفهمه مش معناها إنك موافقه."
+     ],
+     "drills": [
+      {"ar": "فاهم إنك متضايق. خلينا نتكلم بعد الاجتماع.", "en": "I understand you're upset. Let's talk after the meeting."},
+      {"ar": "فاهم إنك تعبان. خلينا ناخد راحة.", "en": "I understand you're tired. Let's take a break."},
+      {"ar": "فاهم إنك قلقان. خلينا نراجع الخطة سوا.", "en": "I understand you're worried. Let's check the plan together."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Rachel, an operations manager from South Africa",
+    "sex": "f",
+    "set": [
+     "ريتشل مديرة التشغيل، من جنوب أفريقيا، متعصبة عشان الخط اتأخر للمرة التالتة.",
+     "ما تدافعش عن نفسك وما تهاجمش. هدّي الجو، واقفل الاجتماع بمهام واضحة."
+    ],
+    "lines": [
+     ["T", "This is the third delay this month. I'm really tired of this."],
+     ["Y", "قولها إنك فاهم إنها متضايقة، وخلينا نلاقي حل.", "I understand you're upset. Let's find a solution."],
+     ["T", "Every time, your team says one thing, and my team says another."],
+     ["Y", "قولها خلينا نرجع خطوة لورا ونبص على الحقايق.", "Let's take a step back and look at the facts."],
+     ["T", "Fine. The fact is, nobody checked the machine before the shift."],
+     ["Y", "قولها عندها حق، واسأل مين هيفحصها كل يوم الصبح.", "You're right. Who's going to check it every morning?"],
+     ["T", "My supervisor can do it, but he needs training."],
+     ["Y", "قولها إن فريقك هيدربه يوم الأربع.", "My team will train him on Wednesday."],
+     ["T", "Good. That's what I wanted to hear."],
+     ["Y", "لخّص إنكم اتفقتوا على حاجتين: فحص كل يوم، وتدريب يوم الأربع.", "To sum up, we agreed on two things: a daily check, and training on Wednesday."],
+     ["T", "Perfect. And thank you for staying calm."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "اتنين في الاجتماع شدوا مع بعض، والوقت قرب يخلص، والكل بيبصلك.",
+     "هدّي الجو الأول، وبعدها لخّص الاتفاق، ووزع المهام."
+    ],
+    "en": "Two people are angry, and the meeting is almost over. Calm things down, then close it.",
+    "sec": 40,
+    "use": ["Let's take a step back", "To sum up, we agreed on", "Who's going to"],
+    "model": [
+     "Okay, I understand you're both upset, and this is important to everyone.",
+     "Let's take a step back and look at the facts.",
+     "The order was late, but the customer still wants to work with us.",
+     "To sum up, we agreed on two things: a new date, and one call every morning.",
+     "I'll write the new plan today.",
+     "Who's going to call the customer?",
+     "Great. Thanks, everyone. Good work."
+    ]
+   },
+   "end": [
+    "ما تقفلش أي اجتماع غير لما تسمع تلات حاجات: اتفقنا على إيه، ومين هيعمله، وإمتى.",
+    "بعد أول اجتماع جاي، حتى لو كان بالعربي، لخّصه لنفسك بالإنجليزي في تلات جمل وإنت راجع مكتبك."
+   ]
+  }
+ ],
+ "exam": {
+  "ar": [
+   "حط الموبايل قدامك، وتخيل إنك بتدير اجتماع قصير عن مشروع متأخر، وفيه زمايل أجانب.",
+   "افتح الاجتماع، وقول الهدف، واختلف بأدب مع حد عايز يأجل شهر، واقترح بديل، واقفل بمهام.",
+   "معاك حوالي دقيقة وأربعين ثانية. اتكلم مع الكاميرا كأنها عيون الناس."
+  ],
+  "q": "You are running a short meeting about a late project, and one colleague wants to wait a month. Open the meeting, disagree politely, get a decision, and close it with clear actions.",
+  "sec": 100,
+  "points": [
+   "فتحت الاجتماع وقلت الهدف في أول تلات جمل",
+   "اختلفت من غير ما أقول كلمة غلط، وقلت سبب واحد",
+   "اقترحت بديل، وسألت سؤال يطلع قرار",
+   "قفلت بملخص، وكل مهمة ليها اسم ومعاد",
+   "بصيت للكاميرا معظم الوقت، وما قريتش من ورقة"
+  ],
+  "follow": [
+   "Sorry to interrupt, but why can't we wait a month?",
+   "Do you know how much this delay will cost us?",
+   "I'm really not happy with this plan. What do you say to me?"
+  ],
+  "model": [
+   "Good morning. Thanks for joining, everyone. Let's get started.",
+   "We're here to decide what to do about the late project, and we have twenty minutes.",
+   "I know some of you want to wait a month, and I see your point, but the customer needs the line in March.",
+   "I'm not sure waiting will solve the problem.",
+   "What if we start with one machine, and add the second one later?",
+   "So, are we going with one machine now, or two machines next month?",
+   "Great. To sum up, we agreed on two things: we start with one machine, and we meet every Sunday.",
+   "I'll write the plan by Tuesday. Who's going to call the supplier today?"
+  ]
+ }
+}

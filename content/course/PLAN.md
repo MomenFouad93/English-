@@ -1,0 +1,8 @@
+L1 Yourself and your day / نفسك ويومك: 1 introduce yourself; 2 your morning and routine; 3 your family and home; 4 what you like and why; 5 yesterday and last weekend (past stories)
+L2 Life around you / الحياة حواليك: 1 health, sleep and energy; 2 food, restaurants, ordering; 3 shopping, prices, problems with a purchase; 4 cars, traffic, directions; 5 plans, invitations, making and changing appointments
+L3 People and travel / الناس والسفر: 1 small talk that does not die; 2 airport and hotel; 3 lunch with foreign colleagues; 4 telling a story so people listen; 5 giving your opinion on everyday topics (kids and phones, social media, working from home)
+L4 Your job / شغلك: 1 explain what you do to anyone; 2 different jobs and departments, who does what; 3 describe a process step by step; 4 describe a machine and how it works; 5 your week, workload and priorities
+L5 Problems, updates and calls / المشاكل والتحديثات والمكالمات: 1 report a problem clearly; 2 cause and effect, what happened and why; 3 status update in one minute; 4 phone and online calls, bad line, clarifying; 5 asking for help and saying no politely
+L6 Meetings / الاجتماعات: 1 open and run a meeting; 2 interrupt, add a point, hold the floor; 3 agree, disagree, push back; 4 ask sharp questions and get decisions; 5 close with actions, handle a tense moment
+L7 Presentations / البرزنتيشن: 1 a strong opening; 2 structure and signposting; 3 explain a chart and numbers; 4 persuade with a story and a benefit; 5 handle questions you cannot answer
+L8 Lead, negotiate, get promoted / القيادة والتفاوض والترقية: 1 delegate and motivate; 2 give difficult feedback; 3 negotiate price, scope and time; 4 job interview, tell your story; 5 ask for a promotion and talk about vision

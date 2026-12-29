@@ -1,0 +1,489 @@
+{
+"n": 8,
+"title": "Lead, negotiate, get promoted",
+"ar": "القيادة والتفاوض والترقية",
+"can": [
+  "أقدر أسلم حد مهمة كبيرة وأخليه متحمس لها",
+  "أقدر أقول ملاحظة صعبة من غير ما أجرح ولا أهرب",
+  "أقدر أتفاوض على السعر والوقت من غير ما أتنازل ببلاش",
+  "أقدر أحكي قصتي في إنترفيو، وأطلب ترقية بثقة"
+],
+"lessons": [
+{
+"id": "l8-1", "title": "Delegate and motivate", "ar": "سلم المهمة وحمس الناس",
+"intro": [
+  "كام مرة عملت الشغل بإيدك عشان شرحه بالإنجليزي أصعب من عمله؟",
+  "ده فخ، لأنك بتفضل أشطر واحد في التيم، وعمرك ما بتبقى قائد التيم.",
+  "وفيه فخ تاني: تطلب بكلام ناشف، مش عشان إنت ناشف، عشان مش لاقي الكلمة اللينة.",
+  "النهارده هنطلب، ونثق، ونسأل محتاج إيه، ونشكر بجد، وكل ده بجمل قصيرة."
+],
+"warm": {"ar": "من غير ما تجهز: احكي عن أحسن مدير اشتغلت معاه، كان بيعمل إيه مختلف؟", "en": "Who was the best manager you ever had, and why?", "sec": 20},
+"teach": [
+  {"p": "I'd like you to take the lead on this.",
+   "ex": [
+     "طلب واضح ومحترم في نفس الوقت، أهدى بكتير من أنا عايزك تعمل.",
+     "الغلطة إننا بندخل كلمة إن في النص زي العربي، وهنا ملهاش مكان.",
+     "الشخص بييجي على طول، وبعده الفعل، وخلاص."
+   ],
+   "drills": [
+     {"ar": "أحب إنك تدرب الزميل الجديد.", "en": "I'd like you to train the new colleague."},
+     {"ar": "أحب إنك تكلم المورد بنفسك النهارده.", "en": "I'd like you to call the supplier yourself today."},
+     {"ar": "أحب إنك تعرض النتايج على المدير يوم الحد.", "en": "I'd like you to present the results to the manager on Sunday."}
+   ]},
+  {"p": "I trust you to make the right decision.",
+   "ex": [
+     "الجملة دي بتعمل في الناس أكتر من مكافأة، بس قولها لما تكون تقصدها.",
+     "ماتترجمش واثق فيك بحرف الجر، في الإنجليزي الشخص بييجي بعد الفعل على طول.",
+     "وبعد ما تقولها، سيبه يشتغل، لو فضلت واقف فوق راسه تبقى ما قلتش حاجة."
+   ],
+   "drills": [
+     {"ar": "واثق فيك تحل ده بطريقتك.", "en": "I trust you to solve this your way."},
+     {"ar": "واثق فيك تمشي التيم وأنا مسافر.", "en": "I trust you to run the team while I'm away."},
+     {"ar": "واثق فيك تختار المورد المناسب من غيري.", "en": "I trust you to choose the right supplier without me."}
+   ]},
+  {"p": "What do you need from me to get this done?",
+   "ex": [
+     "بدل ما تسأل فيه أي مشكلة، والكل يقول لأ، اسأل السؤال ده.",
+     "هو بيفترض إن فيه حاجة ناقصة فعلا، فالراجل بيطلبها من غير كسوف.",
+     "وده بيغير صورتك من واحد بيطلب، لواحد بيشيل العقبات."
+   ],
+   "drills": [
+     {"ar": "محتاج مني إيه عشان تبدأ بكرة؟", "en": "What do you need from me to start tomorrow?"},
+     {"ar": "محتاج مني إيه عشان تخلص قبل الخميس؟", "en": "What do you need from me to finish before Thursday?"},
+     {"ar": "محتاج مني إيه عشان تحس إنك جاهز للزيارة؟", "en": "What do you need from me to feel ready for the visit?"}
+   ]},
+  {"p": "The way you handled that call was impressive.",
+   "ex": [
+     "كلمة شاطر بتتنسي في دقيقة، لكن لما تقول عجبك إيه بالظبط، بيعمله تاني.",
+     "في العربي بنقول الطريقة اللي عملت بيها، وفي الإنجليزي كلمة بيها دي بتختفي خالص.",
+     "وقول المدح ده قدام الناس لو تقدر، والملاحظة الصعبة خليها بينكم."
+   ],
+   "drills": [
+     {"ar": "الطريقة اللي شرحت بيها المشكلة كانت واضحة جدا.", "en": "The way you explained the problem was very clear."},
+     {"ar": "الطريقة اللي هديت بيها العميل كانت ممتازة.", "en": "The way you calmed the customer down was excellent."},
+     {"ar": "الطريقة اللي رتبت بيها العدد وفرت علينا ساعات.", "en": "The way you organized the tools saved us hours."}
+   ]}
+],
+"talk": {"who": "Adam, a technician from Poland on your team", "sex": "m",
+  "set": ["آدم، فني من بولندا في التيم بتاعك، شاطر بس بيخاف من المسؤولية.", "ناديته عشان تسلمه أول مشروع يقوده بنفسه."],
+  "lines": [
+    ["T", "You wanted to see me? Did I do something wrong?"],
+    ["Y", "قوله خالص، الطريقة اللي صلح بيها المكنة امبارح كانت ممتازة.", "Not at all. The way you fixed the machine yesterday was excellent."],
+    ["T", "Oh, thank you. I was just doing my job."],
+    ["Y", "قوله عشان كده تحب إنه يقود المشروع الجديد.", "That's why I'd like you to lead the new project."],
+    ["T", "Me? I've never led anything before. What if I make a mistake?"],
+    ["Y", "قوله كلنا بنغلط، وإنت واثق فيه ياخد القرارات الصح.", "We all make mistakes. I trust you to make the right decisions."],
+    ["T", "That means a lot to me. Okay, I'll do it."],
+    ["Y", "اسأله محتاج منك إيه عشان يبدأ الأسبوع الجاي.", "Great. What do you need from me to start next week?"],
+    ["T", "One more person, and maybe an hour of your time every week."],
+    ["Y", "قوله موافق على الاتنين، ونتقابل كل يوم حد الصبح.", "You've got both. Let's meet every Sunday morning."],
+    ["T", "Perfect. I won't let you down."]
+  ]},
+"free": {
+  "ar": ["تخيل إنك بتسلم حد في التيم مهمة كبيرة لأول مرة، وهو متردد.", "قوله عايز منه إيه، وليه هو بالذات، وهتساعده إزاي."],
+  "en": "Give a big task to someone on your team, and make them believe they can do it.",
+  "sec": 55,
+  "use": ["The way you", "I'd like you to", "I trust you to"],
+  "model": [
+    "Do you have five minutes? I have something important for you.",
+    "The way you trained the new operators last month was really impressive.",
+    "So I'd like you to lead the training for the whole department.",
+    "I know it sounds big, but we'll start with one small group.",
+    "I trust you to plan it your way, and I won't stand over your shoulder.",
+    "Tell me, what do you need from me to get started?"
+  ]},
+"end": [
+  "القائد مش اللي بيعمل كل حاجة، القائد اللي الناس بتكبر وهي شغالة معاه.",
+  "مهمتك النهارده: امدح واحد من زمايلك على حاجة محددة عملها، مش كلمة شكرا وخلاص.",
+  "قولها له بأي لغة، وبعدين قولها لنفسك بالإنجليزي."
+]
+},
+{
+"id": "l8-2", "title": "Difficult feedback", "ar": "الملاحظة الصعبة",
+"intro": [
+  "تخيل زميل كويس وبتحبه، بس بقاله شهر بيسلم متأخر، وإنت ساكت.",
+  "بنسكت عشان مانزعلوش، وبعدين ننفجر مرة واحدة، ويبقى الزعل زعلين.",
+  "وبالإنجليزي الموضوع أصعب، لأننا يا إما بنطلع حادين من غير ما نقصد، يا إما بنلف لحد ما محدش يفهم.",
+  "ركز النهارده في الترتيب: استأذن، قول اللي حصل، اسمع، وبعدين اطلب."
+],
+"warm": {"ar": "قول رأيك بسرعة: بتحب الناس تقول لك غلطك على طول، ولا بهدوء وعلى جنب؟", "en": "How do you like people to tell you about your mistakes?", "sec": 20},
+"teach": [
+  {"p": "Can I share something I noticed this week?",
+   "ex": [
+     "الاستئذان ده بيجهز اللي قدامك، بدل ما الكلام ينزل على دماغه فجأة.",
+     "كلمة لاحظت مهمة، معناها أنا بحكي اللي شفته، مش بحكم عليك.",
+     "وابعد تماما عن إنت دايما وإنت عمرك، دول بيقلبوا الكلام خناقة."
+   ],
+   "drills": [
+     {"ar": "ممكن أشاركك حاجة لاحظتها النهارده الصبح؟", "en": "Can I share something I noticed this morning?"},
+     {"ar": "ممكن أشاركك حاجة لاحظتها في اجتماع امبارح؟", "en": "Can I share something I noticed in yesterday's meeting?"},
+     {"ar": "ممكن أشاركك حاجة سمعتها من العميل؟", "en": "Can I share something I heard from the customer?"}
+   ]},
+  {"p": "When you came late, the team had to wait.",
+   "ex": [
+     "نصين بس: عملت إيه، وده عمل فينا إيه، والاتنين في الماضي.",
+     "كده إنت بتتكلم عن موقف واحد حصل، مش عن شخصيته.",
+     "محدش يقدر يجادل في موقف حصل، لكن لو قلت له إنت مهمل، هيجادلك للصبح."
+   ],
+   "drills": [
+     {"ar": "لما بعت التقرير متأخر، العميل اتضايق.", "en": "When you sent the report late, the customer got upset."},
+     {"ar": "لما قاطعت سارة، هي بطلت تتكلم.", "en": "When you interrupted Sara, she stopped talking."},
+     {"ar": "لما سبت المكنة من غير ما تقول لحد، الخط وقف.", "en": "When you left the machine without telling anyone, the line stopped."}
+   ]},
+  {"p": "Help me understand what happened that day.",
+   "ex": [
+     "دي أذكى من ليه عملت كده، لأن ليه لوحدها بتطلع كأنها تحقيق.",
+     "إنت هنا بتطلب مساعدته، فبيحكي بدل ما يدافع.",
+     "والكلام بعدها مرتب عادي مش ترتيب سؤال، زي ما اتعودنا، وبعدها اسكت واسمع بجد."
+   ],
+   "drills": [
+     {"ar": "ساعدني أفهم إنت اتأخرت ليه.", "en": "Help me understand why you were late."},
+     {"ar": "ساعدني أفهم إنت شايف الموضوع ده إزاي.", "en": "Help me understand how you see this."},
+     {"ar": "ساعدني أفهم إيه اللي منعك تطلب مساعدة.", "en": "Help me understand what stopped you from asking for help."}
+   ]},
+  {"p": "Next time, I'd rather you told me early.",
+   "ex": [
+     "معناها أفضل إنك، وهي أنعم من لازم وأوضح من ياريت.",
+     "الغريب فيها إن الفعل اللي بعد الشخص بييجي ماضي، مع إننا بنتكلم على اللي جاي.",
+     "الماضي هنا مش وقت، ده أدب، فخد الجملة على بعضها لحد ما ودنك تتعود."
+   ],
+   "drills": [
+     {"ar": "المرة الجاية، أفضل إنك تكلمني الأول.", "en": "Next time, I'd rather you called me first."},
+     {"ar": "المرة الجاية، أفضل إنك تسألني قبل ما تبدأ.", "en": "Next time, I'd rather you asked me before you start."},
+     {"ar": "المرة الجاية، أفضل إننا نتكلم وش لوش.", "en": "Next time, I'd rather we talked face to face."}
+   ]}
+],
+"talk": {"who": "Julia, an engineer from Italy on your team", "sex": "f",
+  "set": ["جوليا، مهندسة من إيطاليا في التيم بتاعك، شغلها ممتاز، بس آخر تقرير وصل متأخر.", "عايز تحل الموضوع من غير ما تخسرها."],
+  "lines": [
+    ["T", "Hi. You said you wanted to talk. Is everything okay?"],
+    ["Y", "اسألها ممكن تشاركها حاجة لاحظتها الأسبوع ده؟", "Can I share something I noticed this week?"],
+    ["T", "Sure. Is it about the report?"],
+    ["Y", "قولها أيوه، لما التقرير وصل متأخر، العميل اضطر يستنى يومين.", "Yes. When the report came late, the customer had to wait two days."],
+    ["T", "I know, and I'm really sorry. It was a terrible week."],
+    ["Y", "قولها إنك مصدقها، وتساعدك تفهم إيه اللي حصل.", "I believe you. Help me understand what happened."],
+    ["T", "I had two other urgent jobs, and I didn't want to complain."],
+    ["Y", "قولها إنك مقدر ده، بس المرة الجاية تفضل إنها تقول لك بدري.", "I appreciate that, but next time, I'd rather you told me early."],
+    ["T", "You're right. I should have called you."],
+    ["Y", "قولها ولا يهمك، وتعالي نشوف مع بعض إيه اللي ممكن يستنى.", "Don't worry. Let's look together at what can wait."],
+    ["T", "Thank you. That would really help me."]
+  ]},
+"free": {
+  "ar": ["زميل شاطر عندك فوت ميعادين ورا بعض، وإنت قاعد معاه دلوقتي لوحدكم.", "قوله الملاحظة بهدوء، واسمعه، واطلب منه حاجة واضحة."],
+  "en": "A good colleague has missed two deadlines. Talk to him now.",
+  "sec": 60,
+  "use": ["Can I share something", "Help me understand", "I'd rather you"],
+  "model": [
+    "Thanks for sitting down with me. Can I share something I noticed this month?",
+    "You missed two deadlines, and that isn't like you.",
+    "When the second one slipped, the night team had to work without a plan.",
+    "Help me understand what's going on. Is it too much work, or is it something else?",
+    "I'm on your side here, and I want to fix this with you.",
+    "Next time, I'd rather you told me two days before, even if it's bad news."
+  ]},
+"end": [
+  "خلاصة النهارده: كن ناعم مع الشخص، وواضح مع المشكلة.",
+  "فكر في ملاحظة واحدة إنت مأجلها بقالك فترة، وقولها لنفسك بالإنجليزي بنفس الترتيب.",
+  "لو طلعت هادية وإنت لوحدك، هتطلع هادية قدامه."
+]
+},
+{
+"id": "l8-3", "title": "Negotiate price, scope and time", "ar": "التفاوض على السعر والشغل والوقت",
+"intro": [
+  "إنت بتفاصل من وإنت صغير، في السوق ومع السباك ومع بتاع العربيات.",
+  "بس أول ما القعدة تبقى بالإنجليزي، بنوافق بسرعة عشان نخلص من الموقف.",
+  "وفيه مورد شاطر بيستنى اللحظة دي بالظبط.",
+  "النهارده هتاخد أربع جمل تبطأ بيهم اللعب، وماتديش حاجة من غير ما تاخد قصادها."
+],
+"warm": {"ar": "احكي على طول، وغلط براحتك: إيه أحسن فصال عملته في حياتك؟", "en": "Tell me about the best deal you ever got.", "sec": 20},
+"teach": [
+  {"p": "That's higher than we were expecting.",
+   "ex": [
+     "أول رد على أي سعر، هادي ومن غير إهانة، وبعده سكوت.",
+     "السكوت هنا هو الشغل كله، سيب الطرف التاني هو اللي يملا الفراغ.",
+     "وخد بالك، صفة المقارنة مابتاخدش كلمة أكتر قبلها لو هي قصيرة، الزيادة دي بتتسمع غلط."
+   ],
+   "drills": [
+     {"ar": "ده أبطأ مما كنا متوقعين.", "en": "That's slower than we were expecting."},
+     {"ar": "ده أغلى مما كنا متوقعين.", "en": "That's more expensive than we were expecting."},
+     {"ar": "بصراحة، ده أطول بكتير مما كنا متوقعين.", "en": "Honestly, that's much longer than we were expecting."}
+   ]},
+  {"p": "If you pay for shipping, we can sign today.",
+   "ex": [
+     "دي قلب التفاوض: لو إنت عملت كذا، إحنا نقدر نعمل كذا.",
+     "ابدأ دايما باللي إنت عايزه، وبعده اللي هتديه، عشان مايطلعش كأنه هدية.",
+     "وبعد كلمة لو، الفعل مضارع عادي، من غير علامة المستقبل اللي بنحب نحطها."
+   ],
+   "drills": [
+     {"ar": "لو سلمتوا بدري، نقدر ندفع أسرع.", "en": "If you deliver early, we can pay faster."},
+     {"ar": "لو ضفتوا التدريب، نقدر نطلب مكنتين.", "en": "If you add the training, we can order two machines."},
+     {"ar": "لو إديتونا ضمان أطول، نقدر نقبل السعر ده.", "en": "If you give us a longer warranty, we can accept this price."}
+   ]},
+  {"p": "What if we started with a smaller order?",
+   "ex": [
+     "لما القعدة تقف، دي اللي بتفتح شباك.",
+     "إنت مابتوعدش بحاجة، إنت بتجرب فكرة على الترابيزة، ولو ماعجبتش محدش خسر.",
+     "وعشان كده الفعل بييجي ماضي، كأننا بنتخيل، مع إن الكلام على بكرة."
+   ],
+   "drills": [
+     {"ar": "إيه رأيك لو بدأنا بمكنة واحدة بس؟", "en": "What if we started with only one machine?"},
+     {"ar": "إيه رأيك لو دفعنا النص دلوقتي والنص بعدين؟", "en": "What if we paid half now and half later?"},
+     {"ar": "إيه رأيك لو مضينا سنتين بدل سنة؟", "en": "What if we signed for two years instead of one?"}
+   ]},
+  {"p": "We can do that, but it'll take two more weeks.",
+   "ex": [
+     "لما حد يزود عليك طلبات، ماتقولش لأ وماتقولش حاضر، قول ممكن، وتمنه كذا.",
+     "إحنا بنقول ماشي وبعدين نتخانق في الآخر، والجملة دي بتوضح الحساب من أوله.",
+     "قول النص التاني بنفس هدوء الأول، كأنك بتقول معلومة مش بتهدد."
+   ],
+   "drills": [
+     {"ar": "نقدر نعمل ده، بس هيكلف أكتر.", "en": "We can do that, but it'll cost more."},
+     {"ar": "نقدر نعمل ده، بس هنحتاج مهندس كمان.", "en": "We can do that, but we'll need one more engineer."},
+     {"ar": "نقدر نعمل ده، بس هنضطر نغير ميعاد التسليم.", "en": "We can do that, but we'll have to change the delivery date."}
+   ]}
+],
+"talk": {"who": "Thomas, a supplier from Switzerland", "sex": "m",
+  "set": ["توماس، مورد من سويسرا، قاعد قدامك وعارض عليك مكنة بتسعين ألف يورو.", "عايز سعر أقل، وتدريب للتيم، وتسليم في أول مارس."],
+  "lines": [
+    ["T", "So, our best price for the machine is ninety thousand euros."],
+    ["Y", "قوله ده أعلى مما كنتوا متوقعين.", "That's higher than we were expecting."],
+    ["T", "I understand, but the quality is excellent. What did you have in mind?"],
+    ["Y", "قوله إيه رأيك لو دفعنا تمانين ألف، نصهم مقدم؟", "What if we paid eighty thousand, half of it in advance?"],
+    ["T", "Eighty is difficult for us. I could maybe do eighty-five."],
+    ["Y", "قوله لو ضفتوا التدريب، نقدر نقبل خمسة وتمانين.", "If you add the training, we can accept eighty-five."],
+    ["T", "All right, we'll add the training. Anything else?"],
+    ["Y", "اسأله يقدروا يسلموا في أول مارس؟", "Yes. Can you deliver at the beginning of March?"],
+    ["T", "We can do that, but we'll need your signature this week."],
+    ["Y", "قوله اتفقنا، والعقد الممضي هيوصله يوم الخميس.", "It's a deal. You'll have the signed contract on Thursday."],
+    ["T", "Excellent. You're a tough negotiator, but a fair one."]
+  ]},
+"free": {
+  "ar": ["عايز تشتري عربية مستعملة، والبايع طالب رقم أعلى من ميزانيتك.", "كلمه كأنه قدامك: رد على السعر، واعرض حاجة قصاد حاجة."],
+  "en": "I want a high price for my used car. What do you say to me?",
+  "sec": 60,
+  "use": ["That's higher than", "What if we", "If you"],
+  "model": [
+    "It's a nice car, and I can see you took care of it.",
+    "But honestly, that's higher than I was expecting.",
+    "The tires are old, and I'll have to change them this month.",
+    "What if we met in the middle?",
+    "If you lower the price a little, I can pay the full amount today.",
+    "Think about it. I'm serious, and I'm not in a hurry."
+  ]},
+"end": [
+  "قاعدة واحدة تعيش معاك: كل حاجة بتديها، خد قصادها حاجة، حتى لو صغيرة.",
+  "النهارده لما حد يطلب منك شغل زيادة، رد بنقدر نعمل ده، وبعدها قول هياخد إيه.",
+  "وجرب السكوت بعد السعر، حتى مع بتاع الخضار."
+]
+},
+{
+"id": "l8-4", "title": "The job interview", "ar": "الإنترفيو وقصتك",
+"intro": [
+  "أول سؤال في أي إنترفيو هو احكي لي عن نفسك، وهو أكتر سؤال بنضيع فيه.",
+  "بنبدأ من الكلية ونمشي سنة سنة، واللي قدامنا بيبص في الساعة.",
+  "وفيه حاجة تانية فينا: بنتكسف نقول أنا، فبنقول إحنا عملنا، ومحدش بيعرف إنت عملت إيه.",
+  "النهارده هتحكي قصة ليها بداية ونتيجة، وتاخد حقك من غير نفخة."
+],
+"warm": {"ar": "تخيل مديرة لسه مقابلاك وبتسألك السؤال المشهور، رد من غير ما ترتب.", "en": "So, tell me a little about yourself.", "sec": 20},
+"teach": [
+  {"p": "I started in maintenance, and now I lead a team.",
+   "ex": [
+     "قصتك كلها في جملة: كنت فين، وبقيت فين، واللي في النص هما هيسألوا عنه.",
+     "النص الأول ماضي والتاني مضارع، والفرق بينهم هو اللي بيبين إنك كبرت.",
+     "سيب الكلية وسنة التخرج للسيرة الذاتية، هي قدامهم أصلا."
+   ],
+   "drills": [
+     {"ar": "بدأت من غير خبرة، ودلوقتي بدرب ناس تانية.", "en": "I started with no experience, and now I train other people."},
+     {"ar": "بدأت في مصنع صغير، ودلوقتي بدير خطين.", "en": "I started in a small factory, and now I manage two lines."},
+     {"ar": "بدأت كمتدرب، ودلوقتي بدير القسم كله.", "en": "I started as a trainee, and now I run the whole department."}
+   ]},
+  {"p": "I was the one who found the cause.",
+   "ex": [
+     "هنا بتقول أنا اللي، وده مش غرور، دي معلومة هما محتاجينها عشان يختاروك.",
+     "استخدمها مرة أو اتنين في الإنترفيو، مع الحاجات اللي إنت فعلا صاحبها.",
+     "وباقي الوقت قول إحنا عادي، كده بتبان واثق وابن تيم في نفس الوقت."
+   ],
+   "drills": [
+     {"ar": "أنا اللي دربت التيم الجديد.", "en": "I was the one who trained the new team."},
+     {"ar": "أنا اللي كنت بكلم العميل كل يوم.", "en": "I was the one who called the customer every day."},
+     {"ar": "أنا اللي أقنعت الإدارة تغير المورد.", "en": "I was the one who convinced management to change the supplier."}
+   ]},
+  {"p": "As a result, we cut downtime by half.",
+   "ex": [
+     "أي قصة في إنترفيو من غير نتيجة هي حكاية قهوة.",
+     "بعد ما تقول عملت إيه، قف لحظة وقول الجملة دي ومعاها رقم أو تغيير واضح.",
+     "ولو مش فاكر الرقم بالظبط، قول تقريبا، بس ماتألفش، ممكن يسألوك جبته منين."
+   ],
+   "drills": [
+     {"ar": "ونتيجة لكده، وفرنا مليون جنيه.", "en": "As a result, we saved a million pounds."},
+     {"ar": "ونتيجة لكده، التيم بطل يشتغل يوم الجمعة.", "en": "As a result, the team stopped working on Fridays."},
+     {"ar": "ونتيجة لكده، العميل مضى معانا تلات سنين كمان.", "en": "As a result, the customer signed with us for three more years."}
+   ]},
+  {"p": "One thing I'm still working on is delegating.",
+   "ex": [
+     "سؤال نقطة ضعفك إيه مش كمين، هما عايزين يشوفوا إنت عارف نفسك ولا لأ.",
+     "وبلاش عيبي إني بحب الشغل زيادة، سمعوها ألف مرة.",
+     "قول حاجة حقيقية وصغيرة، وكلمة لسه بشتغل عليها بتقول إنك ماسك الموضوع."
+   ],
+   "drills": [
+     {"ar": "حاجة لسه بشتغل عليها هي إني أقول لأ.", "en": "One thing I'm still working on is saying no."},
+     {"ar": "حاجة لسه بشتغل عليها هي إني أتكلم قدام ناس.", "en": "One thing I'm still working on is speaking in front of people."},
+     {"ar": "حاجة لسه بشتغل عليها هي إني أسمع قبل ما أرد.", "en": "One thing I'm still working on is listening before I answer."}
+   ]}
+],
+"talk": {"who": "Rachel, an interviewer from Ireland", "sex": "f",
+  "set": ["إنت في إنترفيو أونلاين لوظيفة قيادية، وراشيل، من أيرلندا، هي اللي بتسأل.", "عايزها تفتكرك بعد ما تقفل المكالمة."],
+  "lines": [
+    ["T", "Thanks for joining. So, tell me your story in one line."],
+    ["Y", "قولها بدأت في الصيانة، ودلوقتي بتقود تيم من خمس مهندسين.", "I started in maintenance, and now I lead a team of five engineers."],
+    ["T", "Nice and short. Tell me about a problem you're proud of solving."],
+    ["Y", "قولها خط مهم كان بيقف كل يوم، وإنت اللي لقيت السبب.", "An important line stopped every day, and I was the one who found the cause."],
+    ["T", "And what changed after that?"],
+    ["Y", "قولها نتيجة لكده، وقت التوقف نزل بمقدار النص في تلات شهور.", "As a result, downtime fell by half in three months."],
+    ["T", "Impressive. Now be honest with me. What's your weak point?"],
+    ["Y", "قولها حاجة لسه بتشتغل عليها هي إنك تسيب التيم يحل المشاكل من غيرك.", "One thing I'm still working on is letting my team solve problems without me."],
+    ["T", "I like that. Do you have any questions for me?"],
+    ["Y", "اسألها النجاح في الوظيفة دي شكله إيه بعد سنة؟", "Yes. What does success look like in this job after one year?"],
+    ["T", "Great question. Nobody has asked me that today."]
+  ]},
+"free": {
+  "ar": ["احكي قصتك إنت، الحقيقية، في دقيقة واحدة.", "بدأت فين، وبقيت فين، وحاجة إنت اللي عملتها، ونتيجتها إيه."],
+  "en": "Tell me about yourself, and one result you're proud of.",
+  "sec": 60,
+  "use": ["I started", "I was the one who", "As a result"],
+  "model": [
+    "I started as a junior engineer on the night shift, and now I lead a small team.",
+    "I love finding the real cause of a problem, not just the quick fix.",
+    "For example, we had a machine that failed almost every week.",
+    "I was the one who noticed that it only happened after cleaning.",
+    "We changed one step, and as a result, it hasn't stopped since.",
+    "Now I want to do the same thing on a bigger scale."
+  ]},
+"end": [
+  "إنت عندك قصة كويسة فعلا، اللي كان ناقص إنك تحكيها باختصار.",
+  "النهارده اكتب نتيجة واحدة إنت سببها، وقولها بصوت عالي لحد ما تبطل تتكسف منها.",
+  "ومن بكرة، كل إنجاز ليك سجله ومعاه الرقم، هتحتاجه يوم الإنترفيو."
+]
+},
+{
+"id": "l8-5", "title": "Promotion and vision", "ar": "الترقية والرؤية",
+"intro": [
+  "دي آخر محطة في الكورس، وأكتر واحدة بنأجلها في الحقيقة.",
+  "بنستنى المدير ياخد باله لوحده، وبنقول شغلي بيتكلم عني، والشغل للأسف مابيتكلمش.",
+  "الطلب مش قلة ذوق، لما يبقى مبني على اللي عملته واللي ناوي تعمله.",
+  "هنمشي أربع خطوات: أنا جاهز، ده الدليل، ناقصني إيه، وده اللي أنا شايفه قدام."
+],
+"warm": {"ar": "جاوب من قلبك ومن غير ترتيب: عايز تبقى فين بعد خمس سنين؟", "en": "Where do you want to be in five years?", "sec": 20},
+"teach": [
+  {"p": "I feel ready to take on a bigger role.",
+   "ex": [
+     "شوف الفرق: مش بتترجى، ومش بتهدد إنك هتمشي، إنت بتعلن إنك جاهز.",
+     "ماتبدأش بزميلك اللي اترقى، ولا بالأسعار اللي غليت، الاتنين حقيقيين بس مش حجة.",
+     "قولها واسكت، وماتملاش السكوت باعتذار."
+   ],
+   "drills": [
+     {"ar": "حاسس إني جاهز أقود تيم أكبر.", "en": "I feel ready to lead a bigger team."},
+     {"ar": "حاسس إني جاهز أشيل مسؤولية أكتر.", "en": "I feel ready to take on more responsibility."},
+     {"ar": "حاسس إني جاهز أدير المشروع ده لوحدي.", "en": "I feel ready to manage this project on my own."}
+   ]},
+  {"p": "Over the past year, I've led three big projects.",
+   "ex": [
+     "ده الدليل، ومن غيره الجملة الأولى كلام في الهوا.",
+     "الفترة دي بدأت من سنة ولسه واصلة لحد النهارده، عشان كده مابنستخدمش الماضي العادي.",
+     "جهز تلات حاجات بس، المدير هيفتكر تلاتة ومش هيفتكر عشرة."
+   ],
+   "drills": [
+     {"ar": "على مدار السنة اللي فاتت، دربت أربع مهندسين.", "en": "Over the past year, I've trained four engineers."},
+     {"ar": "على مدار الست شهور اللي فاتوا، وفرنا وقت كتير.", "en": "Over the past six months, we've saved a lot of time."},
+     {"ar": "على مدار السنتين اللي فاتوا، مافوتناش ولا ميعاد تسليم.", "en": "Over the past two years, we haven't missed a single deadline."}
+   ]},
+  {"p": "What would it take to get there this year?",
+   "ex": [
+     "ده أذكى سؤال في القعدة كلها، لأنه مابيتردش عليه بأيوه أو لأ.",
+     "المدير هيضطر يقول لك شروط واضحة، وبكده بقى معاك خطة مش وعد.",
+     "اكتب اللي هيقوله قدامه، وارجع له بيه بعد تلات شهور."
+   ],
+   "drills": [
+     {"ar": "إيه اللي يلزم عشان نخلص قبل الصيف؟", "en": "What would it take to finish before the summer?"},
+     {"ar": "إيه اللي يلزم عشان أوصل للمستوى اللي بعده؟", "en": "What would it take to reach the next level?"},
+     {"ar": "إيه اللي يلزم عشان نبقى أحسن موقع في المنطقة؟", "en": "What would it take to become the best site in the region?"}
+   ]},
+  {"p": "In two years, I see this team leading the region.",
+   "ex": [
+     "الرؤية مش كلام كبير، دي صورة محددة: مين، وبيعمل إيه، وإمتى.",
+     "بتقول الوقت، وبعده أنا شايف، وبعده الناس وهي بتعمل الحاجة، كأنك بتوصف فيديو.",
+     "وفاكر الكلمة الصغيرة بتاعة الوقت اللي جاي؟ هي هي هنا، مش كلمة بعد."
+   ],
+   "drills": [
+     {"ar": "بعد خمس سنين، أنا شايف نفسي بدير المصنع كله.", "en": "In five years, I see myself running the whole factory."},
+     {"ar": "بعد تلات سنين، أنا شايف مصانع تانية بتتعلم مننا.", "en": "In three years, I see other factories learning from us."},
+     {"ar": "بعد سنة، أنا شايف التيم ده بيحل المشاكل من غيري.", "en": "In one year, I see this team solving problems without me."}
+   ]}
+],
+"talk": {"who": "Martin, your manager, from Denmark", "sex": "m",
+  "set": ["طلبت ميعاد مع مارتن، مديرك من الدنمارك، وقعدتوا لوحدكم.", "النهارده هتتكلم عن الترقية، بهدوء ومن غير لف."],
+  "lines": [
+    ["T", "Come in, have a seat. You said it was important."],
+    ["Y", "قوله أيوه، وإنك حاسس إنك جاهز لدور أكبر.", "It is. I feel ready to take on a bigger role."],
+    ["T", "Okay, I'm listening. Why now?"],
+    ["Y", "قوله على مدار السنة اللي فاتت، قدت مشروعين كبار ومافوتش ولا ميعاد.", "Over the past year, I've led two big projects and haven't missed a single deadline."],
+    ["T", "That's true, and I noticed. But a manager needs more than good projects."],
+    ["Y", "قوله إنك متفق معاه، واسأله إيه اللي يلزم عشان توصل لده السنة دي.", "I agree. What would it take to get there this year?"],
+    ["T", "I need to hear your vision for the people, not only the machines."],
+    ["Y", "قوله بعد سنتين، شايف التيم ده بيمنع الأعطال، مش بس بيصلحها.", "In two years, I see this team preventing breakdowns, not just fixing them."],
+    ["T", "Now you sound like a manager. Can you put that on one page?"],
+    ["Y", "قوله هتكون عنده يوم الحد، واسأله ممكن نراجعها مع بعض؟", "You'll have it on Sunday. Can we review it together?"],
+    ["T", "Yes, let's do it on Monday. I'm glad you asked."]
+  ]},
+"free": {
+  "ar": ["إنت قدام مديرك دلوقتي، وده الميعاد اللي كنت بتأجله.", "قوله إنك جاهز، واديله دليلين، واوصف له شايف التيم فين بعد سنتين."],
+  "en": "Why should I promote you, and what would you do with the team?",
+  "sec": 60,
+  "use": ["I feel ready to", "Over the past year", "In two years, I see"],
+  "model": [
+    "Thank you for your time. I'll be direct: I feel ready to take on a bigger role.",
+    "Over the past year, I've led two projects and trained three new people.",
+    "Both projects finished on time, and the team didn't need me every minute.",
+    "That's the kind of leader I want to be.",
+    "In two years, I see this team teaching other teams how to work without surprises.",
+    "I know I still have things to learn, so what would it take to get there?"
+  ]},
+"end": [
+  "وصلت لآخر ليفل، وإنت دلوقتي بتتكلم في حاجات ناس كتير بتخاف منها بالعربي.",
+  "آخر مهمة: حدد يوم تطلب فيه القعدة دي مع مديرك، وجهز لها الجمل الأربعة.",
+  "وماتسيبش الكلام يصدي، خمس دقايق كل يوم بصوتك أحسن من ساعة سمع."
+]
+}
+],
+"exam": {
+  "ar": [
+    "تخيل إنك في آخر إنترفيو لوظيفة قيادية كبيرة، واللي قدامك بيقرر النهارده.",
+    "احكي قصتك باختصار، ونتيجة إنت سببها، وبتقود الناس إزاي، وشايف التيم فين بعد سنتين.",
+    "صور مرة واحدة من غير ورق، واتكلم كأنك أخدت الوظيفة فعلا."
+  ],
+  "q": "You're in the final interview for a leadership role. Tell us your story, how you lead people, and where you would take this team.",
+  "sec": 120,
+  "points": [
+    "قلت بدأت فين وبقيت فين في أول تلاتين ثانية",
+    "قلت حاجة إنت اللي عملتها، وبعدها نتيجة فيها رقم أو تغيير واضح",
+    "وصفت موقف حقيقي مع حد في التيم: سلمته مهمة أو قلت له ملاحظة",
+    "قلت رؤية فيها وقت محدد وناس بتعمل حاجة محددة",
+    "ما اعتذرتش عن الإنجليزي بتاعك ولا مرة، ووقفاتك كانت أقصر من تلات ثواني"
+  ],
+  "follow": [
+    "Tell me about a time you had to give someone difficult feedback.",
+    "What would you do if your best person wanted to leave?",
+    "This role pays less than you asked for. What do you say?"
+  ],
+  "model": [
+    "I started as an engineer on the night shift, and now I lead a team that runs three lines.",
+    "The moment I'm most proud of was a machine that failed every week for a year.",
+    "I was the one who found the cause, and as a result, we cut downtime by half.",
+    "But I learned that a leader can't be the only person who solves problems.",
+    "So last year, I asked our quietest technician to lead a project, and I told him, I trust you to make the right decisions.",
+    "He finished it two weeks early, and today he trains the others.",
+    "When something goes wrong, I talk to the person early, privately, and I listen first.",
+    "In two years, I see this team preventing problems before anyone else even notices them."
+  ]
+}
+}

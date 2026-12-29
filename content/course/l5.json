@@ -1,0 +1,589 @@
+{
+ "n": 5,
+ "title": "Problems, updates and calls",
+ "ar": "المشاكل والتحديثات والمكالمات",
+ "can": [
+  "أقدر أبلّغ عن مشكلة في أربع جمل واضحة",
+  "أقدر أشرح إيه اللي حصل وليه، من غير ما أتوه في التفاصيل",
+  "أقدر أدي تحديث عن شغلي في دقيقة، وأتصرف لو الخط وحش",
+  "أقدر أطلب مساعدة، وأقول لأ بأدب ومن غير إحراج"
+ ],
+ "lessons": [
+  {
+   "id": "l5-1",
+   "title": "Report a problem clearly",
+   "ar": "بلّغ عن مشكلة بوضوح",
+   "intro": [
+    "تخيل الماكينة وقفت، والمدير الأجنبي على التليفون، وإنت عارف المشكلة كويس، بس الكلام واقف في زورك.",
+    "اللي بيحصل إننا بنبدأ بحكاية طويلة، والراجل على الناحية التانية مستني يعرف حاجة واحدة: في إيه؟",
+    "النهارده هنمشي على أربع خطوات: إيه المشكلة، بقالها قد إيه، بتعمل إيه بالظبط، ومستعجلة ولا لأ.",
+    "أربع جمل قصيرة بس، ولو حفظت الترتيب ده، مش هتقف تدوّر على البداية."
+   ],
+   "warm": {
+    "ar": "قبل ما أشرح أي حاجة، قولي بأي إنجليزي عندك: إيه آخر حاجة عطلت منك، في البيت أو في الشغل؟",
+    "en": "What was the last thing that broke, at home or at work?",
+    "sec": 15
+   },
+   "teach": [
+    {
+     "p": "We have a problem with the packing line.",
+     "ex": [
+      "دي أول جملة تطلع منك، قبل السلامات الطويلة وقبل الأعذار.",
+      "بالعربي بنقول مشكلة في الماكينة، فبنترجم حرف في زي ما هو، والإنجليزي هنا بيستخدم حرف تاني.",
+      "اسمع الجملة، وركز على الكلمة الصغيرة اللي بعد كلمة مشكلة."
+     ],
+     "drills": [
+      {"ar": "عندنا مشكلة في التكييف.", "en": "We have a problem with the air conditioning."},
+      {"ar": "عندنا مشكلة في باب المخزن.", "en": "We have a problem with the warehouse door."},
+      {"ar": "عندي مشكلة في عربيتي، ومحتاج ميكانيكي.", "en": "I have a problem with my car, and I need a mechanic."}
+     ]
+    },
+    {
+     "p": "The machine has been down for two hours.",
+     "ex": [
+      "أول سؤال هيجيلك بعد المشكلة: بقالها قد إيه؟ فقولها إنت قبل ما يسألك.",
+      "إحنا بنقول واقفة من ساعتين، فبنترجم كلمة من، وتطلع غلط.",
+      "لو بتقول مدة، زي ساعتين، ليها كلمة. ولو بتقول البداية، زي الساعة تسعة، ليها كلمة تانية هتسمعها في آخر تمرين."
+     ],
+     "drills": [
+      {"ar": "النت واقع بقاله تلات ساعات.", "en": "The internet has been down for three hours."},
+      {"ar": "الأسانسير عطلان بقاله أسبوع.", "en": "The elevator has been down for a week."},
+      {"ar": "السيستم واقع من الساعة تسعة.", "en": "The system has been down since nine o'clock."}
+     ]
+    },
+    {
+     "p": "It keeps stopping every ten minutes.",
+     "ex": [
+      "دي للحاجة اللي بتتكرر وتجننك، اللي بنقول عليها كل شوية.",
+      "ناس كتير تقول الماكينة وقفت وخلاص، فاللي بيسمعك يفتكرها وقفت مرة واحدة. الفرق ده مهم للي هيصلّح."
+     ],
+     "drills": [
+      {"ar": "ابني كل شوية يسألني نفس السؤال.", "en": "My son keeps asking me the same question."},
+      {"ar": "الباب كل شوية يفتح لوحده.", "en": "The door keeps opening by itself."},
+      {"ar": "الحساس كل شوية يدينا قراية غلط.", "en": "The sensor keeps giving us a wrong reading."}
+     ]
+    },
+    {
+     "p": "It's not urgent, but we need to fix it today.",
+     "ex": [
+      "إحنا ساعات بنقول على كل حاجة مصيبة، والأجنبي بياخد كلامك حرفي.",
+      "لو كل حاجة عندك مستعجلة، محدش هيصدقك يوم ما تكون مستعجلة بجد. فقول درجة الاستعجال، وبعدها المطلوب.",
+      "ولو مستعجلة فعلا، شيل النفي، وقولها على طول."
+     ],
+     "drills": [
+      {"ar": "الموضوع مش مستعجل، بس محتاجين نغيّر الفلتر النهارده.", "en": "It's not urgent, but we need to change the filter today."},
+      {"ar": "الموضوع مش مستعجل، بس محتاجين نكلم المورد بكرة.", "en": "It's not urgent, but we need to call the supplier tomorrow."},
+      {"ar": "الموضوع مستعجل، ومحتاجين فني دلوقتي.", "en": "It's urgent, and we need a technician now."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Martin, the production manager from Germany",
+    "sex": "m",
+    "set": [
+     "الساعة سبعة الصبح، وخط التعبئة واقف.",
+     "مارتن، مدير الإنتاج، بيكلمك من ألمانيا، وعايز الصورة كاملة في دقيقة. إنت هادي ومرتب."
+    ],
+    "lines": [
+     ["T", "Good morning. I heard there's an issue. What's going on?"],
+     ["Y", "صبّح عليه، وقوله إن عندكم مشكلة في خط التعبئة.", "Good morning. We have a problem with the packing line."],
+     ["T", "Okay. How long has it been down?"],
+     ["Y", "قوله إنه واقف بقاله ساعتين.", "It's been down for two hours."],
+     ["T", "And what exactly is happening?"],
+     ["Y", "قوله إن الماكينة كل شوية تقف، وإنكم مش عارفين السبب لسه.", "The machine keeps stopping, and we don't know why yet."],
+     ["T", "I see. How urgent is it?"],
+     ["Y", "قوله إن الموضوع مستعجل، ومحتاجين تصلّحوها النهارده.", "It's urgent, and we need to fix it today."],
+     ["T", "Right. What do you need from me?"],
+     ["Y", "قوله إنك محتاج ساعة كمان، وإنك هتكلمه الساعة تسعة.", "I need one more hour. I'll call you at nine."],
+     ["T", "Perfect. That was very clear. Thank you."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "دلوقتي لوحدك. احكيلي عن حاجة مش شغالة كويس عندك، في البيت أو في الشغل.",
+     "امشي بالترتيب: إيه هي، بقالها قد إيه، بتعمل إيه، ومستعجلة ولا لأ."
+    ],
+    "en": "Tell me about something that isn't working well, at home or at work.",
+    "sec": 40,
+    "use": ["We have a problem with", "It keeps", "It's not urgent, but"],
+    "model": [
+     "We have a problem with the water heater at home.",
+     "It's been like this for about a week.",
+     "It works for five minutes, and then it keeps turning off.",
+     "Everyone wants to shower first now, because the last person gets cold water.",
+     "It's not urgent, but we need to fix it this weekend.",
+     "I'm going to call a technician tonight."
+    ]
+   },
+   "end": [
+    "خد معاك الترتيب ده: المشكلة، المدة، بتعمل إيه، ومستعجلة ولا لأ.",
+    "النهارده، أول حاجة تلاقيها عطلانة، حتى لو لمبة، بلّغ عنها لنفسك بالإنجليزي بصوت عالي."
+   ]
+  },
+  {
+   "id": "l5-2",
+   "title": "What happened and why",
+   "ar": "إيه اللي حصل وليه",
+   "intro": [
+    "المشكلة خلصت، ودلوقتي جه السؤال اللي بيعرّق الواحد: طب ده حصل ليه؟",
+    "في اللحظة دي المهندس المصري بيبقى عارف السبب بالتفصيل، بس بيحاول يقول كل حاجة في جملة واحدة، فيتلخبط.",
+    "الحل إنك تقسمها: حصل إيه، بسبب إيه، طلع السبب الحقيقي إيه، وكان المفروض نعمل إيه.",
+    "وركز معايا في آخر واحدة، لأنها بتبيّن إنك واثق في نفسك، مش إنك غلطان."
+   ],
+   "warm": {
+    "ar": "جاوبني بسرعة ومن غير ما ترتب الكلام: إمتى آخر مرة اتأخرت، وليه؟",
+    "en": "When were you last late, and why?",
+    "sec": 15
+   },
+   "teach": [
+    {
+     "p": "The line stopped because the sensor was dirty.",
+     "ex": [
+      "أبسط طريقة تقول السبب: النتيجة الأول، وبعدها السبب في جملة كاملة، فيها حد أو حاجة، وفعل.",
+      "غلطة بنقع فيها إننا نبدأ بعشان، وبعدين نحط في النص كلمة تانية معناها يبقى. واحدة منهم بس تكفي."
+     ],
+     "drills": [
+      {"ar": "اتأخرت عشان الكوبري كان مقفول.", "en": "I was late because the bridge was closed."},
+      {"ar": "الطلمبة وقفت عشان الفلتر كان مسدود.", "en": "The pump stopped because the filter was blocked."},
+      {"ar": "ما رديتش على التليفون عشان كنت في اجتماع.", "en": "I didn't answer the phone because I was in a meeting."}
+     ]
+    },
+    {
+     "p": "We stopped for an hour because of a power cut.",
+     "ex": [
+      "هنا السبب مش جملة، ده اسم حاجة بس: زحمة، مطر، عطل. زي كلمة بسبب عندنا بالظبط.",
+      "الفرق كلمة صغيرة زيادة، وناس كتير بتنساها. لو بعدها اسم حاجة، لازم تيجي."
+     ],
+     "drills": [
+      {"ar": "اتأخرنا بسبب الزحمة.", "en": "We were late because of the traffic."},
+      {"ar": "الماتش اتلغى بسبب المطر.", "en": "The match was canceled because of the rain."},
+      {"ar": "خسرنا ساعتين بسبب غلطة صغيرة.", "en": "We lost two hours because of a small mistake."}
+     ]
+    },
+    {
+     "p": "It turned out to be a loose cable.",
+     "ex": [
+      "دي بتاعة لحظة المفاجأة، لما ندوّر في كل حتة وفي الآخر يطلع السبب حاجة هايفة.",
+      "ما تترجمش كلمة طلع حرفي، لأن معناها هيبقى حد خرج من مكان. احفظ الجملة دي على بعضها، واستخدمها كده."
+     ],
+     "drills": [
+      {"ar": "طلعت مشكلة بسيطة.", "en": "It turned out to be a simple problem."},
+      {"ar": "في الآخر طلعت بطارية ضعيفة.", "en": "In the end, it turned out to be a weak battery."},
+      {"ar": "الصوت الغريب طلع مروحة قديمة.", "en": "The strange noise turned out to be an old fan."}
+     ]
+    },
+    {
+     "p": "We should have checked it last week.",
+     "ex": [
+      "دي معناها كان المفروض نعمل كده، وما عملناش.",
+      "إحنا بنخاف نقولها عشان ما نشيلش الغلطة، بس الأجانب بيحترموا اللي يقولها ويكمل بالحل.",
+      "قولها بسرعة وكأنها كلمة واحدة، وما تقفش على كل حتة فيها."
+     ],
+     "drills": [
+      {"ar": "كان المفروض أكلمك امبارح.", "en": "I should have called you yesterday."},
+      {"ar": "كان المفروض نطلب القطعة الشهر اللي فات.", "en": "We should have ordered the part last month."},
+      {"ar": "ما كانش المفروض نشغّل الماكينة.", "en": "We shouldn't have started the machine."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Elena, a quality auditor from Italy",
+    "sex": "f",
+    "set": [
+     "إيلينا جاية من إيطاليا تراجع على المصنع، وبتسأل عن وقفة حصلت الأسبوع اللي فات.",
+     "هي مش بتدوّر على حد تعاقبه، هي عايزة تفهم. جاوب بصراحة وباختصار."
+    ],
+    "lines": [
+     ["T", "Thanks for meeting me. So, what happened last Tuesday?"],
+     ["Y", "قولها إن الخط وقف ساعة بسبب قطع في الكهربا.", "The line stopped for an hour because of a power cut."],
+     ["T", "I see. But the generator didn't start. Why not?"],
+     ["Y", "قولها إنكم كنتوا فاكرينه الموتور، بس طلعت بطارية ضعيفة.", "We thought it was the motor, but it turned out to be a weak battery."],
+     ["T", "A battery? Was it on your checklist?"],
+     ["Y", "قولها بصراحة لأ، وإنه كان المفروض تفحصوها كل شهر.", "Honestly, no. We should have checked it every month."],
+     ["T", "I appreciate the honest answer. What did you do next?"],
+     ["Y", "قولها إنكم غيرتوا البطارية، وضفتوها للقايمة.", "We changed the battery, and we added it to the checklist."],
+     ["T", "Good. And was any product affected?"],
+     ["Y", "قولها لأ، عشان الخط كان فاضي.", "No, because the line was empty."],
+     ["T", "Excellent. That's all I needed. Thank you."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "احكيلي عن مرة حاجة مشيت غلط، في الشغل أو مع عربيتك أو في البيت.",
+     "قول كنت فاكر السبب إيه، وفي الآخر طلع إيه."
+    ],
+    "en": "Tell me about a time something went wrong. What was the real cause?",
+    "sec": 40,
+    "use": ["because of", "it turned out to be", "I should have"],
+    "model": [
+     "Last month, my car didn't start in the morning.",
+     "I thought it was the battery, because the lights were weak.",
+     "I bought a new one, but nothing changed.",
+     "In the end, it turned out to be a loose cable.",
+     "I was two hours late because of one small cable.",
+     "I should have asked a mechanic first."
+    ]
+   },
+   "end": [
+    "لو نسيت كل حاجة، افتكر الفرق ده: سبب في جملة كاملة حاجة، وسبب في اسم بس حاجة تانية.",
+    "مهمتك الليلة: فكر في حاجة ندمت عليها الأسبوع ده، وقول لنفسك بالإنجليزي كان المفروض تعمل إيه."
+   ]
+  },
+  {
+   "id": "l5-3",
+   "title": "A status update in one minute",
+   "ar": "تحديث عن الشغل في دقيقة",
+   "intro": [
+    "الدور بيلف في الاجتماع، وفاضل اتنين ويوصلك، وقلبك بيدق وإنت بتجهز أول جملة في دماغك.",
+    "عارف ليه بنتوتر هنا؟ لأننا بنفتكر إننا مطلوب نحكي كل اللي عملناه، والحقيقة هم عايزين الزتونة بس.",
+    "الزتونة أربع حاجات: خلصنا إيه، مستنيين إيه، ماشيين مع الجدول ولا متأخرين، وهنخلص إمتى.",
+    "لما تمشي على القالب ده كل مرة، هتلاقي نفسك بتتكلم قبل ما التوتر ييجي."
+   ],
+   "warm": {
+    "ar": "من غير تحضير: قولي حاجة خلصتها الأسبوع ده، وحاجة لسه ما خلصتش.",
+    "en": "What did you finish this week, and what is still not finished?",
+    "sec": 18
+   },
+   "teach": [
+    {
+     "p": "We've finished the installation, and testing starts tomorrow.",
+     "ex": [
+      "ابدأ دايما بالحاجة اللي خلصت، وبعدها على طول الخطوة الجاية. كده اللي بيسمعك اطمن من أول جملة.",
+      "خلي بالك، لو هتقول خلصت إمتى، زي امبارح، الفعل يبقى ماضي عادي. إنما هنا المهم إنه خلص، مش إمتى."
+     ],
+     "drills": [
+      {"ar": "خلصنا التدريب، والشغل هيبدأ يوم الحد.", "en": "We've finished the training, and work starts on Sunday."},
+      {"ar": "خلصنا التصميم، والإنتاج هيبدأ الشهر الجاي.", "en": "We've finished the design, and production starts next month."},
+      {"ar": "خلصنا السباكة في الشقة، والدهان هيبدأ الأسبوع الجاي.", "en": "We've finished the plumbing in the apartment, and painting starts next week."}
+     ]
+    },
+    {
+     "p": "We're still waiting for the spare parts.",
+     "ex": [
+      "بالعربي بنقول مستنيين القطع على طول، من غير أي حرف في النص، فبننسى الحرف في الإنجليزي.",
+      "وفي نقطة تانية: الجملة دي لوحدها ممكن تبان شكوى، فقول بعدها هتعمل إيه وإنت مستني."
+     ],
+     "drills": [
+      {"ar": "لسه مستنيين المدير.", "en": "We're still waiting for the manager."},
+      {"ar": "أنا لسه مستني السباك.", "en": "I'm still waiting for the plumber."},
+      {"ar": "لسه مستنيين رد من المورد.", "en": "We're still waiting for an answer from the supplier."}
+     ]
+    },
+    {
+     "p": "We're two days behind schedule.",
+     "ex": [
+      "التأخير لو قلته بالرقم وبهدوء، بيبان إنك ماسك الموضوع. لو لفّيت وداريت، بيبان إن في كارثة.",
+      "الترتيب عكس العربي: قول المدة الأول، وبعدها متأخرين. ولو سابقين الجدول، نفس الترتيب بكلمة عكسها."
+     ],
+     "drills": [
+      {"ar": "إحنا متأخرين أسبوع عن الجدول.", "en": "We're a week behind schedule."},
+      {"ar": "إحنا متأخرين تلات ساعات عن الجدول.", "en": "We're three hours behind schedule."},
+      {"ar": "إحنا سابقين الجدول بيومين.", "en": "We're two days ahead of schedule."}
+     ]
+    },
+    {
+     "p": "It should be ready by Thursday.",
+     "ex": [
+      "دي معناها المفروض يكون جاهز يوم الخميس بالكتير، ولو خلص قبلها يبقى خير وبركة.",
+      "غلطة مشهورة: بنستخدم الكلمة اللي معناها لحد الخميس، فيفهم إن الشغل هيفضل مستمر لحد الخميس. الكلمة هنا غيرها."
+     ],
+     "drills": [
+      {"ar": "المفروض التقرير يكون جاهز يوم الحد بالكتير.", "en": "The report should be ready by Sunday."},
+      {"ar": "المفروض العربية تكون جاهزة بكرة بالكتير.", "en": "The car should be ready by tomorrow."},
+      {"ar": "المفروض الخط يكون جاهز على آخر الأسبوع بالكتير.", "en": "The line should be ready by the end of the week."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "James, a project manager from England",
+    "sex": "m",
+    "set": [
+     "إنت في الاجتماع الأسبوعي على تيمز، وجه دورك تتكلم عن الماكينة الجديدة.",
+     "جيمس بيحب الكلام القصير. اديله المعلومة من غير مقدمات."
+    ],
+    "lines": [
+     ["T", "Okay, you're next. How is the new machine going?"],
+     ["Y", "قوله إنكم خلصتوا التركيب، والاختبارات هتبدأ بكرة.", "We've finished the installation, and testing starts tomorrow."],
+     ["T", "Great news. Is anything holding you up?"],
+     ["Y", "قوله أيوه، لسه مستنيين قطعة من إيطاليا.", "Yes, we're still waiting for a part from Italy."],
+     ["T", "Hmm. Does that change the plan?"],
+     ["Y", "قوله شوية، إنتم متأخرين يومين عن الجدول.", "A little. We're two days behind schedule."],
+     ["T", "Okay. So when will it be ready?"],
+     ["Y", "قوله المفروض تكون جاهزة يوم الخميس بالكتير.", "It should be ready by Thursday."],
+     ["T", "Should I be worried?"],
+     ["Y", "طمّنه، وقوله إنك هتبعتله تحديث بكرة.", "No, don't worry. I'll send you an update tomorrow."],
+     ["T", "Excellent. Short and clear, just how I like it."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "اديني تحديث عن حاجة شغال عليها دلوقتي: مشروع، أو كورس، أو حتى توضيب في البيت.",
+     "خلصت إيه، مستني إيه، متأخر ولا لأ، وهتخلص إمتى."
+    ],
+    "en": "Give me a quick update on something you're working on right now.",
+    "sec": 40,
+    "use": ["We've finished", "We're still waiting for", "It should be ready by"],
+    "model": [
+     "I'm renovating the kitchen at home, so here is a quick update.",
+     "We've finished the floor, and painting starts on Saturday.",
+     "We're still waiting for the cabinets from the carpenter.",
+     "He promised them last week, so we're about ten days behind schedule.",
+     "It should be ready by the end of the month.",
+     "Until then, we're eating a lot of takeaway."
+    ]
+   },
+   "end": [
+    "القالب اللي تطلع بيه: خلصنا، مستنيين، الجدول، والمعاد. أربع جمل، وخلص دورك.",
+    "بكرة الصبح في العربية، قبل ما توصل، قول تحديث عن يوم امبارح كأن المدير قاعد جنبك."
+   ]
+  },
+  {
+   "id": "l5-4",
+   "title": "Calls, bad lines and checking",
+   "ar": "المكالمات والخط الوحش",
+   "intro": [
+    "اعترف لي: كام مرة قلت أيوه أيوه في مكالمة، وإنت مش فاهم نص الكلام؟",
+    "كلنا عملناها، لأننا بنتكسف نقول مش فاهم، وبنفتكر إن العيب في إنجليزينا.",
+    "والحقيقة إن الأجانب نفسهم بيطلبوا من بعض يعيدوا الكلام طول الوقت، ومحدش بيتكسف.",
+    "النهارده هديك أربع جمل ينقذوك في أي مكالمة، مهما كان الخط وحش أو اللهجة صعبة."
+   ],
+   "warm": {
+    "ar": "سؤال سريع: بتحب المكالمات ولا الرسايل أكتر؟ وليه؟ أول كلام ييجي في بالك.",
+    "en": "Do you prefer calls or messages? Why?",
+    "sec": 15
+   },
+   "teach": [
+    {
+     "p": "Sorry, you're breaking up. Can you say that again?",
+     "ex": [
+      "بالعربي بنقول صوتك بيقطّع، ولو ترجمتها حرفي مش هتبقى طبيعية. هم بيقولوا إن الشخص نفسه هو اللي بيقطّع.",
+      "وما تحطش كلمة تاني بعد فعل معناه يكرر، لأنها جواه أصلا. اطلب منه يقولها تاني وخلاص.",
+      "وعلى فكرة، الكاميرا عندهم ما بتتقفلش زي الباب، بتتطفي زي النور."
+     ],
+     "drills": [
+      {"ar": "معلش، صوتك بيقطّع. ممكن تقول الرقم تاني؟", "en": "Sorry, you're breaking up. Can you say the number again?"},
+      {"ar": "معلش، مش سامعك. ممكن تقول اسمك تاني؟", "en": "Sorry, I can't hear you. Can you say your name again?"},
+      {"ar": "معلش، صوتك بيقطّع. ممكن تطفي الكاميرا؟", "en": "Sorry, you're breaking up. Can you turn off your camera?"}
+     ]
+    },
+    {
+     "p": "So you're saying the delivery is on Monday?",
+     "ex": [
+      "دي أحسن من مليون مرة مش فاهم، لأنك بتقول اللي فهمته، وهو يصلّحلك لو غلط.",
+      "قولها بنبرة سؤال هادية، وارفع صوتك سنة في الآخر. لو قلتها بحدة، هتبان كأنك بتتهمه."
+     ],
+     "drills": [
+      {"ar": "يعني إنت بتقول إن السعر زاد؟", "en": "So you're saying the price went up?"},
+      {"ar": "يعني إنت بتقول إننا محتاجين أسبوع كمان؟", "en": "So you're saying we need another week?"},
+      {"ar": "يعني إنت بتقول إن القطعة مش متاحة دلوقتي؟", "en": "So you're saying the part isn't available now?"}
+     ]
+    },
+    {
+     "p": "Could you send me the photos after the call?",
+     "ex": [
+      "حيلة ذكية: لو الأرقام أو الأسماء صعبة عليك، اطلبها مكتوبة. ده شكله تنظيم، مش ضعف.",
+      "إحنا بنحس إن لازم حرف ييجي قبل كلمة أنا. هنا مفيش: الفعل، وبعده إنت، وبعدك الحاجة اللي عايزها."
+     ],
+     "drills": [
+      {"ar": "ممكن تبعتلي اللينك؟", "en": "Could you send me the link?"},
+      {"ar": "ممكن تبعتلي الرسمة قبل المكالمة؟", "en": "Could you send me the drawing before the call?"},
+      {"ar": "ممكن تبعتلي كل الأرقام في إيميل؟", "en": "Could you send me all the numbers in an email?"}
+     ]
+    },
+    {
+     "p": "I'll call you back in ten minutes.",
+     "ex": [
+      "لو اتزنقت في سؤال، مش لازم ترد حالا. خد وقتك بالجملة دي وارجع جاهز.",
+      "إحنا بنفكر فيها كأنها بعد عشر دقايق، ونترجم كلمة بعد. لو بتعد من دلوقتي، الكلمة الصح أقصر بكتير."
+     ],
+     "drills": [
+      {"ar": "هكلمك تاني كمان ساعة.", "en": "I'll call you back in an hour."},
+      {"ar": "هبعتلك الإيميل كمان خمس دقايق.", "en": "I'll send you the email in five minutes."},
+      {"ar": "هكون في المكتب كمان نص ساعة.", "en": "I'll be in the office in half an hour."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Priya, a support engineer from India",
+    "sex": "f",
+    "set": [
+     "بتكلم الدعم الفني بتاع المورد في الهند، والخط مش أحسن حاجة.",
+     "عايز تعرف القطعة هتتشحن إمتى، ومش هتقفل غير وإنت متأكد."
+    ],
+    "lines": [
+     ["T", "Hello, this is Priya from technical support. Can you hear me?"],
+     ["Y", "قولها معلش، صوتها بيقطّع، واطلب منها تقول اسمها تاني.", "Sorry, you're breaking up. Can you say your name again?"],
+     ["T", "Sure, it's Priya. About your order, the part will leave our warehouse on Monday."],
+     ["Y", "اتأكد إنك فهمت: يعني هي بتقول إن القطعة هتخرج يوم الاتنين؟", "So you're saying the part will leave on Monday?"],
+     ["T", "Yes, exactly. Then it takes about three days."],
+     ["Y", "اطلب منها تبعتلك رقم الشحنة بعد المكالمة.", "Could you send me the tracking number after the call?"],
+     ["T", "Of course. Do you need one part or two?"],
+     ["Y", "قولها إنك محتاج تسأل فريقك الأول.", "I need to ask my team first."],
+     ["T", "No problem. Would you like to wait on the line?"],
+     ["Y", "قولها لأ شكرا، وإنك هتكلمها تاني كمان عشر دقايق.", "No, thank you. I'll call you back in ten minutes."],
+     ["T", "Perfect. Talk to you soon."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "المكالمة قطعت فجأة. سيب رسالة صوتية لزميلك الأجنبي.",
+     "قوله إن الخط كان وحش، وأكد اللي فهمته، وقوله هتكلمه إمتى."
+    ],
+    "en": "The call just dropped. Leave a voice message for your colleague.",
+    "sec": 40,
+    "use": ["you were breaking up", "So you're saying", "I'll call you back in"],
+    "model": [
+     "Hi, it's me. Sorry, the line was bad, and you were breaking up.",
+     "I want to make sure I understood you.",
+     "So you're saying the visit is on Tuesday, not Wednesday?",
+     "Could you send me the plan in an email?",
+     "I'm going into a meeting now, but I'll call you back in an hour.",
+     "Thanks, talk to you soon."
+    ]
+   },
+   "end": [
+    "من النهارده، ممنوع أيوه أيوه وإنت مش فاهم. قول اللي فهمته، وسيبه هو يصلّحلك.",
+    "جربها في أول مكالمة جاية، حتى لو بالعربي: عيد على اللي بيكلمك آخر معلومة قالها، وبعدين قولها لنفسك بالإنجليزي."
+   ]
+  },
+  {
+   "id": "l5-5",
+   "title": "Ask for help and say no politely",
+   "ar": "اطلب مساعدة وقول لأ بأدب",
+   "intro": [
+    "في كلمتين تقيلين على لسان المصري في الشغل: ساعدني، ولأ.",
+    "الأولى بنحس إنها ضعف، والتانية بنحس إنها قلة ذوق، فبنقول حاضر على كل حاجة وبعدين نتأخر.",
+    "الأجنبي بقى بيفهم حاضر على إنها وعد. لو قلتها وما عملتش، دي عنده أسوأ من لأ.",
+    "هتتعلم النهارده تطلب بشكل محدد، وترفض وإنت سايب باب مفتوح."
+   ],
+   "warm": {
+    "ar": "أول حاجة تيجي في بالك: مين أكتر حد بيساعدك في الشغل، وبيساعدك إزاي؟",
+    "en": "Who helps you the most at work, and how?",
+    "sec": 18
+   },
+   "teach": [
+    {
+     "p": "Could you help me with this report?",
+     "ex": [
+      "طلب مباشر ومؤدب. مش محتاج تعتذر خمس مرات قبله، ولا تقول أنا عارف إنك مشغول ومش عايز أتقل عليك.",
+      "بالعربي بنقول ساعدني في التقرير، فبنجيب حرف في معانا. هنا الحرف غيره، نفس اللي قلناه مع كلمة مشكلة."
+     ],
+     "drills": [
+      {"ar": "ممكن تساعدني في الإيميل ده؟", "en": "Could you help me with this email?"},
+      {"ar": "ممكن تساعدني في الشنط دي؟", "en": "Could you help me with these bags?"},
+      {"ar": "ممكن تساعدني في البرزنتيشن بتاعة بكرة؟", "en": "Could you help me with tomorrow's presentation?"}
+     ]
+    },
+    {
+     "p": "Do you have ten minutes to look at this drawing?",
+     "ex": [
+      "لما تحدد الوقت، الناس بتوافق أسرع، لأنهم عارفين هيدفعوا كام من يومهم.",
+      "بلاش تقوله عندك وقت وتسكت، هيقلق ويقولك مشغول. قول المدة وقول عايز إيه، في نفس واحد."
+     ],
+     "drills": [
+      {"ar": "عندك خمس دقايق تراجع الإيميل ده؟", "en": "Do you have five minutes to check this email?"},
+      {"ar": "عندك دقيقة تبص على الماكينة دي؟", "en": "Do you have a minute to look at this machine?"},
+      {"ar": "عندك نص ساعة نتكلم عن الميزانية؟", "en": "Do you have half an hour to talk about the budget?"}
+     ]
+    },
+    {
+     "p": "I'd love to help, but I'm busy until Wednesday.",
+     "ex": [
+      "ده الرفض الشيك: الأول تبيّن إن نفسك، وبعدها سبب واحد قصير.",
+      "إحنا بنحكي تلات أسباب ورا بعض عشان نقنعه، وكل سبب زيادة بيخليها تبان حجة. سبب واحد واسكت."
+     ],
+     "drills": [
+      {"ar": "نفسي أساعدك، بس عندي اجتماع دلوقتي.", "en": "I'd love to help, but I have a meeting now."},
+      {"ar": "نفسي آجي، بس أنا مشغول يوم الجمعة.", "en": "I'd love to come, but I'm busy on Friday."},
+      {"ar": "نفسي آجي معاكم، بس ابني تعبان النهارده.", "en": "I'd love to come with you, but my son is sick today."}
+     ]
+    },
+    {
+     "p": "I can't come today, but I can come tomorrow.",
+     "ex": [
+      "أقوى من الرفض لوحده: قول إيه اللي مش هتقدر عليه، وبعدها على طول إيه اللي تقدر عليه.",
+      "اضغط بصوتك على النفي، لأن الفرق بين أقدر وما أقدرش في النطق صغير، ولو اتبلع هيفهم العكس."
+     ],
+     "drills": [
+      {"ar": "مش هقدر أخلصه النهارده، بس أقدر أخلصه بكرة الصبح.", "en": "I can't finish it today, but I can finish it tomorrow morning."},
+      {"ar": "مش هقدر أحضر الاجتماع، بس أقدر أبعتلك ملاحظاتي.", "en": "I can't attend the meeting, but I can send you my notes."},
+      {"ar": "مش هقدر أبعتلك فنيين اتنين، بس أقدر أبعتلك واحد.", "en": "I can't send you two technicians, but I can send you one."}
+     ]
+    }
+   ],
+   "talk": {
+    "who": "Lucas, a colleague from Brazil",
+    "sex": "m",
+    "set": [
+     "لوكاس زميلك من البرازيل، دمه خفيف، بس بيحب يرمي شغله على غيره.",
+     "يومك مليان. ساعده من غير ما تشيل الشغل كله عنه."
+    ],
+    "lines": [
+     ["T", "Hey, my friend. Can you do me a favor?"],
+     ["Y", "قوله أكيد، واسأله محتاج إيه.", "Sure. What do you need?"],
+     ["T", "Can you write my safety report today? I have to leave early."],
+     ["Y", "قوله نفسك تساعده، بس إنت مشغول لحد الساعة خمسة.", "I'd love to help, but I'm busy until five."],
+     ["T", "Oh no. I have to send it tomorrow at noon."],
+     ["Y", "قوله مش هتقدر تكتبه، بس تقدر تراجعه بكرة الصبح.", "I can't write it, but I can check it tomorrow morning."],
+     ["T", "That's fair. I'll write it tonight, then."],
+     ["Y", "قوله تمام، واطلب منه هو كمان يساعدك في الجدول ده.", "Great. And could you help me with this schedule?"],
+     ["T", "Of course. What do you need from me?"],
+     ["Y", "اسأله لو عنده عشر دقايق بكرة يبص عليه.", "Do you have ten minutes tomorrow to look at it?"],
+     ["T", "Yes, let's do it after lunch. Thanks a lot."]
+    ]
+   },
+   "free": {
+    "ar": [
+     "مديرك بيطلب منك تنزل الشغل يوم الجمعة، وإنت مرتب عزومة مع العيلة.",
+     "رد عليه كأنه قدامك: ارفض بأدب، واعرض حل تاني."
+    ],
+    "en": "Your manager asks you to work on Friday, but you have family plans. What do you say?",
+    "sec": 40,
+    "use": ["I'd love to help, but", "I can't", "but I can"],
+    "model": [
+     "Thanks for asking me first.",
+     "I'd love to help, but I have a family lunch on Friday.",
+     "We planned it two weeks ago, and everyone is coming.",
+     "I can't come on Friday, but I can start early on Sunday.",
+     "I can also prepare everything on Thursday, so the team is ready.",
+     "Does that work for you?"
+    ]
+   },
+   "end": [
+    "افتكر المعادلة: نفسي، بس، وبعدها أقدر أعمل إيه. كده قلت لأ والعلاقة سليمة.",
+    "النهارده اطلب من زميل حاجة صغيرة ومحددة بوقت، وقبل ما تطلبها منه قولها لنفسك بالإنجليزي."
+   ]
+  }
+ ],
+ "exam": {
+  "ar": [
+   "افتح الكاميرا، وتخيل إن مديرك الأجنبي على الخط، وفي مشكلة حصلت عندك النهارده.",
+   "بلّغه بالمشكلة، والسبب، ووصلتوا لفين، وهتخلصوا إمتى، واطلب منه مساعدة واحدة محددة.",
+   "معاك دقيقة ونص. لو غلطت كمّل، وما تعيدش التسجيل من الأول."
+  ],
+  "q": "There was a problem at work today, and your manager abroad is on the phone. Tell him what happened, why, where you are now, and what you need.",
+  "sec": 90,
+  "points": [
+   "قلت المشكلة في أول جملة، من غير مقدمة طويلة",
+   "قلت المشكلة بقالها قد إيه، وقلت سبب واحد واضح",
+   "قلت معاد محدد هتخلصوا فيه",
+   "طلبت مساعدة واحدة محددة",
+   "كمّلت للآخر من غير ما أسكت أكتر من تلات ثواني"
+  ],
+  "follow": [
+   "How long has this problem been going on?",
+   "What should you have done earlier?",
+   "Sorry, you were breaking up. When will it be ready?"
+  ],
+  "model": [
+   "Good morning. We have a problem with the filling machine.",
+   "It's been down for three hours, and before that, it kept stopping every ten minutes.",
+   "We thought it was the motor, but it turned out to be a broken sensor.",
+   "Honestly, we should have changed it last month.",
+   "We've finished the inspection, and now we're waiting for a new sensor.",
+   "The machine should be ready by six o'clock, so we'll be half a day behind schedule.",
+   "Could you help me with the supplier? They answer you faster than me.",
+   "I'll call you back in two hours with an update."
+  ]
+ }
+}

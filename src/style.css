@@ -69,6 +69,9 @@ p{margin:0 0 10px}.soft{color:var(--soft)}.small{font-size:15px}
 #nav svg{display:block;width:25px;height:25px;margin:0 auto 2px}#nav button[aria-current=page]{color:var(--sign)}
 #toast{position:fixed;left:18px;right:18px;bottom:calc(env(safe-area-inset-bottom) + 84px);max-width:560px;margin:0 auto;background:var(--ink);color:#fff;border-radius:10px;padding:13px 16px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
 #toast.on{opacity:1}
+.six .pick{display:grid;grid-template-columns:repeat(3,1fr)}.six .pick button:nth-child(4){border-left:0}.six .pick button:nth-child(n+4){border-top:1px solid rgba(255,255,255,.45)}
+.can{margin:0;padding:0 22px 0 0}.can li{padding:3px 0}.say.lead span{font-weight:600;font-size:19px}.say .ar{font-size:15px}
+.vid{width:100%;max-height:60vh;background:#000;border-radius:10px;display:block}a.btn{color:inherit;text-decoration:none}
 /* drive screen */
 #drive{position:fixed;inset:0;background:var(--road);color:#fff;z-index:20;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 14px)}
 #drive .in{width:100%;max-width:620px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0}

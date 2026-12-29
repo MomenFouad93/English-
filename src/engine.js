@@ -38,6 +38,7 @@ function planner(dur,o){
     unit(kind,item,label){u++;cell++;units.push({kind,item,label,t0:t,i:u})},
     clip(id,show){push({k:'clip',id,d:dur(id),show})},
     rest(d){push({k:'gap',d})},
+    open(sec,show){push({k:'gap',turn:true,open:true,d:sec,show});cell++},
     turn(id,show,extra=0){push({k:'gap',turn:true,d:Math.max(1.2,dur(id)*G+.5+extra),say:id,show});cell++},
   };
   return P;
@@ -53,12 +54,12 @@ function intro(P,it){
   P.clip('coach.whole',s);P.rest(.2);P.clip(i+'.s',s);P.turn(i+'.s',s);P.rest(.5);
 }
 function recall(P,it,stage){
-  const i=it.id,p={big:it.p,ar:it.ar},q={big:it.cue,cue:1},s={big:it.s,ar:it.ar};
+  const i=it.id,p={big:it.p,ar:it.ar},q={big:it.cue,cue:1,arb:it.crs?1:0},s={big:it.s,ar:it.ar};
   P.unit('recall',i,'From memory');
-  P.clip(i+'.q',q);P.rest(.2);if(stage<1)P.clip('coach.recall',q);
+  P.clip(i+'.q',q);P.rest(.2);if(stage<1&&!it.crs)P.clip('coach.recall',q);
   P.turn(i+'.p',q,stage<1?1.8:1.3);
   P.clip(i+'.p',p);P.turn(i+'.p',p);
-  if(stage%2===1){P.clip(i+'.s',s);P.turn(i+'.s',s)}
+  if(stage%2===1&&!it.crs){P.clip(i+'.s',s);P.turn(i+'.s',s)}
   P.rest(.5);
 }
 function shadow(P,it){
@@ -81,11 +82,43 @@ function dialogue(P,d,call){
     else{if(n)P.unit('talk',null,d.title);P.clip(id(n)+(call?'t':''),L(n));P.rest(.15)}
   });P.rest(.8);
 }
+/* One course lesson. The Arabic teacher explains, then asks in Arabic; the learner says it in English before the model. */
+function lesson(P,L,shuf){
+  const c='crs-'+L.id,A=t=>({big:t,arb:1}),each=(k,list)=>list.forEach((t,i)=>{P.clip(c+k+i,A(t));P.rest(.4)}),it=n=>c+'-d'+n;
+  const U=(kind,item)=>P.unit(kind,item||null,L.title);
+  U('teach');P.clip(c+'.i0',A(L.intro[0]));P.rest(.4);L.intro.slice(1).forEach((t,i)=>{P.clip(c+'.i'+(i+1),A(t));P.rest(.4)});
+  U('teach');P.clip(c+'.wa',A(L.warm.ar));P.rest(.3);P.clip(c+'.we',{big:L.warm.en});P.open(L.warm.sec,{big:L.warm.en});P.clip('tch.good',A('حلو أوي'));P.rest(.5);
+  L.teach.forEach((t,k)=>{
+    const p={big:t.p};U('teach');P.clip(c+'.p'+k,p);P.rest(.5);t.ex.forEach((x,i)=>{P.clip(c+'.x'+k+i,A(x));P.rest(.35)});
+    P.clip(c+'.p'+k,p);P.turn(c+'.p'+k,p);P.clip(c+'.w'+k,p);P.turn(c+'.p'+k,p);
+    if(!k){P.clip('tch.how',A('هقولك الجملة بالعربي، وإنت تقولها بالإنجليزي'));P.rest(.4)}
+    t.drills.forEach((d,j)=>{const n=k*3+j,q={big:d.ar,arb:1,cue:1},e={big:d.en};U('drill',it(n));P.clip(it(n)+'.q',q);P.turn(it(n)+'.p',q,2);P.clip(it(n)+'.p',e);P.turn(it(n)+'.p',e);P.rest(.2)});
+  });
+  const D=L.teach.flatMap(t=>t.drills);
+  U('teach');P.clip('tch.rapid',A('جولة سريعة'));P.rest(.5);
+  shuf(D.map((d,n)=>n)).forEach(n=>{const q={big:D[n].ar,arb:1,cue:1};U('drill',it(n));P.clip(it(n)+'.q',q);P.turn(it(n)+'.p',q,1);P.clip(it(n)+'.p',{big:D[n].en});P.rest(.5)});
+  U('teach');P.clip('tch.talk',A('محادثة'));P.rest(.3);L.talk.set.forEach((t,i)=>{P.clip(c+'.s'+i,A(t));P.rest(.4)});
+  for(const help of [1,0]){
+    if(!help){U('teach');P.clip('tch.talk2',A('من غير مساعدة'));P.rest(.5)}
+    L.talk.lines.forEach((l,i)=>{
+      if(l[0]==='T'){if(i)U('talkline');P.clip(c+'.k'+i,{big:l[1],who:'Them'});P.rest(.2)}
+      else{const pv=L.talk.lines[i-1],q=help?{big:l[1],arb:1,cue:1}:{big:'Answer: '+(pv?pv[1]:''),cue:1};if(help)P.clip(c+'.j'+i,q);P.turn(c+'.k'+i,q,help?2:1.5);P.clip(c+'.k'+i,{big:l[2],who:'You'});if(help)P.turn(c+'.k'+i,{big:l[2]});P.rest(.3)}
+    });
+  }
+  const f={big:L.free.en,sub:L.free.use.join('\n')};
+  U('teach');L.free.ar.forEach((t,i)=>{P.clip(c+'.f'+i,A(t));P.rest(.3)});P.clip(c+'.fe',f);P.open(Math.round(L.free.sec*1.4),f);P.clip('tch.stop',A('تمام'));P.rest(.4);
+  U('teach');P.clip('tch.model',A('اسمع طريقة ممكن تتقال بيها'));P.rest(.3);L.free.model.forEach((t,i)=>{P.clip(c+'.m'+i,{big:t});P.rest(.3)});
+  U('teach');P.clip('tch.free2',A('قولها تاني أسرع'));P.open(L.free.sec,f);P.clip('tch.stop',A('تمام'));P.rest(.4);
+  U('teach');P.units[P.units.length-1].les=L.id;L.end.forEach((t,i)=>{P.clip(c+'.e'+i,A(t));P.rest(.4)});P.rest(.4);
+}
+const speakSec=steps=>steps.reduce((a,s)=>a+(s.turn?s.d:0),0);
 /* graduated recall: a new phrase comes back after about 30 s, 2 min, 5 min, 10 min */
 const STAGES=[30,120,300,600];
-function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal'},dur){
+function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',les=null,shuf=shuffle},dur){
   const P=planner(dur,{gap}),total=min*60;
-  const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'?null:'coach.start-recall';
+  const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'||mode==='course'?null:'coach.start-recall';
+  if(mode==='course'){if(les){lesson(P,les,shuf);if(review.length&&total-P.t>60){P.unit('teach',null,'Review');P.clip('tch.review',{big:'نراجع اللي فات',arb:1});P.rest(.6)}}
+    else{P.unit('teach',null,'Exam practice');P.clip('tch.prep',{big:'تجهيز للامتحان',arb:1});P.rest(.6)}}
   if(start){P.unit('coach',null,'Start');P.clip(start,{big:'Say it out loud in every gap'});P.rest(.8)}
   if(mode==='dialogue'){for(const d of dialogues){if(P.t>total-60&&P.t>30)break;dialogue(P,d,call)}}
   else if(mode==='shadow'){
@@ -106,11 +139,11 @@ function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal'}
     }
     // a long drive with few phrases: shadow today's sentences, then more conversations
     const used=[...new Set(P.units.map(u=>u.item).filter(Boolean))],all=fresh.concat(review);let dl=0;
-    if(used.length>2)for(const id of used){if(P.t>=end-20)break;shadow(P,all.find(i=>i.id===id))}
+    if(mode!=='course'&&used.length>2)for(const id of used){if(P.t>=end-20)break;shadow(P,all.find(i=>i.id===id))}
     if(talk){dialogue(P,talk,call);dl=1}
     while(used.length>2&&dialogues[dl]&&P.t<total-100)dialogue(P,dialogues[dl++],call);
   }
-  if(P.steps.length>2){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
+  if(P.steps.length>2&&mode!=='course'){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
   return {steps:P.steps,units:P.units,dur:P.t};
 }
 /* Join MP3 frames byte by byte. get(id)->Uint8Array. Works because every clip is CBR with no bit reservoir. */
@@ -165,6 +198,6 @@ function compare(target,heard){
 }
 function streak(days,now=Date.now()){let n=0,t=dayStart(now);const on=k=>days[k]&&(days[k].min>=1||days[k].rev>0||days[k].say>0);if(!on(dayKey(t)))t=addDays(t,-1);while(on(dayKey(t))){n++;t=addDays(t,-1)}return n}
 const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-return {DAY,FRAME,FSEC,BPS,INT,dayKey,dayStart,addDays,grade,driveMark,isDue,NEWCAP,plan,stitch,at,againTo,nextTo,words,compare,streak,shuffle};
+return {speakSec,lesson,DAY,FRAME,FSEC,BPS,INT,dayKey,dayStart,addDays,grade,driveMark,isDue,NEWCAP,plan,stitch,at,againTo,nextTo,words,compare,streak,shuffle};
 })();
 if(typeof module!=='undefined')module.exports=E;

@@ -12,6 +12,7 @@ def jl(n, d):
     f = A / n
     return json.loads(f.read_text()) if f.exists() else d
 _, clips = build()
+clips = [c for c in clips if c["voice"] != "teacher"]  # no approved Arabic voice yet: the app reads these with the phone voice
 idx, man, rep = jl("index.json", {}), jl("manifest.json", {}), jl("report.json", {})
 bins = {p.stem: p.read_bytes() for p in A.glob("*.bin")}
 old = {}

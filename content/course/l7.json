@@ -1,0 +1,489 @@
+{
+"n": 7,
+"title": "Presentations",
+"ar": "البرزنتيشن",
+"can": [
+  "أقدر أفتتح برزنتيشن بجملة تشد الناس من أول ثانية",
+  "أقدر أمشي الناس معايا من نقطة لنقطة من غير ما حد يتوه",
+  "أقدر أشرح رسم بياني وأقول الرقم ده معناه إيه",
+  "أقدر أقنع بقصة وفايدة، وأرد بثقة على سؤال مش عارف إجابته"
+],
+"lessons": [
+{
+"id": "l7-1", "title": "A strong opening", "ar": "افتتاحية قوية",
+"intro": [
+  "أصعب لحظة في أي برزنتيشن هي أول نص دقيقة، قلبك بيدق والكل باصص عليك.",
+  "ساعتها معظمنا بيهرب للجملة المحفوظة: صباح الخير، اسمي كذا، والنهارده هتكلم عن كذا.",
+  "الجملة دي مش غلط، بس محدش بيرفع عينه من الموبايل عشانها.",
+  "النهارده هتطلع بأربع جمل تفتح بيهم أي كلام، ولما أول جملة تطلع صح، الباقي بيمشي وراها."
+],
+"warm": {"ar": "رد بأي إنجليزي ييجي على بالك، من غير تحضير: إيه اللي بيحصل لك لما تقف تتكلم قدام ناس؟", "en": "How do you feel when you speak in front of people?", "sec": 18},
+"teach": [
+  {"p": "Let me start with a quick question.",
+   "ex": [
+     "دي أسهل بداية في الدنيا، لأنها بتقول للناس فيه حاجة جاية، وبتديك إنت ثانيتين تاخد نفسك.",
+     "بعدها اسكت لحظة، السكتة هنا قوة مش ضعف.",
+     "وبلاش تعتذر في الأول عن الإنجليزي بتاعك، محدش كان هياخد باله لولا إنك قلت."
+   ],
+   "drills": [
+     {"ar": "خليني أبدأ برقم واحد.", "en": "Let me start with one number."},
+     {"ar": "خليني أبدأ بمشكلة كلنا عارفينها.", "en": "Let me start with a problem we all know."},
+     {"ar": "خليني أبدأ بقصة قصيرة من المصنع.", "en": "Let me start with a short story from the factory."}
+   ]},
+  {"p": "Every minute we stop, we lose money.",
+   "ex": [
+     "الجملة دي بتخلي المشكلة تتحس، نصها الأول وقت، ونصها التاني خسارة.",
+     "إحنا بنحب نحط كلمة تربط النصين ببعض، وهنا مش محتاجها، وقفة صغيرة في النص وخلاص.",
+     "قولها ببطء، دي جملة تتقال مش تتقري."
+   ],
+   "drills": [
+     {"ar": "كل يوم بنستنى فيه، التكلفة بتزيد.", "en": "Every day we wait, the cost goes up."},
+     {"ar": "كل مرة المكنة بتقف فيها، بنخسر نص ساعة.", "en": "Every time the machine stops, we lose half an hour."},
+     {"ar": "كل أسبوع بنأجل فيه القرار ده، بنخسر عميل.", "en": "Every week we delay this decision, we lose a customer."}
+   ]},
+  {"p": "By the end, you'll know exactly how it works.",
+   "ex": [
+     "ده وعد للي قاعد قدامك: اديني عشر دقايق وهتخرج فاهم كذا.",
+     "الغلطة المشهورة إننا بعد كلمة السؤال بنرتب الكلام كأننا بنسأل بجد.",
+     "إنت هنا مش بتسأل، فالكلام بيرجع لترتيبه العادي: الفاعل الأول وبعده الفعل."
+   ],
+   "drills": [
+     {"ar": "على آخر الكلام، هتبقوا عارفين ليه الخط بيقف.", "en": "By the end, you'll know why the line stops."},
+     {"ar": "على آخر الكلام، هتبقوا عارفين الحل هيكلف كام.", "en": "By the end, you'll know how much the solution will cost."},
+     {"ar": "على آخر الكلام، هتبقوا عارفين بالظبط أنا محتاج منكم إيه.", "en": "By the end, you'll know exactly what I need from you."}
+   ]},
+  {"p": "I've spent six years working on this line.",
+   "ex": [
+     "دي بتقول للناس اسمعوني، أنا عارف بتكلم عن إيه، ومن غير ما تبان بتتمنظر.",
+     "بنستخدمها لوقت قضيته في حاجة ولسه ليها علاقة بالنهارده.",
+     "وخد بالك من الفعل التاني، بييجي على طول في صورة الاستمرار، من غير أي كلمة قبله."
+   ],
+   "drills": [
+     {"ar": "إحنا قضينا أسبوعين بنجمع الداتا.", "en": "We've spent two weeks collecting the data."},
+     {"ar": "أنا قضيت تلات سنين بشتغل مع التيم ده.", "en": "I've spent three years working with this team."},
+     {"ar": "أنا قضيت نص عمري قاعد في زحمة القاهرة.", "en": "I've spent half my life sitting in Cairo traffic."}
+   ]}
+],
+"talk": {"who": "Claire, a colleague from France", "sex": "f",
+  "set": ["إنت واقف بره القاعة، ودورك في البرزنتيشن قرب.", "كلير، زميلتك من فرنسا، شايفاك متوتر وعايزة تساعدك تلاقي أول جملة."],
+  "lines": [
+    ["T", "You look nervous. When is your presentation?"],
+    ["Y", "قولها بعد عشر دقايق، وإنك مش عارف تبدأ إزاي.", "In ten minutes, and I don't know how to start."],
+    ["T", "Well, don't start with the agenda. Everybody does that. What's your topic?"],
+    ["Y", "قولها عن وقفات الخط، وإنك قضيت شهرين بتدرسها.", "It's about line stops. I've spent two months studying them."],
+    ["T", "Good. So why should people care?"],
+    ["Y", "قولها عشان كل ساعة الخط بيقفها، بنخسر ألف علبة.", "Because every hour the line stops, we lose a thousand packs."],
+    ["T", "Wow. That's strong. And what will they learn from you?"],
+    ["Y", "قولها على آخر الكلام، هيبقوا عارفين بالظبط إزاي نحلها.", "By the end, they'll know exactly how to fix it."],
+    ["T", "Perfect. Now pretend I'm the audience. Go."],
+    ["Y", "ابدأ: صباح الخير يا جماعة، خليني أبدأ برقم واحد.", "Good morning, everyone. Let me start with one number."],
+    ["T", "Yes! Now I want to hear the rest. Good luck in there."]
+  ]},
+"free": {
+  "ar": ["تخيل قدامك عشرين واحد، وإنت هتكلمهم عن مشكلة حقيقية في شغلك.", "قول الافتتاحية بس: شدهم، وقول لهم ليه إنت، وهيخرجوا بإيه."],
+  "en": "Open your presentation. How do you get our attention?",
+  "sec": 45,
+  "use": ["Let me start with", "I've spent", "By the end, you'll know"],
+  "model": [
+    "Good morning, everyone. Let me start with a quick question.",
+    "How many hours did we lose last month because of one old machine?",
+    "The answer is twenty-two.",
+    "I've spent the last few weeks looking for the reason, and it surprised me.",
+    "It isn't the machine. It's the way we clean it.",
+    "By the end, you'll know how we can get those hours back."
+  ]},
+"end": [
+  "احفظ حاجة واحدة من النهارده: أول جملة تتحضر بالحرف، وبعدها اتكلم براحتك.",
+  "مهمتك: قبل أول اجتماع ليك، قول أول جملة هتقولها بصوت عالي تلات مرات في العربية.",
+  "هتتفاجئ إن التوتر بيقل لما بقك يبقى حافظ الطريق."
+]
+},
+{
+"id": "l7-2", "title": "Structure and signposts", "ar": "امشي بالناس خطوة خطوة",
+"intro": [
+  "حصل لك قبل كده إنك سرحت دقيقة في برزنتيشن، ورجعت مش عارف هو وصل فين؟",
+  "الناس بتسرح، ده طبيعي، وخصوصا لما اللغة مش لغتهم.",
+  "شغلتك إنك تحط لهم يفط على الطريق: إحنا هنا، وراحين هناك.",
+  "والحلو إن اليفط دي بتنقذك إنت كمان، لو نسيت الكلام، جملة منهم بترجعك للسكة."
+],
+"warm": {"ar": "من غير تفكير كتير: لو هتعلم حد يعمل أكلة أو يصلح حاجة، إيه أول تلات خطوات؟", "en": "Teach me how to make or fix something in three steps.", "sec": 20},
+"teach": [
+  {"p": "There are three things I want to cover today.",
+   "ex": [
+     "العدد بيريح الناس، بيعرفوا الكلام له آخر.",
+     "الغلطة هنا مصرية جدا: بنقول حاجات عايز أغطيهم، فبنزود كلمة معناها هم في الآخر.",
+     "في الإنجليزي الجملة بتقف عند الفعل، من غير الزيادة دي."
+   ],
+   "drills": [
+     {"ar": "فيه حاجتين عايز أوريهم لكم النهارده.", "en": "There are two things I want to show you today."},
+     {"ar": "فيه سؤال واحد عايز أجاوب عليه النهارده.", "en": "There's one question I want to answer today."},
+     {"ar": "فيه أربع أخطاء عايز أتكلم عنهم قبل ما نخلص.", "en": "There are four mistakes I want to talk about before we finish."}
+   ]},
+  {"p": "That brings me to my second point.",
+   "ex": [
+     "دي الكوبري بين نقطة ونقطة، بدل ما تسكت وتقلب السلايد وخلاص.",
+     "قولها وإنت باصص للناس، وبعدها اقلب السلايد، مش العكس.",
+     "ولو نسيت إيه اللي جاي، هي نفسها بتكسب لك ثانيتين تفتكر."
+   ],
+   "drills": [
+     {"ar": "وده بيوصلني للجزء الأخير.", "en": "That brings me to the last part."},
+     {"ar": "وده بيوصلني لأهم سؤال.", "en": "That brings me to the most important question."},
+     {"ar": "وده بيوصلني للسبب اللي إحنا هنا عشانه النهارده.", "en": "That brings me to the reason we're here today."}
+   ]},
+  {"p": "Now that we've seen the problem, let's look at solutions.",
+   "ex": [
+     "هنا إنت بتقفل باب وبتفتح باب، فاللي كان سرحان بيرجع معاك.",
+     "إحنا بنفكر فيها دلوقتي بعد ما، فبنترجمها كلمة كلمة وتطلع تقيلة.",
+     "خدها حتة واحدة زي ما هي، وغير بس اللي خلصناه واللي داخلين عليه."
+   ],
+   "drills": [
+     {"ar": "دلوقتي بعد ما شفنا الأرقام، تعالوا نبص على الأسباب.", "en": "Now that we've seen the numbers, let's look at the causes."},
+     {"ar": "دلوقتي بعد ما فهمنا السبب، تعالوا نتكلم عن الحل.", "en": "Now that we understand the cause, let's talk about the solution."},
+     {"ar": "دلوقتي بعد ما خلصنا الجزء الصعب، تعالوا ناخد بريك قصير.", "en": "Now that we've finished the hard part, let's take a short break."}
+   ]},
+  {"p": "I'll come back to that in a minute.",
+   "ex": [
+     "دي بتحميك لما حد يسألك في نص الكلام عن حاجة جاية بعدين.",
+     "الوقت اللي جاي له كلمة صغيرة خاصة بيه، وإحنا بنغلط ونقول مكانها كلمة بعد.",
+     "والأهم إنك ترجع فعلا، لو وعدت ونسيت، الناس مش بتنسى."
+   ],
+   "drills": [
+     {"ar": "هرجع للنقطة دي كمان دقيقتين.", "en": "I'll come back to this point in two minutes."},
+     {"ar": "هرجع للتكلفة في الآخر.", "en": "I'll come back to the cost at the end."},
+     {"ar": "هرجع لسؤالك بعد السلايد دي.", "en": "I'll come back to your question after this slide."}
+   ]}
+],
+"talk": {"who": "Daniel, a manager from Germany", "sex": "m",
+  "set": ["بتعمل بروفة للبرزنتيشن قدام دانيال، مدير من ألمانيا بيحب النظام.", "عايزه يفضل ماشي معاك، حتى وهو بيقاطعك."],
+  "lines": [
+    ["T", "Before the details, can you tell me what you'll cover?"],
+    ["Y", "قوله فيه تلات حاجات عايز تغطيهم: المشكلة، والسبب، والحل.", "There are three things I want to cover: the problem, the cause, and the solution."],
+    ["T", "Good. And how much will it cost?"],
+    ["Y", "قوله سؤال كويس، وهترجع للتكلفة في الآخر.", "Good question. I'll come back to the cost at the end."],
+    ["T", "All right. So the problem is clear. We stop too often."],
+    ["Y", "قوله بالظبط، ودلوقتي بعد ما شفنا المشكلة، تعالى نبص على السبب.", "Exactly. Now that we've seen the problem, let's look at the cause."],
+    ["T", "It's the old sensors, isn't it?"],
+    ["Y", "قوله ده جزء منها، وده بيوصلك لنقطتك التانية: التدريب.", "That's part of it, and that brings me to my second point: training."],
+    ["T", "I see. This is very easy to follow."],
+    ["Y", "اشكره، واسأله فيه حاجة مش واضحة قبل ما تكمل؟", "Thank you. Is anything unclear before I continue?"],
+    ["T", "No, everything is clear. Please go on."]
+  ]},
+"free": {
+  "ar": ["اختار أي موضوع: عربية عايز تشتريها، سفرية، أو تغيير في الشغل.", "قدمه في تلات أجزاء، وخلي اللي بيسمعك عارف كل شوية إنت فين."],
+  "en": "Present any idea you like in three clear parts.",
+  "sec": 50,
+  "use": ["There are three things", "That brings me to", "Now that we've seen"],
+  "model": [
+    "I want to talk about buying a used car. There are three things I want to cover: the budget, the checks, and the paperwork.",
+    "First, the budget. Always keep some money for repairs.",
+    "That brings me to the checks. Take a mechanic with you, even if the car looks perfect.",
+    "Now that we've seen what to check, let's look at the paperwork.",
+    "Make sure the name on the license is the seller's name.",
+    "So remember: budget, checks, and paperwork, in that order."
+  ]},
+"end": [
+  "اللي تاخده معاك: الناس مش محتاجة كلام أكتر، محتاجة تعرف هي فين.",
+  "النهارده، وإنت بتحكي أي حاجة لزميل، ابدأ بالعدد: فيه حاجتين عايز أقولهم لك.",
+  "قولها بالإنجليزي لو ينفع، ولو ماينفعش قولها لنفسك الأول وبعدين احكي."
+]
+},
+{
+"id": "l7-3", "title": "Charts and numbers", "ar": "الرسم البياني والأرقام",
+"intro": [
+  "إنت مهندس، والأرقام ملعبك، ومع ذلك أول ما الرسم يظهر على الشاشة، الكلام بيهرب.",
+  "السبب إنك شايف المعنى في دماغك ومفترض إنهم شايفينه زيك.",
+  "هما شايفين خطوط وألوان بس، وإنت المترجم.",
+  "هنمشي على ترتيب بسيط: بص هنا، حصل إيه، ده قد إيه في الحقيقة، ومعناه إيه."
+],
+"warm": {"ar": "قول أي رقم في حياتك اتغير السنة دي، فاتورة، بنزين، وزن، أي حاجة، واحكي عنه بسرعة.", "en": "What number in your life has changed this year?", "sec": 20},
+"teach": [
+  {"p": "As you can see, breakdowns went up in June.",
+   "ex": [
+     "بتوجه عين الناس لحاجة واحدة بس في الرسم، مش للرسم كله.",
+     "بعدها قول اللي حصل بفعل بسيط في الماضي: طلع، نزل، فضل زي ما هو.",
+     "وبلاش تقرا السلايد كلمة كلمة، هما بيعرفوا يقروا أسرع منك."
+   ],
+   "drills": [
+     {"ar": "زي ما إنتوا شايفين، المبيعات نزلت في أغسطس.", "en": "As you can see, sales went down in August."},
+     {"ar": "زي ما إنتوا شايفين، التكلفة فضلت زي ما هي طول السنة.", "en": "As you can see, the cost stayed the same all year."},
+     {"ar": "زي ما إنتوا شايفين، عدد الأعطال اتضاعف بعد الصيف.", "en": "As you can see, the number of breakdowns doubled after the summer."}
+   ]},
+  {"p": "Downtime fell by thirty percent in three months.",
+   "ex": [
+     "فيه كلمة صغيرة قبل الرقم بتقول إن ده مقدار التغيير نفسه.",
+     "لو نسيتها أو بدلتها بكلمة إلى، ممكن اللي قدامك يفهم إننا وصلنا لتلاتين، ودي مصيبة في اجتماع.",
+     "خليها تلزق في الفعل: نزل بمقدار، زاد بمقدار."
+   ],
+   "drills": [
+     {"ar": "الإنتاج زاد بنسبة عشرين في المية السنة دي.", "en": "Production went up by twenty percent this year."},
+     {"ar": "الشكاوى نزلت بمقدار النص في شهرين.", "en": "Complaints fell by half in two months."},
+     {"ar": "فاتورة الكهربا بتاعتي زادت بنسبة عشرة في المية الشهر اللي فات.", "en": "My electricity bill went up by ten percent last month."}
+   ]},
+  {"p": "That's about one full day every month.",
+   "ex": [
+     "الرقم لوحده بيتنسي، لكن لما تحوله لحاجة نلمسها، بيفضل في الدماغ.",
+     "خد النسبة وقولها بالوقت، بالفلوس، أو بحاجة من حياتهم.",
+     "ومش عيب تقول تقريبا، الناس بتثق في اللي بيقرب بأمانة."
+   ],
+   "drills": [
+     {"ar": "ده تقريبا ساعة كاملة كل يوم.", "en": "That's about one full hour every day."},
+     {"ar": "ده تقريبا علبة من كل عشرين.", "en": "That's about one pack in every twenty."},
+     {"ar": "ده تقريبا تمن عربية جديدة كل سنة.", "en": "That's about the price of a new car every year."}
+   ]},
+  {"p": "What does this mean? It means we're losing customers.",
+   "ex": [
+     "دي أقوى حركة في شرح الأرقام: اسأل السؤال اللي في دماغهم، وجاوب عليه إنت.",
+     "في السؤال أوعى تنسى الفعل المساعد، إحنا في العربي بنسأل من غيره فبيقع مننا.",
+     "سيب ثانية سكوت بين السؤال والإجابة، وشوف الناس هترفع عينها إزاي."
+   ],
+   "drills": [
+     {"ar": "ده معناه إيه؟ معناه إننا محتاجين ناس أكتر.", "en": "What does this mean? It means we need more people."},
+     {"ar": "ده معناه إيه؟ معناه إن المشكلة مش في المكنة.", "en": "What does this mean? It means the problem isn't the machine."},
+     {"ar": "ده معناه إيه؟ معناه إننا نقدر نوفر مليون جنيه.", "en": "What does this mean? It means we can save a million pounds."}
+   ]}
+],
+"talk": {"who": "Sophie, a finance manager from Belgium", "sex": "f",
+  "set": ["سوفي، مديرة مالية من بلجيكا، باصة على الرسم بتاعك ومش فاهمة منه حاجة.", "عايزها تخرج فاهمة الرقم، ومقتنعة بيه."],
+  "lines": [
+    ["T", "I'm looking at your chart, and honestly, I'm lost."],
+    ["Y", "قولها مفيش مشكلة، الخط الأزرق بيوضح وقت التوقف.", "No problem. The blue line shows our downtime."],
+    ["T", "Okay, the blue line. And what happened here, after March?"],
+    ["Y", "قولها زي ما هي شايفة، نزل بنسبة تلاتين في المية.", "As you can see, it fell by thirty percent."],
+    ["T", "Thirty percent sounds nice. But what is that in real life?"],
+    ["Y", "قولها ده تقريبا يوم كامل كل شهر.", "That's about one full day every month."],
+    ["T", "Oh, that's a lot. So what does it mean for my budget?"],
+    ["Y", "قولها معناه إننا نقدر نوفر نص مليون جنيه السنة دي.", "It means we can save half a million pounds this year."],
+    ["T", "Now I understand. Can you send me this chart?"],
+    ["Y", "قولها أكيد، هتبعته لها بعد الاجتماع على طول.", "Of course. I'll send it to you right after the meeting."],
+    ["T", "Great. And put that last number at the top."]
+  ]},
+"free": {
+  "ar": ["اختار رقم من شغلك أو من بيتك طلع أو نزل، وتخيل رسمه قدامنا على الشاشة.", "قول حصل إيه، وبمقدار قد إيه، وده معناه إيه."],
+  "en": "Explain one number that changed, and tell me what it means.",
+  "sec": 50,
+  "use": ["As you can see", "went up by", "It means"],
+  "model": [
+    "This chart shows how much I spend on fuel every month.",
+    "As you can see, it was almost the same until May.",
+    "Then it went up by twenty-five percent in only two months.",
+    "That's about the price of a nice dinner for my whole family.",
+    "What does this mean? It means I need to share the ride with a colleague.",
+    "We've already started, and the line is going down again."
+  ]},
+"end": [
+  "من هنا ورايح، ماتسيبش رقم لوحده، لازم يمشي معاه معناه.",
+  "مهمة النهارده: افتح أي رسم في شغلك، وقول عليه تلات جمل بصوت عالي.",
+  "شايف إيه، حصل إيه، ومعناه إيه، وخلاص."
+]
+},
+{
+"id": "l7-4", "title": "Persuade with a story", "ar": "اقنعهم بقصة وفايدة",
+"intro": [
+  "افتكر آخر مرة قلت فكرة ممتازة، ومعاها كل الأرقام، والرد كان: هنشوف.",
+  "الفكرة ماكانتش وحشة، بس محدش حس بيها.",
+  "إحنا المصريين حكايين بالفطرة، بنحكي على القهوة أحسن من أي حد، وأول ما نقلب إنجليزي بنبقى تقرير.",
+  "النهارده هنرجع الحكاوي: مشهد، وحاجة صغيرة حصلت، وفايدة للي قدامك."
+],
+"warm": {"ar": "احكي بأي إنجليزي عندك: إمتى آخر مرة أقنعت حد بحاجة، في البيت أو في الشغل؟", "en": "When did you last convince someone to do something?", "sec": 20},
+"teach": [
+  {"p": "Imagine you're alone on the night shift.",
+   "ex": [
+     "كلمة واحدة بتنقل المدير من الكرسي بتاعه لأرض المصنع.",
+     "إحنا متعودين نقول تخيل معايا، وفي الإنجليزي مش محتاج معايا دي خالص.",
+     "ادخل في المشهد على طول، وخليه في المضارع كأنه بيحصل دلوقتي."
+   ],
+   "drills": [
+     {"ar": "تخيل إنك المشغل الجديد على المكنة دي.", "en": "Imagine you're the new operator on this machine."},
+     {"ar": "تخيل إنك بتفتح إيميلك ومفيش ولا شكوى.", "en": "Imagine you open your email and there are no complaints."},
+     {"ar": "تخيل إن تليفونك بيرن الساعة تلاتة الصبح.", "en": "Imagine your phone rings at three in the morning."}
+   ]},
+  {"p": "One small leak stopped the whole line for two days.",
+   "ex": [
+     "قصة كاملة في جملة: حاجة صغيرة، عملت مصيبة كبيرة، ومدة.",
+     "كل ما السبب يبقى أصغر، الناس بتنتبه أكتر.",
+     "وخد بالك من كلمة كله، مكانها قبل الاسم على طول، مش بعده زي العربي."
+   ],
+   "drills": [
+     {"ar": "غلطة صغيرة واحدة وقفت المشروع كله أسبوعين.", "en": "One small mistake stopped the whole project for two weeks."},
+     {"ar": "مسمار صغير واحد وقف المصنع كله أربع ساعات.", "en": "One small screw stopped the whole factory for four hours."},
+     {"ar": "عربية واحدة عطلانة قفلت الكوبري كله ساعة.", "en": "One broken car blocked the whole bridge for an hour."}
+   ]},
+  {"p": "With this change, you'll save two hours a day.",
+   "ex": [
+     "محدش بيشتري سنسور، الناس بتشتري راحة بال ووقت.",
+     "فخلي الجملة عن اللي قدامك وهيكسب إيه، مش عن النظام ومواصفاته.",
+     "ولو جه بعدها كلمة قبل ما، الفعل اللي بعدها بيفضل مضارع عادي، من غير علامة المستقبل."
+   ],
+   "drills": [
+     {"ar": "بالتغيير ده، هتروح بيتك في ميعادك.", "en": "With this change, you'll go home on time."},
+     {"ar": "بالخطة دي، التيم بتاعك مش هيضطر يقعد لمتأخر.", "en": "With this plan, your team won't have to stay late."},
+     {"ar": "بالنظام ده، هتشوف المشكلة قبل ما المكنة تقف.", "en": "With this system, you'll see the problem before the machine stops."}
+   ]},
+  {"p": "The sooner we start, the more we save.",
+   "ex": [
+     "دي جملة الختام، بتخلي التأجيل نفسه يبان غالي.",
+     "هي هي كل ما، كل ما بتاعتنا، بس أداة التعريف بتيجي في أول كل نص.",
+     "قولها بإيقاع، نص يطلع ونص ينزل، زي المثل."
+   ],
+   "drills": [
+     {"ar": "كل ما نبدأ بدري، كل ما نخلص بدري.", "en": "The sooner we start, the sooner we finish."},
+     {"ar": "كل ما نستنى أكتر، كل ما ندفع أكتر.", "en": "The longer we wait, the more we pay."},
+     {"ar": "كل ما التقرير يبقى أقصر، كل ما ناس أكتر تقراه.", "en": "The shorter the report is, the more people read it."}
+   ]}
+],
+"talk": {"who": "Oliver, a site director from England", "sex": "m",
+  "set": ["أوليفر، مدير الموقع، من إنجلترا، وقته ضيق ومش مقتنع يدفع في سنسورات جديدة.", "عندك خمس دقايق معاه، ومن غير سلايدات."],
+  "lines": [
+    ["T", "I have five minutes. Why should I pay for new sensors?"],
+    ["Y", "قوله يتخيل إنه على الخط الساعة تلاتة الصبح، وكل حاجة وقفت.", "Imagine you're on the line at three in the morning, and everything stops."],
+    ["T", "Okay, I can see it. Did that really happen?"],
+    ["Y", "قوله أيوه، الشهر اللي فات سير صغير واحد وقف الخط كله ست ساعات.", "Yes. Last month, one small belt stopped the whole line for six hours."],
+    ["T", "Six hours, for a belt? And how would the sensors help?"],
+    ["Y", "قوله بالسنسورات دي، هتشوف المشكلة قبل ما الخط يقف.", "With these sensors, you'll see the problem before the line stops."],
+    ["T", "I like it, but can't it wait until next year?"],
+    ["Y", "قوله ممكن، بس كل ما نستنى أكتر، كل ما ندفع أكتر.", "It can, but the longer we wait, the more we pay."],
+    ["T", "Fair enough. What do you need to get started?"],
+    ["Y", "قوله محتاج بس مكنة واحدة وتلات شهور عشان تثبت له.", "I just need one machine and three months to prove it."],
+    ["T", "One machine, three months. You've got it."]
+  ]},
+"free": {
+  "ar": ["اقنعني أغير حاجة واحدة، في الشغل أو في البيت.", "ارسم لي مشهد، احكي حاجة حصلت، وقول لي أنا هكسب إيه."],
+  "en": "Convince me to change one thing. Tell me a story first.",
+  "sec": 55,
+  "use": ["Imagine you're", "With this change, you'll", "The sooner we start"],
+  "model": [
+    "Imagine you're looking for one tool, and the machine is waiting for you.",
+    "Last week, one missing key stopped the whole team for forty minutes.",
+    "Everybody was looking in different drawers, and everybody was angry.",
+    "My idea is simple: one board, and one place for every tool.",
+    "With this change, you'll find anything in ten seconds.",
+    "It costs almost nothing, and the sooner we start, the more time we save."
+  ]},
+"end": [
+  "الرقم بيقنع الدماغ، والحكاية هي اللي بتخلي الإيد تمضي.",
+  "النهارده اختار مشكلة واحدة في شغلك، واحكيها لنفسك في جملة: حاجة صغيرة عملت إيه كبير.",
+  "ولو قدامك زميل بيتكلم إنجليزي، احكيها له وشوف وشه."
+]
+},
+{
+"id": "l7-5", "title": "Questions you can't answer", "ar": "سؤال مش عارف إجابته",
+"intro": [
+  "خلصت البرزنتيشن، والناس سقفت، وبعدين إيد اترفعت في آخر القاعة.",
+  "ده الكابوس بتاع ناس كتير: سؤال مش عارفه، وبالإنجليزي، وقدام المدير.",
+  "اللي بيخلينا نتجمد إننا فاكرين إن كلمة مش عارف فضيحة، فبنألف أو بنلف وندور.",
+  "الحقيقة إن الخبير مش اللي عارف كل حاجة، الخبير هو اللي هادي وهو بيقول هتأكد وأرد عليك."
+],
+"warm": {"ar": "جاوب باللي ييجي على لسانك: لو حد سألك سؤال صعب ومش عارف إجابته، بتعمل إيه؟", "en": "What do you do when you don't know the answer?", "sec": 18},
+"teach": [
+  {"p": "I don't have the exact number with me.",
+   "ex": [
+     "فرق كبير بين مش عارف، ومش معايا الرقم بالظبط.",
+     "الأولى بتقفل الباب، والتانية بتقول أنا فاهم الموضوع وناقصني تفصيلة.",
+     "قولها بصوتك العادي وعينك في عينه، من غير ضحكة كسوف ومن غير اعتذار طويل."
+   ],
+   "drills": [
+     {"ar": "مش معايا التاريخ بالظبط.", "en": "I don't have the exact date with me."},
+     {"ar": "مش معايا السعر بالظبط دلوقتي.", "en": "I don't have the exact price with me right now."},
+     {"ar": "مش معايا كل التفاصيل، بس معايا الصورة العامة.", "en": "I don't have all the details, but I have the big picture."}
+   ]},
+  {"p": "Let me check and get back to you tomorrow.",
+   "ex": [
+     "دي بتخلص الموقف باحترام، بس بشرط: تقول إمتى.",
+     "من غير ميعاد بتبان بتهرب، وبالميعاد بتبان مسؤول.",
+     "وماتترجمش أرد عليك بالحرف، هما بيقولوها بمعنى أرجع لك، فخدها كتلة واحدة."
+   ],
+   "drills": [
+     {"ar": "خليني أسأل التيم وأرد عليك بكرة.", "en": "Let me ask the team and get back to you tomorrow."},
+     {"ar": "خليني أراجع الأرقام وأرد عليك النهارده.", "en": "Let me check the numbers and get back to you today."},
+     {"ar": "خليني أكلم المورد وأرد عليك يوم الاتنين.", "en": "Let me call the supplier and get back to you on Monday."}
+   ]},
+  {"p": "If I understand correctly, you're asking about safety.",
+   "ex": [
+     "استخدمها لما السؤال يبقى طويل أو ملخبط، أو حتى لما تحتاج تكسب وقت.",
+     "إنت بتعيد السؤال بكلامك، فبتتأكد إنك فاهم، ودماغك بتلحق تجهز.",
+     "ده أحسن مليون مرة من رد ممتاز على سؤال محدش سأله."
+   ],
+   "drills": [
+     {"ar": "لو فاهمك صح، إنت بتسأل عن التكلفة.", "en": "If I understand correctly, you're asking about the cost."},
+     {"ar": "لو فاهمك صح، إنت قلقان على الجودة.", "en": "If I understand correctly, you're worried about quality."},
+     {"ar": "لو فاهمك صح، إنت عايز تعرف مين هيدفع.", "en": "If I understand correctly, you want to know who will pay."}
+   ]},
+  {"p": "What I can tell you is that it's safe.",
+   "ex": [
+     "مش عارف كل حاجة؟ قول الحاجة اللي إنت متأكد منها.",
+     "الجملة دي بتنقلك من منطقة الضعف لأرض إنت واقف عليها كويس.",
+     "وبعدها حقيقة واحدة قصيرة، وبلاش تكمل كلام لمجرد إنك متوتر."
+   ],
+   "drills": [
+     {"ar": "اللي أقدر أقوله لك إن محدش اتصاب.", "en": "What I can tell you is that nobody was hurt."},
+     {"ar": "اللي أقدر أقوله لك إن الجزء الأول خلص.", "en": "What I can tell you is that the first part is finished."},
+     {"ar": "اللي أقدر أقوله لك إننا هنعرف أكتر الأسبوع الجاي.", "en": "What I can tell you is that we'll know more next week."}
+   ]}
+],
+"talk": {"who": "Elena, a director from Spain", "sex": "f",
+  "set": ["خلصت البرزنتيشن، وإيلينا، مديرة من إسبانيا، بدأت تسأل أسئلة صعبة.", "مش عارف كل الإجابات، وعايز تفضل هادي وصادق."],
+  "lines": [
+    ["T", "Nice presentation. But how many batches did we lose last year?"],
+    ["Y", "قولها سؤال مهم، ومش معاك الرقم بالظبط.", "That's an important question. I don't have the exact number with me."],
+    ["T", "Hmm. Can you tell me anything about it?"],
+    ["Y", "قولها اللي تقدر تقوله إنه أقل من السنة اللي قبلها.", "What I can tell you is that it's lower than the year before."],
+    ["T", "Good to know. And what about our other sites?"],
+    ["Y", "اتأكد: لو فاهمها صح، هي بتسأل عن استخدام الفكرة دي هناك.", "If I understand correctly, you're asking about using this idea there."],
+    ["T", "Yes, exactly. Would it work?"],
+    ["Y", "قولها خليني أسأل التيمات اللي هناك وأرد عليكي يوم الأربع.", "Let me ask the teams there and get back to you on Wednesday."],
+    ["T", "Wednesday is fine. And please don't forget the first number."],
+    ["Y", "قولها مش هتنسى، وهتبعت الإجابتين في إيميل واحد.", "I won't. I'll send you both answers in one email."],
+    ["T", "Thank you. I really appreciate an honest answer."]
+  ]},
+"free": {
+  "ar": ["مدير كبير سألك قدام الكل: المشروع هيخلص إمتى وهيكلف كام؟ وإنت مش متأكد.", "رد عليه بهدوء: قول اللي تعرفه، واللي ناقصك، وهترد إمتى."],
+  "en": "When will the project finish, and how much will it cost?",
+  "sec": 45,
+  "use": ["I don't have the exact", "What I can tell you is", "get back to you"],
+  "model": [
+    "Thank you, that's a fair question.",
+    "If I understand correctly, you're asking about the date and the budget.",
+    "What I can tell you is that the installation will finish in May.",
+    "I don't have the exact cost with me, because we're still waiting for one supplier.",
+    "Let me call them today and get back to you tomorrow morning.",
+    "I prefer to give you the right number, not a quick one."
+  ]},
+"end": [
+  "خليك فاكر: السؤال الصعب مش هجوم عليك، ده حد مهتم بكلامك.",
+  "مهمتك النهارده: أول سؤال مش متأكد من إجابته، رد عليه بميعاد محدد، ووفي بيه.",
+  "وقول الجمل الأربعة ورا بعض في الطريق، لحد ما تطلع من غير تفكير."
+]
+}
+],
+"exam": {
+  "ar": [
+    "صور نفسك واقف، كأنك قدام ناس فعلا، وقدم برزنتيشن قصيرة عن فكرة عايز تنفذها في شغلك.",
+    "افتتح بقوة، وامشي في أجزاء واضحة، وقول رقم ومعناه، واختم بفايدة.",
+    "من غير ورقة في إيدك، ولو وقفت، كمل، ماتعيدش من الأول."
+  ],
+  "q": "Present one idea that would improve your work. Get our attention, guide us through it, and convince us to say yes.",
+  "sec": 105,
+  "points": [
+    "أول جملة كانت سؤال أو رقم أو قصة، مش اسمك ولا عنوان الموضوع",
+    "قلت عدد الأجزاء في الأول، وقلت جملة انتقال واحدة على الأقل بين جزء وجزء",
+    "قلت رقم واحد على الأقل، وبعده على طول شرحت معناه",
+    "حكيت موقف حصل أو رسمت مشهد، وقلت اللي قدامك هيكسب إيه",
+    "عينك كانت في الكاميرا معظم الوقت، وماسكتش أكتر من تلات ثواني في أي وقفة"
+  ],
+  "follow": [
+    "How much will your idea cost, exactly?",
+    "Why should we do this now and not next year?",
+    "What will you do if people don't like the change?"
+  ],
+  "model": [
+    "Let me start with one number: forty. That's how many minutes we lose at every shift change.",
+    "There are three things I want to cover today: the problem, the idea, and what I need from you.",
+    "First, the problem. As you can see every morning, two teams are talking at the same time, and nobody writes anything down.",
+    "Last month, one missing note stopped the whole line for three hours.",
+    "That brings me to the idea: one page and one five-minute meeting next to the machine.",
+    "What does this mean? It means we can get back about ten hours every month.",
+    "With this change, you'll start your shift knowing exactly what's waiting for you.",
+    "I just need one team and one month to try it, and the sooner we start, the more we save."
+  ]
+}
+}

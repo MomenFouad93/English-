@@ -7,6 +7,7 @@ D = ROOT / "dist"
 if D.exists(): shutil.rmtree(D)
 (D / "audio").mkdir(parents=True)
 data, clips = build()
+clips = [c for c in clips if c["voice"] != "teacher" or c["id"] in json.loads((A / "index.json").read_text())]
 idx = {k: v for k, v in json.loads((A / "index.json").read_text()).items() if v[2]}
 man = json.loads((A / "manifest.json").read_text())
 stale = [c["id"] for c in clips if man.get(c["id"]) != c["hash"]]
@@ -14,6 +15,7 @@ if stale:
     print("WARNING", len(stale), "clips have no matching recording:", stale[:6])
     for i in stale: idx.pop(i, None)
 data["idx"] = {c["id"]: idx[c["id"]] for c in clips if c["id"] in idx}
+data["txt"] = {k: v for k, v in data["txt"].items() if k not in data["idx"]}
 data["audio"] = {}
 for p in sorted({v[0] for v in data["idx"].values()}):
     b = (A / f"{p}.bin").read_bytes(); shutil.copy(A / f"{p}.bin", D / "audio")

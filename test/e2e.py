@@ -21,7 +21,7 @@ with sync_playwright() as p:
     shot=lambda n,full=False:g.screenshot(path=f'{SH}/{n}.png',full_page=full)
     A=lambda s:g.click(s)
     g.goto(URL); g.wait_for_selector('.sign'); shot('today',True)
-    ok('today shows drive','Start driving' in g.inner_text('#app'))
+    ok('today shows the lesson','Start the lesson' in g.inner_text('#app'))
     # every mode and length builds
     for m in ['recall','shadow','dialogue','mixed']:
         for n in ['10','45','20']:
@@ -75,18 +75,18 @@ with sync_playwright() as p:
     A('#nav [data-v=speak]'); A('[data-v=talk]'); A('[data-b=go]'); g.wait_for_selector('#cl'); time.sleep(1.3); A('[data-b=stop]'); g.wait_for_selector('[data-b=model]'); shot('talk',True); A('[data-b=mine]'); time.sleep(.2); A('[data-b=model]'); time.sleep(.3); A('[data-b=other]'); ok('talk',g.locator('[data-b=go]').count()==1)
     A('#nav [data-v=speak]'); A('[data-v=ai]'); ok('ai prompt','- ' in g.input_value('#prompt')); A('[data-a=copy]'); shot('ai')
     # games
-    A('#nav [data-v=games]'); shot('games'); A('[data-v=sprint]'); A('[data-b=go]'); shot('sprint')
+    A('#nav [data-v=speak]'); shot('practice',True); A('[data-v=sprint]'); A('[data-b=go]'); shot('sprint')
     for _ in range(3): g.click('.opt >> nth=0'); time.sleep(1.4)
     ok('sprint runs',g.locator('.opt').count()==4)
-    A('#nav [data-v=games]'); A('[data-v=gap]')
+    A('#nav [data-v=speak]'); A('[data-v=gap]')
     for _ in range(8): g.click('.opt >> nth=0'); 
     A('[data-b=n]')
     for _ in range(7): g.click('.opt >> nth=1'); A('[data-b=n]')
     ok('gap ends','of 8' in g.inner_text('#gm'))
-    A('#nav [data-v=games]'); A('[data-v=builder]'); shot('builder')
+    A('#nav [data-v=speak]'); A('[data-v=builder]'); shot('builder')
     for _ in range(6): A('[data-b=give]'); A('[data-b=n]')
     ok('builder ends','first try' in g.inner_text('#gm'))
-    A('#nav [data-v=games]'); A('[data-v=ear]'); A('[data-g=p-b]'); shot('ear')
+    A('#nav [data-v=speak]'); A('[data-v=ear]'); A('[data-g=p-b]'); shot('ear')
     for _ in range(10): g.click('[data-w] >> nth=0'); A('[data-b=n]')
     ok('ear ends','of 10' in g.inner_text('#gm'))
     # words

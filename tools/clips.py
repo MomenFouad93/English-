@@ -13,7 +13,7 @@ def load(p, d=None):
     return json.loads(f.read_text("utf-8")) if f.exists() else d
 
 def build():
-    clips, data = [], {"packs": [], "dialogues": [], "pairs": [], "talks": []}
+    clips, data = [], {"packs": [], "dialogues": [], "pairs": [], "talks": [], "course": [], "txt": {}}
     def add(cid, pack, text, voice, speed=1.0, fx=""):
         clips.append(dict(id=cid, pack=pack, text=text, voice=voice, speed=speed, fx=fx))
     coach = load("coach.json", {})
@@ -54,6 +54,38 @@ def build():
         add(f"talk-{t['id']}.q", "talks", t["q"], COACH)
         for i, s in enumerate(t["a"]): add(f"talk-{t['id']}.a{i}", "talks", s, VOICES[len(data["talks"]) % 5])
         data["talks"].append(t)
+    # the course: English lines are recorded here; Arabic lines (voice "teacher") go to data["txt"] until a teacher voice records them
+    def ar(cid, pack, text): data["txt"][cid] = text; add(cid, pack, text, "teacher")
+    teacher = load("course/teacher.json", {})
+    data["teacher"] = teacher
+    for k, t in teacher.items(): ar("tch." + k, "teacher", t)
+    ME = "am_michael"
+    for f in sorted((C / "course").glob("l[0-9].json")):
+        lv = json.loads(f.read_text("utf-8")); data["course"].append(lv)
+        for li, l in enumerate(lv["lessons"]):
+            c, pk = "crs-" + l["id"], l["id"]
+            for i, t in enumerate(l["intro"]): ar(f"{c}.i{i}", pk, t)
+            ar(c + ".wa", pk, l["warm"]["ar"]); add(c + ".we", pk, l["warm"]["en"], COACH)
+            for k, t in enumerate(l["teach"]):
+                add(f"{c}.p{k}", pk, t["p"], ME); add(f"{c}.w{k}", pk, t["p"], ME, 0.75)
+                for i, x in enumerate(t["ex"]): ar(f"{c}.x{k}{i}", pk, x)
+                for j, x in enumerate(t["drills"]):
+                    iid = f"{c}-d{k*3+j}"; ar(iid + ".q", pk, x["ar"]); add(iid + ".p", pk, x["en"], ME)
+            T = l["talk"]; fr = "france" in T["who"].lower() or "french" in T["who"].lower()
+            v = ("ff_siwis" if fr else ["bf_emma", "af_bella"][li % 2]) if T["sex"] == "f" else ["bm_george", "am_fenrir"][li % 2]
+            for i, t in enumerate(T["set"]): ar(f"{c}.s{i}", pk, t)
+            for i, x in enumerate(T["lines"]):
+                if x[0] == "T": add(f"{c}.k{i}", pk, x[1], v)
+                else: ar(f"{c}.j{i}", pk, x[1]); add(f"{c}.k{i}", pk, x[2], ME)
+            for i, t in enumerate(l["free"]["ar"]): ar(f"{c}.f{i}", pk, t)
+            add(c + ".fe", pk, l["free"]["en"], COACH)
+            for i, t in enumerate(l["free"]["model"]): add(f"{c}.m{i}", pk, t, ME)
+            for i, t in enumerate(l["end"]): ar(f"{c}.e{i}", pk, t)
+        x, c, pk = lv["exam"], f"crs-x{lv['n']}", f"exams"
+        for i, t in enumerate(x["ar"]): ar(f"{c}.a{i}", pk, t)
+        add(c + ".q", pk, x["q"], "bf_emma")
+        for i, t in enumerate(x["follow"]): add(f"{c}.f{i}", pk, t, "bf_emma")
+        for i, t in enumerate(x["model"]): add(f"{c}.m{i}", pk, t, ME)
     seen, out = set(), []
     for c in clips:
         if c["id"] in seen: continue
