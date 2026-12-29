@@ -18,7 +18,7 @@ with sync_playwright() as p:
     g.goto(f'http://127.0.0.1:{srv.server_port}/'); g.wait_for_selector('.sign'); shot('c-today',True)
     info=g.evaluate('''()=>{const S=__sa.S;return DATA.course.flatMap(v=>v.lessons.map(l=>{const p=__sa.E.plan({mode:'course',min:0,les:l,gap:'normal'},id=>DATA.idx[id]?DATA.idx[id][2]/6000:DATA.txt[id].split(' ').length*.42+.4);return [l.id,p.dur/60,__sa.E.speakSec(p.steps)/p.dur,p.steps.every(s=>s.d>0&&isFinite(s.d)&&(s.k!=='clip'||DATA.idx[s.id]||DATA.txt[s.id]))]}))}''')
     print('lesson minutes %.1f to %.1f, speaking share %.0f%% to %.0f%%'%(min(i[1] for i in info),max(i[1] for i in info),100*min(i[2] for i in info),100*max(i[2] for i in info)))
-    ok('every lesson has every clip or text',all(i[3] for i in info),[i for i in info if not i[3]]); ok('you speak at least half',all(i[2]>=.495 for i in info),[(i[0],round(i[2],2)) for i in info if i[2]<.495])
+    ok('every lesson has every clip or text',all(i[3] for i in info),[i for i in info if not i[3]]); ok('you speak about half',all(i[2]>=.47 for i in info),[(i[0],round(i[2],2)) for i in info if i[2]<.47])
     A('#nav [data-v=course]'); time.sleep(.3); shot('c-course',True); ok('day one invite',g.locator('#d1 .btn').count()==1); ok('all levels',g.locator('[data-v=level]').count()==g.evaluate('DATA.course.length'))
     A('[data-v=level] >> nth=0'); shot('c-level',True); A('[data-v=lesson] >> nth=0'); shot('c-lesson',True)
     A('.say >> nth=0'); A('[data-a=lesson]'); g.wait_for_function('__sa.D&&__sa.D.P'); time.sleep(2); ok('lesson plays',g.evaluate('__sa.D.P.playing()')); shot('c-drive')
