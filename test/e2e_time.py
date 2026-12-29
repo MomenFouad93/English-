@@ -15,7 +15,7 @@ with sync_playwright() as p:
     shot=lambda n,f=False:g.screenshot(path=f'{SH}/{n}.png',full_page=f); A=g.click; EV=g.evaluate; U=f'http://127.0.0.1:{srv.server_port}/'
     def go(): g.wait_for_function('__sa.D&&__sa.D.P&&__sa.D.line',timeout=60000); time.sleep(.5)
     speak=lambda fr:EV('(fr)=>{const D=__sa.D;D.line.forEach((s,k)=>{if(s.turn&&D.pl.units[s.u].lu!=null&&Math.random()<fr)D.said.add(k)})}',fr)
-    fin=lambda:EV('()=>{const D=__sa.D;D.P.seek(D.dur-1.2)}')
+    fin=lambda:EV('()=>{const D=__sa.D;D.i=-1;D.P.seek(D.dur-1.2)}')
     g.goto(U); g.wait_for_selector('.sign'); ok('six lengths',g.locator('[data-k=min]').count()==6)
     for n in (5,10,15,20,30,45):
         A(f'[data-k=min][data-v="{n}"]'); d=EV('__sa.buildPlan().dur/60'); ok(f'{n} min plan',n*.6-.5<d<n+2.6,d)
