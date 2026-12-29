@@ -308,7 +308,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 let srBad=!SR,srUsed=0,srNow=null;
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* stopping early can trigger the iPhone bug, so there it is done only when the screen is left */
-const unlisten=left=>{const r=srNow;if(r&&(left||!IOS)){srNow=null;try{r.abort()}catch(e){}}};
+const unlisten=left=>{const r=srNow;if(r&&(left||!IOS)){srNow=null;try{r.abort()}catch(e){}if(r.done)r.done({fail:'quiet'})}}; // leaving is not a fault of the recognition, so its watchdog ends here
 /* iPhone bug (WebKit 321436): recognition can hang with no result and no error. A short spoken "Go" right before
    start() and never calling stop() early works around it; the watchdog switches to Record and compare. */
 async function listen(maxMs){
@@ -324,7 +324,7 @@ async function listen(maxMs){
         last=t.trim();const live=$('#heard');if(live)live.textContent=last;if(f)end({text:last,alts:e.results.length===1?a:[last]})};
       r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){srBad=true;end({fail:'denied'})}else if(e.error==='no-speech')end({fail:'quiet'});else if(e.error!=='aborted')end(last?{text:last,alts:[last]}:{fail:'quiet'})};
       r.onend=()=>end(last?{text:last,alts:[last]}:{fail:'quiet'});
-      r.start();srNow=r;
+      r.done=end;r.start();srNow=r;
     }catch(e){srBad=true;end({fail:'stuck'})}
   });
 }
