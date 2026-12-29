@@ -91,7 +91,7 @@ def build():
         c, pk = "acc-" + u["id"], "acc-" + u["id"]; M, F = "am_michael", "af_heart"
         for k in ("why", "how", "tip"):
             for i, t in enumerate(u[k]): ar(f"{c}.{k[0]}{i}", pk, t)
-        for i, t in enumerate(u["words"]): add(f"{c}.o{i}", pk, t[0].upper() + t[1:] + ".", (M, F)[i % 2], 0.95)
+        for i, t in enumerate(u["words"]): add(f"{c}.o{i}", pk, f"{t[0].upper() + t[1:]}, {t}.", (M, F)[i % 2], 0.9)  # twice: single words come out unclear
         for i, b in enumerate(u["build"]):
             for j, t in enumerate(b): add(f"{c}.b{i}{j}", pk, t if j == len(b) - 1 and t[-1] in ".?!" else t + ".", M)
         for i, l in enumerate(u["lines"] + [u["test"]]):
@@ -101,7 +101,7 @@ def build():
     for c in clips:
         if c["id"] in seen: continue
         seen.add(c["id"])
-        c["hash"] = hashlib.sha1(f"v1|{c['text']}|{c['voice']}|{c['speed']}|{c['fx']}".encode()).hexdigest()[:12]
+        c["hash"] = hashlib.sha1(f"v2|{c['text']}|{c['voice']}|{c['speed']}|{c['fx']}".encode()).hexdigest()[:12]
         out.append(c)
     return data, out
 

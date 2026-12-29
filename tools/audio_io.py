@@ -5,9 +5,9 @@ SR = 24000
 def trim(x):
     e = np.abs(x); win = 240
     r = np.sqrt(np.convolve(x ** 2, np.ones(win) / win, "same"))
-    on = np.where(r > max(r.max() * 0.02, 1e-4))[0]
+    on = np.where(r > max(r.max() * 0.003, 6e-5))[0]  # low on purpose: a first F, TH, S or P is very quiet and must not be cut
     if len(on) == 0: return x
-    a, b = max(0, on[0] - 720), min(len(x), on[-1] + 1920)
+    a, b = max(0, on[0] - 1200), min(len(x), on[-1] + 1920)
     y = x[a:b].copy(); f = 240
     y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
     return y

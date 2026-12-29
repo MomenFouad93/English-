@@ -532,7 +532,7 @@ async function take({max=20,auto=true,live}={}){
 }
 const uncap=()=>{if(cap)cap.cancel()};
 const scale=(v,a,b)=>Math.round(100*Math.max(0,Math.min(1,(v-a)/(b-a))));
-const grade2=o=>{const rh=Math.round((scale(o.energy,.45,.9)*.6+scale(-o.timing,-.34,-.09)*.4)),me=o.tune===null?null:scale(o.tune,.1,.75),sp=scale(-Math.abs(Math.log(o.speed)),-.7,-.08);return {rh,me,sp,all:Math.round(me===null?(rh*.6+sp*.4):(rh*.45+me*.25+sp*.3))}};
+const grade2=o=>{const rh=Math.round((scale(o.energy,.4,.84)*.5+scale(-o.timing,-.42,-.13)*.5)),me=o.tune===null?null:scale(o.tune,.15,.65),sp=scale(-Math.abs(Math.log(o.speed)),-.7,-.08);return {rh,me,sp,all:Math.round(me===null?(rh*.6+sp*.4):(rh*.45+me*.25+sp*.3))}};
 function advise(o,g){if(o.extra>=1)return `You stopped ${o.extra===1?'once':o.extra+' times'} inside the sentence. Say it in one breath.`;if(o.speed>1.3)return 'Slower than the voice. Do not rush the big syllables, shorten the small words between them.';if(o.speed<.8)return 'Faster than the voice. Give the big syllables their full length.';if(g.rh<60)return 'Hit the big syllables harder, and let the rest almost disappear.';if(g.me!==null&&g.me<50)return o.range!==null&&o.range<.7?'Your tone is flat next to the voice. Go higher on the most important word.':'Your tune goes another way. Listen for where the voice rises and where it falls.';return 'Very close. Do it again at the fast speed.'}
 function lanes(o){const W=360,H=54,sc=W/Math.max(o.model.n,o.you.n),row=(q,y,c)=>{const e=q.e,mx=Math.max(...e),k=Math.max(1,Math.floor(e.length/150));let p=`M0 ${y+H}`;for(let i=0;i<e.length;i+=k)p+=`L${(i*sc).toFixed(1)} ${(y+H-Math.max(0,1+(e[i]-mx)/34)*H*.62).toFixed(1)}`;p+=`L${(e.length*sc).toFixed(1)} ${y+H}Z`;let l='';if(q.p){for(let i=0;i<q.p.length;i+=k)l+=`${i?'L':'M'}${(i*sc).toFixed(1)} ${(y+18-Math.max(-7,Math.min(7,q.p[i]))*2).toFixed(1)}`}return `<path d="${p}" fill="${c}"/>${l?`<path d="${l}" fill="none" stroke="#1C2126" stroke-width="2.4"/>`:''}`};
   return `<svg class="lanes" viewBox="0 0 ${W} 146" role="img" aria-label="Loudness and tune of the voice above, yours below"><text x="0" y="11">The voice</text>${row(o.model,14,'#7FA6DB')}<text x="0" y="87">You</text>${row(o.you,90,'#7CC5A0')}</svg>`}
@@ -555,7 +555,7 @@ after.match=id=>{
     if(a==='next'){hush();i++;if(i<L.length)face();else{S.acc.done[id]=S.acc.done[id]||Date.now();save();const nx=accQueue()[0];box.innerHTML=`<h1>${best?`Best match ${best}%`:'Done'}</h1><p>These numbers compare rhythm, tune and speed with the voice. They do not judge single sounds, so trust your ear for those.</p><div class="row"><button class="btn" data-a="go" data-v="match" data-x="${id}">Once more</button><button class="btn yes" data-a="go" data-v="unit" data-x="${nx.id}">Next workout</button></div>`}}};
   face();
 };
-const SAME=11;
+const SAME=16;
 after.fast=()=>{
   const box=$('#fs');let q=E.shuffle(learned().filter(i=>!i.own)).slice(0,10);if(q.length<10){const u=nextUp();q=q.concat(E.shuffle(u?lvItems(u.v).slice(0,24):pool())).slice(0,10)}
   let i=0,tk=0,res=[];onLeave(()=>{tk=-1;uncap()});

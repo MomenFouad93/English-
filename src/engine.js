@@ -115,7 +115,7 @@ function lesson(P,L,shuf){
 function accent(P,U){
   const c='acc-'+U.id,A=t=>({big:t,arb:1}),ar=(k,l)=>l.forEach((t,i)=>{P.clip(c+'.'+k+i,A(t));P.rest(.4)}),N=()=>P.unit('teach',null,U.title);
   N();P.clip('tch.acc',A('تمرين أكسنت'));P.rest(.3);ar('w',U.why);ar('h',U.how);
-  N();P.clip('tch.accwords',A('كلمات'));P.rest(.4);U.words.forEach((w,i)=>{const x={big:U.mark[i]};for(let r=0;r<2;r++){P.clip(c+'.o'+i,x);P.turn(c+'.o'+i,x)}});
+  N();P.clip('tch.accwords',A('كلمات'));P.rest(.4);U.words.forEach((w,i)=>{const x={big:U.mark[i]};for(let r=0;r<1;r++){P.clip(c+'.o'+i,x);P.turn(c+'.o'+i,x)}});
   U.build.forEach((b,i)=>{N();if(!i){P.clip('tch.accbuild',A('من الآخر للأول'));P.rest(.4)}b.forEach((t,j)=>{const x={big:t};P.clip(c+'.b'+i+j,x);P.turn(c+'.b'+i+j,x)})});
   U.lines.forEach((l,i)=>{N();if(!i){P.clip('tch.acclines',A('بالراحة، عادي، سريع'));P.rest(.4)}const x={big:l.m};for(const k of ['s','l','f']){P.clip(c+'.'+k+i,x);P.turn(c+'.'+k+i,x)}});
   N();P.clip('tch.acctest',A('قولها مع الصوت'));P.rest(.4);const x={big:U.test.m};P.clip(c+'.lz',x);P.turn(c+'.lz',x);for(const k of ['s','l','f']){P.clip(c+'.'+k+'z',{big:U.test.m,with:1});P.rest(.9)}
