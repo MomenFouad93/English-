@@ -26,6 +26,7 @@ if "--shard" in sys.argv: k = sys.argv.index("--shard"); SHARD = (int(sys.argv[k
 have = {h: b for h, b in old.values()}  # same words in the same voice are recorded once, whatever the clip is called
 todo = list({c["hash"]: c for c in reversed(clips) if c["hash"] not in have}.values())[::-1]
 if SHARD: todo = todo[SHARD[0]::SHARD[1]]
+if SHARD: rep = {}  # a part with nothing to record must not bring back old checks
 print(len(clips), "clips,", len(todo), "to record", flush=True)
 new, wav = {}, {}
 if MERGE:

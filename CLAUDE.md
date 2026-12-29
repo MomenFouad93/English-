@@ -22,6 +22,15 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 - Left-over time after a lesson rotates by day: accent, conversation, shadowing. "Not in the mood" = `light()`, a different kind each time.
 - Test: `python3 test/e2e_time.py`.
 
+## Voices (2026-12-29, he asked to try man and woman, Egyptian and foreign)
+- Teacher `tf`/`tm` (arzcs_female / arzcs_male, same pinned package). English voice he copies: `am` am_michael, `af` af_heart, `bm` bm_george, `bf` bf_emma. Settings `S.set.vt`, `S.set.ve`; defaults tf and am.
+- `tools/clips.py`: `ar()` and `me()` record one clip per voice, id `<id>@<key>`, pack `<pack>.<key>` (default keeps the plain id). `build.py` puts defaults in `DATA.idx` and the others in `DATA.alt` as frame counts in the same order; `ix()` in `src/app.js` is the active map. Never read a clip from `DATA.idx` directly.
+- Conversation partners, calls, ear game and talk answers keep fixed, different voices on purpose. Course partners never use one of the four voices he can choose.
+- Workout a23 teaches the American r: no British recording, so British voices fall back to the American one.
+- Phones download and keep only the chosen voices ("Save my voices" deletes the rest, never in the example).
+- A change in the teaching text is recorded in every voice: about 6 times the clips. Same words in the same voice are recorded once (by hash).
+- Test: `python3 test/e2e_voices.py`.
+
 ## Accent and speed
 - `content/accent.json`: 24 workouts for Egyptian speakers (spec `content/ACCENT-SPEC.md`, checker `tools/accent_check.py`). Rhythm and stress first, then sounds.
 - `src/voice.js` (VX) measures on the phone: speed, silences, time to start, and rhythm and tune against the model (DTW on mel bands). It does not judge single sounds; never claim it does. Calibrated 2026-12-29 on two voices saying the same sentences: same sentence loudness match 0.86, other sentence 0.48.
@@ -31,7 +40,7 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 ## Update steps
 1. Content change: edit `content/`, run `python3 tools/clips.py`, push main. GitHub Actions records only new clips and commits `audio/`.
 2. Read `audio/report.json` (speech-to-text check) for clips with low `r`.
-3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`; `python3 test/e2e_time.py`.
+3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`; `python3 test/e2e_time.py`; `python3 test/e2e_voices.py`.
 4. `tools/publish.sh "message"` (pushes `dist/` to `gh-pages`). Installed copies compare `version.json` when opened and reload by themselves.
 
 ## Not verified on a real iPhone

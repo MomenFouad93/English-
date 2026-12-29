@@ -331,7 +331,7 @@ const MODES=[['course','Course'],['mixed','Mixed'],['accent','Accent'],['shadow'
 const MODEINFO={course:'Pick the time you have. The lesson stops at a good point and continues next time.',mixed:'New phrases and old ones from memory. Longer drives end with a conversation.',accent:'One accent skill at a time: words, then sentences, slow to fast.',shadow:'Repeat whole sentences until you speak together with the voice.',dialogue:'Meetings and calls. First you repeat, then you answer.',own:'Your own words. Uses the phone voice, so the screen stays on.'};
 let curPlan=null;
 const nameOf=(l,v)=>l.find(x=>x[0]===v)[1],voiceLink=()=>link('Choose the voices',`Teacher: ${nameOf(TV,vt())}. English: ${nameOf(EV,ve())}.`,'data-a="go" data-v="voices"',ico.ear);
-const saveBtn=()=>`<button class="btn main wide" data-a="offline">Save my voices on this phone (${mb(myPacks())} MB)</button>`;
+const saveBtn=()=>`<button class="btn main wide" data-a="offline" ${saving?"disabled":""}>${saving?"Saving your voices":"Save my voices on this phone ("+mb(myPacks())+" MB)"}</button>`;
 const V={
 today(){
   const st=S.set,lt=light();curPlan=buildPlan();const s=summary(curPlan),ck=S.check.filter(item).length,d=S.days[E.dayKey()]||{min:0,say:0},du=due().length;
@@ -458,7 +458,7 @@ settings(){const s=S.set;return `${back('Progress','progress')}<h1>Settings</h1>
   <h2>Use it without internet</h2><p id="off" class="soft">Checking what is saved on this phone.</p>${saveBtn()}
   <h2>Backup</h2><p class="soft">Your progress lives only on this phone.</p><div class="row"><button class="btn" data-a="export">Save a backup file</button><button class="btn" data-a="import">Restore from file</button></div><input type="file" id="imp" accept=".json,application/json" hidden>
   <p class="soft small mt">Version ${h(DATA.v)}. The voices are synthetic: Kokoro-82M and tiny-voca Egyptian, both Apache 2.0. Typeface: Fira Sans, OFL.</p>`},
-voices(){const row=(k,[v,t,a],on)=>`<div class="voice" ${on?'data-on':''}><button class="hear" data-a="hear" data-v="${v}" aria-label="Hear the ${h(t)}">${ico.play}</button><span class="t"><b>${h(t)}</b><span class="ar" lang="ar">${h(a)}</span></span><button class="btn" data-a="voice" data-k="${k}" data-v="${v}" aria-pressed="${on}">${on?ico.tick+'In use':'Use'}</button></div>`;
+voices(){const row=(k,[v,t,a],on)=>`<div class="voice" ${on?'data-on':''}><button class="hear" data-a="hear" data-v="${v}" aria-label="Hear the ${h(t)}">${ico.play}</button><span class="t"><b>${h(t)}</b><span class="ar" lang="ar">${h(a)}</span></span><button class="btn" data-a="voice" data-k="${k}" data-v="${v}" aria-pressed="${on}" aria-label="Use the ${h(t)}">${on?ico.tick+'In use':'Use'}</button></div>`;
   return `${back('Course','course')}<h1>Choose the voices</h1><p>Every voice says the same words, so you can compare them. Press play, then choose.</p><p class="ar" lang="ar">اسمع كل صوت، واختار اللي ترتاح له. تقدر تغيّره في أي وقت، ومكانك في الدرس مش بيتغيّر.</p>
   <h2>Your teacher</h2><p class="soft">Explains in Arabic.</p><div class="list">${TV.map(v=>row('vt',v,v[0]===vt())).join('')}</div>
   <h2>The English voice you copy</h2><p class="soft">Lessons, work phrases and accent workouts.</p><div class="list">${EV.map(v=>row('ve',v,v[0]===ve())).join('')}</div>
@@ -805,6 +805,7 @@ function example(){ // three weeks of believable use, kept apart from the real d
   s.own=[{id:'own-example',p:"let's circle back on that",ar:'نرجع للموضوع ده بعدين',s:"Let's circle back on that after lunch.",cue:'You want to return to a topic later.'}];return s}
 
 /* ---------- actions ---------- */
+let saving=false,heard=0;
 const act={
   go(d){go(d.v,d.x||null)},
   set(d){const v=['min','rate'].includes(d.k)?+d.v:d.v;S.set[d.k]=v;save();const y=scrollY;draw();scrollTo(0,y)},
@@ -818,13 +819,15 @@ const act={
   focus(d){const f=S.set.focus,i=f.indexOf(d.x);if(i>=0){if(f.length===1){toast('Keep at least one topic in use.');return}f.splice(i,1)}else f.unshift(d.x);S.set.focus=f;save();draw()},
   delOwn(d){if(!confirm('Delete this phrase?'))return;S.own=S.own.filter(o=>o.id!==d.x);delete S.items[d.x];S.check=S.check.filter(x=>x!==d.x);save();toast('Phrase deleted.');go('library')},
   async copy(){const t=$('#prompt');try{await navigator.clipboard.writeText(t.value);toast('Copied. Paste it into Claude or ChatGPT.')}catch(e){t.focus();t.select();toast('Press and hold the text to copy it.')}},
-  demo(){demo=!demo;S=demo?example():load();go('today')},
-  hear(d,b){document.querySelectorAll('.hear.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');playJoined([`smp.${d.v}0`,`smp.${d.v}1`],24).then(()=>b.classList.remove('on'))},
-  both(){playJoined([`smp.${vt()}1`,`smp.${ve()}1`],150)},
+  demo(){const {vt:t,ve:e}=S.set;demo=!demo;S=demo?example():load();if(demo){S.set.vt=t;S.set.ve=e}go('today')},
+  hear(d,b){document.querySelectorAll('.hear.on').forEach(x=>x.classList.remove('on'));b.classList.add('on');const n=++heard;playJoined([`smp.${d.v}0`,`smp.${d.v}1`],24).then(()=>{if(n===heard)b.classList.remove('on')})},
+  both(){heard++;document.querySelectorAll('.hear.on').forEach(x=>x.classList.remove('on'));playJoined([`smp.${vt()}1`,`smp.${ve()}1`],150)},
   voice(d){if(D)return;hush();S.set[d.k]=d.v;save();const keep=new Set(myPacks());Object.keys(packs).forEach(p=>{if(!keep.has(p))delete packs[p]});const y=scrollY;draw();scrollTo(0,y);const f=document.querySelector(`[data-a=voice][data-v="${d.v}"]`);if(f)f.focus({preventScroll:true})},
-  async offline(d,b){b.disabled=true;const ks=myPacks();let n=0;try{for(const p of ks){b.textContent=`Saving ${++n} of ${ks.length}`;const had=packs[p];await getPack(p);if(!had)delete packs[p]}
-    try{const c=await caches.open(AC),keep=new Set(myPacks().map(p=>new URL(url(p),location.href).href));if(ks.every(p=>keep.has(new URL(url(p),location.href).href)))for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r)}catch(e){} // voices he no longer uses would fill the phone
-    try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}toast('Your voices are saved.')}catch(e){toast('The download stopped. Check the internet and try again.')}if(view==='settings'||view==='voices')draw()},
+  async offline(d,b){if(saving)return;saving=true;b.disabled=true;let ks,n;
+    try{do{ks=myPacks();n=0;for(const p of ks){if(b.isConnected)b.textContent=`Saving ${++n} of ${ks.length}`;else ++n;const had=packs[p];await getPack(p);if(!had&&!D)delete packs[p]}}while(ks.join()!==myPacks().join()); // he may choose another voice while it runs
+      if(!demo)try{const c=await caches.open(AC),keep=new Set(ks.map(p=>new URL(url(p),location.href).href));for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r)}catch(e){} // voices he no longer uses would fill the phone
+      try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}toast('Your voices are saved.')}
+    catch(e){toast('The download stopped. Check the internet and try again.')}saving=false;if(!D&&(view==='settings'||view==='voices')){const y=scrollY;draw();scrollTo(0,y)}},
   export(){if(demo){toast('Leave the example first.');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`say-again-backup-${E.dayKey()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
   import(){if(demo){toast('Leave the example first.');return}$('#imp').click()}
 };
