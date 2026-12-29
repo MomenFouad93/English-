@@ -33,3 +33,4 @@ assert(E.isDue(E.grade({l:3},0,now),now));assert(!E.isDue(E.grade({l:0},2,now),n
 assert(E.driveMark({l:4},false,now).l===4&&E.driveMark({l:4},true,now).l===3);
 assert(E.streak({'2026-12-28':{min:5},'2026-12-27':{min:5}},now)===2);assert(E.streak({},now)===0);
 console.log('engine ok');
+{let m,t=now,ls=[];for(let i=0;i<30;i++){if(!m||E.isDue(m,t)||i<2)m=E.driveMark(m,false,t);ls.push(m.l);t=E.addDays(t,1)}assert(Math.max(...ls)===3&&ls[0]===1);const far={l:6,due:E.addDays(now,80)};assert(E.driveMark(far,false,now).due===far.due&&E.driveMark(far,true,now).l===5);console.log('drive memory ok',ls.join(''))}

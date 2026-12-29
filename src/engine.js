@@ -14,11 +14,14 @@ function grade(m,g,now=Date.now()){
   else{m.l=Math.min(7,Math.max(m.l,0)+(g===3?2:1));m.due=addDays(now,INT[m.l])}
   return m;
 }
-/* a drive has no screen check: hearing it is weak evidence, "say it again" is evidence that it is hard */
+/* A drive has no screen check. "Say it again" means it is hard. Hearing and saying it moves a due phrase up slowly,
+   to level 3 at most; higher levels need the check after parking. A phrase that is not due yet keeps its date. */
 function driveMark(m,asked,now=Date.now()){
-  m=Object.assign({l:0,due:0,n:0,a:0},m);m.last=now;
-  if(asked){m.a++;m.l=Math.max(1,m.l-1)}else m.l=Math.max(1,m.l);
-  m.due=addDays(now,1);return m;
+  m=Object.assign({l:0,due:0,n:0,a:0},m);const due=m.l>0&&m.due<=dayStart(now);m.last=now;
+  if(asked){m.a++;m.l=Math.max(1,m.l-1);m.due=addDays(now,1)}
+  else if(m.l<1){m.l=1;m.due=addDays(now,1)}
+  else if(due){if(m.l<3)m.l++;m.due=addDays(now,m.l>3?Math.ceil(INT[m.l]/2):INT[m.l])}
+  return m;
 }
 const isDue=(m,now=Date.now())=>!!m&&m.l>0&&m.due<=dayStart(now);
 

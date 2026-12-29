@@ -11,7 +11,10 @@ road:I('<path d="M8 3 4 21M16 3l4 18M12 4v3M12 11v3M12 18v3"/>'),talk:I('<path d
 const DEF={v:1,items:{},own:[],days:{},check:[],dlg:0,seen:false,
  set:{min:20,mode:'mixed',gap:'normal',rate:1,call:true,focus:['clarify','meetings','opinions','updates','problems'],ar:true,wake:false}};
 let demo=false,S=load();
-function load(){let s;try{s=JSON.parse(localStorage.getItem('sa1')||'null')}catch(e){}
+function sound(o){const O=x=>x&&typeof x==='object'&&!Array.isArray(x),N=x=>typeof x==='number'&&isFinite(x);
+  return O(o)&&o.v===1&&O(o.items)&&Object.values(o.items).every(m=>O(m)&&N(m.l)&&m.l>=0&&m.l<=7&&N(m.due))&&Array.isArray(o.own)&&o.own.every(x=>O(x)&&typeof x.p==='string'&&/^own-[a-z0-9]+$/.test(x.id))
+    &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
+function load(){let s;try{s=JSON.parse(localStorage.getItem('sa1')||'null')}catch(e){}if(s&&!sound(s))s=null;
   s=Object.assign(JSON.parse(JSON.stringify(DEF)),s||{});s.set=Object.assign({},DEF.set,s.set);return s}
 function save(){if(demo)return;try{localStorage.setItem('sa1',JSON.stringify(S))}catch(e){toast('Your progress could not be saved. Free some space on the phone.')}}
 const day=()=>S.days[E.dayKey()]||(S.days[E.dayKey()]={min:0,say:0,rev:0,fresh:0});
@@ -59,7 +62,7 @@ const pickVoice=()=>{try{const v=speechSynthesis.getVoices().filter(x=>/^en/i.te
 if('speechSynthesis' in window){pickVoice();try{speechSynthesis.addEventListener('voiceschanged',pickVoice)}catch(e){}}
 function speak(text,rate=1){return new Promise(res=>{if(!('speechSynthesis' in window))return res(false);
   let done=false;const fin=v=>{if(!done){done=true;clearTimeout(tm);res(v)}},tm=setTimeout(()=>fin(false),3000+text.length*130/rate);
-  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate*.95;u.onend=()=>fin(true);u.onerror=()=>fin(false);speechSynthesis.speak(u)}catch(e){fin(false)}})}
+  try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text),arb=/[\u0600-\u06FF]/.test(text);u.lang=arb?'ar-SA':'en-US';const v=arb?speechSynthesis.getVoices().find(x=>/^ar/i.test(x.lang)):voice;if(v)u.voice=v;u.rate=rate*.95;u.onend=()=>fin(true);u.onerror=()=>fin(false);speechSynthesis.speak(u)}catch(e){fin(false)}})}
 // iPhone: the player must first be started inside a tap, before any download
 document.addEventListener('click',()=>{if(!D&&player.paused){setSrc([silent(4)]);player.play().catch(()=>{})}},{capture:true,once:true});
 let playSeq=0;
@@ -98,17 +101,20 @@ async function startDrive(pl,opt={}){
   D={pl,live,on:false,t:0,i:-1,asked:new Set,heard:{},said:new Set,ended(){if(D&&D.P)finish(true)},opt,tick:0,wall:0};
   const me=D;
   // iPhone only allows sound that starts inside the tap, so unlock the player now with a moment of silence
-  if(!live){setSrc([silent(10)]);player.play().catch(()=>{})}
-  drv.hidden=false;document.body.style.overflow='hidden';drawDrive('Loading the voices');
+  player.loop=true;setSrc([silent(20)]);player.play().catch(()=>{});
+  if(live)try{speechSynthesis.speak(new SpeechSynthesisUtterance(' '))}catch(e){}
+  drv.hidden=false;app.inert=nav.inert=true;document.body.style.overflow='hidden';drawDrive('Loading the voices');
   try{const need=[...new Set(pl.steps.filter(s=>s.k==='clip'&&hasClip(s.id)).map(s=>DATA.idx[s.id][0]))];
     for(const p of need)await getPack(p)}
-  catch(e){if(D===me){D=null;closeDrive();toast('Some voices are not on your phone yet. Connect to the internet once, then try again.')}return}
+  catch(e){if(D===me){D=null;quiet();closeDrive();toast('Some voices are not on your phone yet. Connect to the internet once, then try again.')}return}
   if(D!==me)return;
+  quiet();
   if(live){D.line=pl.steps;D.dur=pl.dur;D.P=livePlayer(D)}
   else{const s=E.stitch(pl.steps,clipBytes,SIL,st.rate);D.line=s.line;D.dur=s.dur;setSrc(s.parts);D.P=filePlayer(st.rate)}
   if(st.wake||live)wake(true);
   session();D.P.play();loop();
 }
+const quiet=()=>{player.pause();player.loop=false};
 const SIL=Uint8Array.from(atob(DATA.sil),c=>c.charCodeAt(0));
 const silent=n=>{const b=new Uint8Array(n*E.FRAME);for(let i=0;i<n;i++)b.set(SIL,i*E.FRAME);return b};
 function filePlayer(rate){
@@ -183,14 +189,14 @@ function loop(){
   }
   D.raf=setTimeout(()=>requestAnimationFrame(loop),matchMedia('(prefers-reduced-motion:reduce)').matches?250:16);
 }
-function closeDrive(){drv.hidden=true;drv.innerHTML='';document.body.style.overflow='';wake(false);
+function closeDrive(){drv.hidden=true;app.inert=nav.inert=false;drv.innerHTML='';document.body.style.overflow='';wake(false);
   if('mediaSession' in navigator){try{navigator.mediaSession.metadata=null;['play','pause','previoustrack','nexttrack'].forEach(a=>navigator.mediaSession.setActionHandler(a,null))}catch(e){}}}
 function finish(done){
   if(!D)return;const d=D;if(d.P){const u=d.line[Math.max(0,d.i)];if(done&&u){const it=d.pl.units[u.u].item;if(it)d.heard[it]=(d.heard[it]||0)+1}}
-  D=null;clearTimeout(d.raf);if(d.P)d.P.stop();closeDrive();
+  D=null;clearTimeout(d.raf);quiet();if(d.P)d.P.stop();closeDrive();
   const ids=Object.keys(d.heard);ids.forEach(id=>{const f=!mem(id)||!mem(id).l;if(f)day().fresh++;S.items[id]=E.driveMark(mem(id),d.asked.has(id));if(!S.check.includes(id))S.check.push(id)});
   S.check=S.check.slice(-40);if(d.pl.units.some(u=>u.kind==='talk')&&done)S.dlg++;
-  save();applyUpdate();
+  save();
   if(d.opt.back)go(...d.opt.back);else go('after',{n:ids.length,said:d.said.size});
 }
 
@@ -217,12 +223,13 @@ async function listen(maxMs){
     }catch(e){srBad=true;end({fail:'stuck'})}
   });
 }
-let rec=null;
+let rec=null,recBusy=false;
 async function recStart(){
+  if(rec||recBusy)return false;
   if(!navigator.mediaDevices||!window.MediaRecorder){toast('This browser cannot record. Open the app in Safari or Chrome.');return false}
-  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const m=new MediaRecorder(st),b=[];m.ondataavailable=e=>{if(e.data.size)b.push(e.data)};
+  recBusy=true;try{const st=await navigator.mediaDevices.getUserMedia({audio:true});const m=new MediaRecorder(st),b=[];m.ondataavailable=e=>{if(e.data.size)b.push(e.data)};
     const done=new Promise(r=>m.onstop=()=>{st.getTracks().forEach(t=>t.stop());r(new Blob(b,{type:m.mimeType}))});m.start();rec={m,done};return true}
-  catch(e){toast('The microphone is blocked. Allow it in your browser settings for this page.');return false}
+  catch(e){toast('The microphone is blocked. Allow it in your browser settings for this page.');return false}finally{recBusy=false}
 }
 async function recStop(){if(!rec)return null;const r=rec;rec=null;if(r.m.state!=='inactive')r.m.stop();return r.done}
 let mine=null;
@@ -230,6 +237,7 @@ async function playMine(){if(!mine)return;hush();const q=playSeq;return new Prom
 
 /* ---------- views ---------- */
 let view='today',arg=null,leave=null;
+const onLeave=f=>{const o=leave;leave=f;if(o)o()};
 const TABS=[['today','Today',ico.road],['speak','Speak',ico.mic],['games','Games',ico.game],['library','Words',ico.book],['progress','Progress',ico.chart]];
 const PARENT={after:'today',check:'today',settings:'progress',help:'today',drill:'speak',dialogue:'speak',talk:'speak',ai:'speak',sprint:'games',gap:'games',builder:'games',ear:'games',pack:'library',own:'library',item:'library'};
 function go(v,a=null,push=true){
@@ -248,7 +256,7 @@ function draw(){
   app.innerHTML=(demo?`<div class="note"><b>You are looking at an example.</b> It shows the app after three weeks of use. Nothing here changes your own progress.<div class="mt"><button class="btn main" data-a="demo">Leave the example</button></div></div>`:'')+V[view](arg);
   if(after[view])after[view](arg);
 }
-const after={};
+const after={today(){applyUpdate()}};
 const MODES=[['mixed','Mixed'],['recall','Recall'],['shadow','Shadow'],['dialogue','Talks'],['own','Mine']];
 const MODEINFO={mixed:'New phrases, old ones from memory, then one conversation.',recall:'You hear a situation and say the phrase before the voice does.',shadow:'Repeat whole sentences until you speak together with the voice.',dialogue:'Meetings and calls. First you repeat, then you answer.',own:'Your own words. Uses the phone voice, so the screen stays on.'};
 let curPlan=null;
@@ -284,8 +292,8 @@ speak(){return `<h1>Speak</h1><p class="soft">Do these when you are parked or at
 drill(){return `${back('Speak','speak')}<div id="dr"></div>`},
 dialogue(id){const d=DATA.dialogues.find(x=>x.id===id);return `${back('Speak','speak')}<h1>${h(d.title)}</h1>${ar(d.ar)}
   <div class="row mt"><button class="btn main" data-a="role">${ico.mic}Play your part</button><button class="btn" data-a="dlgdrive">${ico.road}Repeat it hands-free</button></div>
-  <div id="role"></div><h2>The conversation</h2><p class="soft small">Tap a line to hear it.</p><div class="list" id="lines">${d.lines.map((l,i)=>`<button class="say ${l[0]===d.you?'me':''}" data-a="line" data-i="${i}"><em>${l[0]===d.you?'You':'Them'}</em><span>${h(l[1])}</span></button>`).join('')}</div>
-  <div class="row mt"><button class="btn" data-a="allLines">${ico.play}Play all</button><button class="btn" data-a="allCall">${ico.play}Play as a bad call</button></div>`},
+  <div id="role"></div><div id="conv"><h2>The conversation</h2><p class="soft small">Tap a line to hear it.</p><div class="list" id="lines">${d.lines.map((l,i)=>`<button class="say ${l[0]===d.you?'me':''}" data-a="line" data-i="${i}"><em>${l[0]===d.you?'You':'Them'}</em><span>${h(l[1])}</span></button>`).join('')}</div>
+  <div class="row mt"><button class="btn" data-a="allLines">${ico.play}Play all</button><button class="btn" data-a="allCall">${ico.play}Play as a bad call</button></div></div>`},
 talk(){return `${back('Speak','speak')}<div id="tk"></div>`},
 ai(){return `${back('Speak','speak')}<h1>Free conversation with an AI</h1><p>This app cannot hold an open conversation by itself, because that needs a paid AI service behind it. The voice mode in Claude or ChatGPT does it well. Copy this text, paste it there, then start voice mode.</p>
   <label class="field">Text to copy<textarea id="prompt" rows="12" readonly>${h(aiPrompt())}</textarea></label><button class="btn main wide" data-a="copy">Copy the text</button><p class="soft small mt">It includes the phrases you are learning now, so the AI pushes you to use them.</p>`},
@@ -363,7 +371,7 @@ after.check=k=>{
         <h2>Did you say it?</h2><div class="row"><button class="btn" data-g="0">No</button><button class="btn" data-g="1">With effort</button><button class="btn yes" data-g="2">Yes</button><button class="btn yes" data-g="3">Easily</button></div>`}
       if(a==='p'||a==='s')play(x.id+'.'+a)};
   };
-  box.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g,x=q[i];if(!(extra&&g>1))mark(x.id,g);else{day().rev++;save()}if(g>1)good++;if(g===0&&!x._re){q.push(Object.assign({},x,{_re:1}))}i++;ask()});
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;const g=+b.dataset.g,x=q[i];if(!(extra&&g>1))mark(x.id,g);else{day().rev++;save()}if(g>1&&!x._re)good++;if(g===0&&!x._re){q.push(Object.assign({},x,{_re:1}))}i++;ask()});
   ask();
 };
 
@@ -372,7 +380,7 @@ after.drill=one=>{
   const box=$('#dr');let q=one&&item(one)?[item(one)]:[...new Set(S.check.map(item).filter(Boolean).concat(due(),fresh(8)))].slice(0,8);
   if(!q.length)q=E.shuffle(learned()).slice(0,8);
   if(!q.length)q=pool().slice(0,8);
-  let i=0,full=false,ok=0,auto=false,alive=true,tries=0,busy=false;leave=()=>{alive=false};
+  let i=0,full=false,ok=0,auto=false,tries=0,busy=false,tk=0;leave=()=>{tk=-1};const live=n=>n===tk; // every tap takes a new ticket, so older work stops
   const target=()=>full?q[i].s:q[i].p,clip=()=>q[i].id+(full?'.s':'.p');
   const shell=(mid,foot)=>{const x=q[i];box.innerHTML=`<div class="meter"><i style="width:${(i+(full?.5:0))/q.length*100}%"></i></div><p class="soft">${h(x.cue)}</p>${mid}${foot}`};
   function face(){
@@ -387,44 +395,44 @@ after.drill=one=>{
     tries=0;if(!full){if(!good){mark(q[i].id,0);i++}else full=true}else{if(good)ok++;mark(q[i].id,good?2:1);full=false;i++}
     face();
   }
-  async function mic(){
+  async function mic(n=++tk){
     if(busy)return;hush();
-    if(srBad)return record();
+    if(srBad){auto=false;return record(n)}
     busy=true;const b=box.querySelector('[data-b=mic]');b.innerHTML=ico.mic+'Listening';b.disabled=true;
-    const me=i,r=await listen(2500+target().length*90);busy=false;if(!alive||me!==i)return;
-    if(r.fail){if(r.fail==='quiet')toast('I did not hear anything. Tap and speak right away.');else if(r.fail==='denied')toast('The microphone is blocked. Allow it in your browser settings.');else toast('Speech recognition is not answering. Switched to record and compare.');face();if(auto&&r.fail==='quiet'&&++tries<3)return run();auto=auto&&!srBad&&tries<3;return}
+    const r=await listen(2500+target().length*90);if(!live(n))return;busy=false;
+    if(r.fail){if(r.fail==='quiet')toast('I did not hear anything. Tap and speak right away.');else if(r.fail==='denied')toast('The microphone is blocked. Allow it in your browser settings.');else toast('Speech recognition is not answering. Switched to record and compare.');if(auto&&(r.fail!=='quiet'||++tries>=3)){auto=false;tries=0}face();if(auto)run();return}
     let best=null;for(const a of r.alts.concat(r.text)){const c=E.compare(target(),a);if(!best||c.score>best.score)best=Object.assign(c,{t:a})}
     day().say++;save();const good=best.score>=(full?.75:.85);tries++;
     shell(`<section class="sign ${good?'go':''}"><div><p>${good?'Clear':best.score>=.5?'Almost':'Not yet'}</p><p class="big">${Math.round(best.score*100)}%</p></div></section><p class="words">${best.words.map(w=>`<span class="${w.ok?'y':'n'}">${h(w.w)}</span>`).join(' ')}</p><p class="soft mt">I heard: ${h(best.t)}</p>`,
      `<div class="row"><button class="btn ${good?'':'main'}" data-b="mic2">${ico.again}Say it again</button><button class="btn ${good?'yes':''}" data-b="${good?'good':'bad'}">${good?(full?'Next phrase':'Now the sentence'):'Move on'}</button></div><button class="btn wide mt" data-b="hear">${ico.play}Listen again</button>`);
-    if(auto){await play(good?'coach.good':tries<3?'coach.tryagain':'coach.moveon');if(!alive||!auto||me!==i)return;if(good||tries>=3)step(good);else face();if(i<q.length)run()}
+    if(auto){await play(good?'coach.good':tries<3?'coach.tryagain':'coach.moveon');if(!live(n)||!auto)return;if(good||tries>=3)step(good);else face();run()}
   }
-  async function run(){const me=i;await wait(250);if(!alive||!auto)return;if(tries===0&&!full)await play(q[i].id+'.q');if(!alive||!auto)return;await play(clip());if(alive&&auto&&me===i)mic()}
-  async function record(){
+  async function run(){if(i>=q.length||tk<0)return;const n=++tk;await wait(250);if(!live(n))return;if(tries===0&&!full)await play(q[i].id+'.q');if(!live(n))return;await play(clip());if(live(n))mic(n)}
+  async function record(n){
     const b=box.querySelector('[data-b=mic],[data-b=mic2]');
-    if(rec){mine=await recStop();if(!alive)return;day().say++;save();
+    if(rec){mine=await recStop();if(!live(n))return;day().say++;save();
       shell(`<section class="sign"><div><p class="big">${h(target())}</p></div></section>`,`<div class="row"><button class="btn" data-b="mine">${ico.play}You</button><button class="btn" data-b="hear">${ico.play}The model</button></div><h2>Did it sound close?</h2><div class="row"><button class="btn" data-b="mic2">Record again</button><button class="btn" data-b="bad">Not yet</button><button class="btn yes" data-b="good">Yes</button></div>`);
-      await playMine();await wait(250);if(alive)play(clip());return}
-    if(await recStart()){if(!alive){recStop();return}b.innerHTML=ico.stop+'Stop recording'}
+      await playMine();await wait(250);if(live(n))play(clip());return}
+    if(await recStart()){if(!live(n)){recStop();return}b.innerHTML=ico.stop+'Stop recording'}
   }
-  box.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;
+  box.addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;if(a!=='mic'){tk++;busy=false;if(rec)recStop()}
     if(a==='hear')play(clip());if(a==='slow')full?play(clip(),.75):play(q[i].id+'.w');if(a==='mic')mic();if(a==='mic2'){face();mic()}
-    if(a==='mine')playMine();if(a==='good'){step(true);if(auto)run()}if(a==='bad'){step(false);if(auto)run()}if(a==='skip'){hush();full=false;tries=0;i++;face();if(auto&&i<q.length)run()}if(a==='more')go('drill')});
-  box.addEventListener('change',e=>{if(e.target.dataset.b2){auto=e.target.checked;tries=0;if(auto)run();else hush()}});
+    if(a==='mine')playMine();if(a==='good'){hush();step(true);if(auto)run()}if(a==='bad'){hush();step(false);if(auto)run()}if(a==='skip'){hush();full=false;tries=0;i++;face();if(auto)run()}if(a==='more')go('drill')});
+  box.addEventListener('change',e=>{if(e.target.dataset.b2){auto=e.target.checked;tries=0;tk++;busy=false;if(auto)run();else{hush();face()}}});
   face();
 };
 
 /* ---------- conversations ---------- */
 let roleStop=null;
 function curD(){return DATA.dialogues.find(x=>x.id===arg)}
-async function playLines(sfx){const d=curD();let live=true;leave=()=>{live=false};
+async function playLines(sfx){const d=curD();let live=true;onLeave(()=>{live=false});
   for(let i=0;i<d.lines.length&&live;i++){hl(i);if(!await play(`dlg-${d.id}.${i}${sfx}`))break;if(live)await wait(250)}hl(-1)}
 function hl(i){document.querySelectorAll('#lines .say').forEach((e,k)=>e.classList.toggle('on',k===i))}
 function role(){
-  const d=curD(),box=$('#role');let i=0,alive=true,hint=0,sum=0,n=0;leave=()=>{alive=false};document.querySelector('#lines').previousElementSibling.hidden=true;$('#lines').hidden=true;
+  const d=curD(),box=$('#role');let i=0,alive=true,hint=0,sum=0,n=0;onLeave(()=>{alive=false});hush();$('#conv').hidden=true;
   const mask=(t,k)=>t.split(' ').map((w,j)=>k===2||(k===1&&j<2)?w:w[0]+w.slice(1).replace(/[A-Za-z]/g,'_')).join(' ');
   async function next(){
-    if(!alive)return;if(i>=d.lines.length){box.innerHTML=`<div class="note"><b>You got through the whole conversation.</b>${n?`<p>Average match: ${Math.round(sum/n*100)}%. Saying it in other correct words is fine too.</p>`:''}</div>`;$('#lines').hidden=false;document.querySelector('#lines').previousElementSibling.hidden=false;return}
+    if(!alive)return;if(i>=d.lines.length){box.innerHTML=`<div class="note"><b>You got through the whole conversation.</b>${n?`<p>Average match: ${Math.round(sum/n*100)}%. Saying it in other correct words is fine too.</p>`:''}</div>`;$('#conv').hidden=false;return}
     const l=d.lines[i];
     if(l[0]!==d.you){box.innerHTML=`<h2>They say</h2><p style="font-size:21px">${h(l[1])}</p>`;await play(`dlg-${d.id}.${i}`);if(!alive)return;i++;hint=0;next();return}
     turn();
@@ -445,19 +453,19 @@ function role(){
 
 /* ---------- one minute talk ---------- */
 after.talk=()=>{
-  const box=$('#tk');let k=(S.talk||0)%DATA.talks.length,round=0,t=null,left=60,alive=true;leave=()=>{alive=false;clearInterval(t)};
+  const box=$('#tk');let k=(S.talk||0)%DATA.talks.length,round=0,t=null,left=60,alive=true,busy=false;leave=()=>{alive=false;clearInterval(t)};
   const T=()=>DATA.talks[k];
   const face=()=>{const x=T();clearInterval(t);t=null;box.innerHTML=`<h1>${h(x.q)}</h1>${ar(x.ar)}<h2>Try to use</h2><p style="font-size:19px">${x.use.map(h).join('<br>')}</p>
     ${round<2?`<p class="soft mt">${round?'Same answer, only 45 seconds. Less searching, more flow.':'Talk for 60 seconds. Do not stop to correct yourself.'}</p><button class="btn yes wide" data-b="go">${ico.mic}${round?'Start round two':'Start talking'}</button>`:''}
     ${mine&&round?`<button class="btn wide mt" data-b="mine">${ico.play}Hear yourself</button>`:''}
     ${round?`<h2>One way to say it</h2><p id="mod">${x.a.map((s,i)=>`<span data-i="${i}">${h(s)}</span>`).join(' ')}</p><button class="btn" data-b="model">${ico.play}Listen to it</button>`:''}
     <div class="row mt"><button class="btn" data-b="q">${ico.play}Hear the question</button><button class="btn" data-b="other">Another question</button></div>`};
-  const stop=async()=>{clearInterval(t);t=null;const b=await recStop();if(!alive)return;if(b)mine=b;day().say+=5;day().min+=(round?45-left:60-left)/60;save();round++;face()};
+  const stop=async()=>{if(!t)return;clearInterval(t);t=null;const b=await recStop();if(!alive)return;if(b)mine=b;day().say+=5;day().min+=(round?45-left:60-left)/60;save();round++;face()};
   box.addEventListener('click',async e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;
     if(a==='q')play(`talk-${T().id}.q`);if(a==='mine')playMine();
     if(a==='other'){hush();k=(k+1)%DATA.talks.length;S.talk=k;save();round=0;mine=null;face()}
     if(a==='model'){for(let i=0;i<T().a.length&&alive;i++){const s=box.querySelector(`#mod [data-i="${i}"]`);if(s)s.style.background='#DCE8F7';const r=await play(`talk-${T().id}.a${i}`);if(s)s.style.background='';if(!r)break}}
-    if(a==='go'){hush();const x=T();await recStart();if(!alive){recStop();return}left=round?45:60;box.innerHTML=`<h1>${h(x.q)}</h1><p class="clock" id="cl">${left}</p><p style="font-size:19px">${x.use.map(h).join('<br>')}</p><button class="btn main wide mt" data-b="stop">${ico.stop}Finish</button>`;
+    if(a==='go'){if(busy)return;busy=true;hush();const x=T();await recStart();busy=false;if(!alive){recStop();return}left=round?45:60;box.innerHTML=`<h1>${h(x.q)}</h1><p class="clock" id="cl">${left}</p><p style="font-size:19px">${x.use.map(h).join('<br>')}</p><button class="btn main wide mt" data-b="stop">${ico.stop}Finish</button>`;
       t=setInterval(()=>{left--;const c=$('#cl');if(c)c.textContent=left;if(left<=0)stop()},1000)}
     if(a==='stop')stop()});
   mine=null;face();
@@ -490,14 +498,14 @@ after.gap=()=>{
 after.builder=()=>{
   const box=$('#gm');let q=E.shuffle(gamePool().filter(x=>x.s.split(' ').length<=14)).slice(0,6),i=0,sc=0,put=[],W=[],tiles=[];
   const face=()=>{if(i>=q.length){box.innerHTML=over(`${sc} of ${q.length} at first try`,'Your ear and your word order, both at work.','builder');return}
-    const x=q[i];W=x.s.replace(/[.,?!;:]/g,'').split(/\s+/);tiles=E.shuffle(W.map((w,k)=>({w,k})));put=[];box._bad=false;
+    const x=q[i];W=x.s.replace(/[.,?!;:]/g,'').split(/\s+/);tiles=E.shuffle(W.map((w,k)=>({w,k})));put=[];box._bad=box._won=false;
     box.innerHTML=`<div class="meter"><i style="width:${i/q.length*100}%"></i></div><div class="row"><button class="btn main" data-b="hear">${ico.play}Listen</button><button class="btn" data-b="slow">Slower</button></div><div class="tiles slot" id="slot" aria-label="Your sentence"></div><div class="tiles" id="tl"></div><div class="row"><button class="btn yes" data-b="chk">Check</button><button class="btn" data-b="give">Show me</button></div><p id="msg" class="mt" aria-live="polite"></p>`;rend();play(x.id+'.s')};
   const rend=()=>{$('#slot').innerHTML=put.map((t,n)=>`<button data-p="${n}">${h(t.w)}</button>`).join('');$('#tl').innerHTML=tiles.map((t,n)=>`<button data-t="${n}" class="${put.includes(t)?'used':''}" ${put.includes(t)?'tabindex="-1" aria-hidden="true"':''}>${h(t.w)}</button>`).join('')};
   box.addEventListener('click',e=>{const x=q[i],a=(e.target.closest('[data-b]')||{dataset:{}}).dataset.b,t=e.target.closest('[data-t]'),p=e.target.closest('[data-p]');
     if(t){const z=tiles[+t.dataset.t];if(!put.includes(z)){put.push(z);rend()}}if(p){put.splice(+p.dataset.p,1);rend()}
     if(a==='hear')play(x.id+'.s');if(a==='slow')play(x.id+'.s',.75);
-    if(a==='chk'){const ok=put.map(z=>z.w).join(' ')===W.join(' ');if(ok){if(!box._bad)sc++;gmark(x.id,true);$('#msg').innerHTML=`<b>Right.</b> Now say it. <button class="btn main" data-b="n">Next</button>`}else{box._bad=true;let k=0;while(put[k]&&put[k].w===W[k])k++;put=put.slice(0,k);rend();$('#msg').textContent=k?`The first ${k} ${k===1?'word is':'words are'} right. Listen again.`:'Not yet. Listen for the first word.'}}
-    if(a==='give'){box._bad=true;put=W.map((w,k)=>tiles.find(z=>z.k===k));rend();gmark(x.id,false);$('#msg').innerHTML='Listen and say it. <button class="btn main" data-b="n">Next</button>';play(x.id+'.s')}
+    if(a==='chk'&&!box._won){const ok=put.map(z=>z.w).join(' ')===W.join(' ');if(ok){box._won=true;if(!box._bad)sc++;gmark(x.id,true);$('#msg').innerHTML=`<b>Right.</b> Now say it. <button class="btn main" data-b="n">Next</button>`}else{box._bad=true;let k=0;while(put[k]&&put[k].w===W[k])k++;put=put.slice(0,k);rend();$('#msg').textContent=k?`The first ${k} ${k===1?'word is':'words are'} right. Listen again.`:'Not yet. Listen for the first word.'}}
+    if(a==='give'&&!box._won){box._bad=box._won=true;put=W.map((w,k)=>tiles.find(z=>z.k===k));rend();gmark(x.id,false);$('#msg').innerHTML='Listen and say it. <button class="btn main" data-b="n">Next</button>';play(x.id+'.s')}
     if(a==='n'){i++;hush();face()}});
   face();
 };
@@ -517,7 +525,7 @@ after.ear=()=>{
 after.library=()=>{$('#q').addEventListener('input',e=>{const t=e.target.value.trim().toLowerCase();$('#found').innerHTML=t.length<2?'':`<div class="list">${ownItems().concat(bank).filter(i=>(i.p+' '+i.s+' '+i.ar+' '+i.cue).toLowerCase().includes(t)).slice(0,25).map(row).join('')||'<p class="item">No phrase matches. You can add it yourself.</p>'}</div>`})};
 after.own=()=>{$('#ownf').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target),o={id:'own-'+Date.now().toString(36)};['p','ar','s','cue'].forEach(k=>o[k]=String(f.get(k)||'').trim());if(!o.p)return;S.own.unshift(o);save();toast('Phrase added.');go('pack','own')})};
 after.settings=async()=>{const e=$('#off');try{const c=await caches.open(AC),k=await c.keys(),n=Object.keys(DATA.audio).filter(p=>k.some(r=>r.url.endsWith(url(p)))).length,t=Object.keys(DATA.audio).length;if(e.isConnected)e.textContent=n===t?'All voices are on this phone. You can drive without internet.':`${n} of ${t} voice files are on this phone.`}catch(x){if(e)e.textContent='This browser cannot save voices for offline use.'}
-  $('#imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;try{if(f.size>4e6)throw 0;const o=JSON.parse(await f.text());if(!o||o.v!==1||typeof o.items!=='object'||!Array.isArray(o.own)||typeof o.days!=='object')throw 0;if(!confirm('Replace the progress on this phone with this backup?'))return;localStorage.setItem('sa1',JSON.stringify(o));S=load();S.own=S.own.filter(x=>x&&typeof x.p==='string'&&/^own-[a-z0-9]+$/.test(x.id));save();toast('Backup restored.');go('progress')}catch(x){toast('That file is not a Say Again backup.')}})};
+  $('#imp').addEventListener('change',async ev=>{const f=ev.target.files[0];if(!f)return;try{if(f.size>4e6)throw 0;const o=JSON.parse(await f.text());if(!sound(o))throw 0;ev.target.value='';if(!confirm('Replace the progress on this phone with this backup?'))return;localStorage.setItem('sa1',JSON.stringify(o));S=load();toast('Backup restored.');go('progress')}catch(x){toast('That file is not a Say Again backup.')}})};
 function example(){ // three weeks of believable use, kept apart from the real data
   const s=JSON.parse(JSON.stringify(DEF));s.seen=true;s.best=17;s.ear={'p-b':8,'i-ee':7};let r=7;const rnd=()=>(r=(r*16807)%2147483647)/2147483647;
   for(let i=20;i>=0;i--){const k=E.dayKey(E.addDays(Date.now(),-i));if(i%7===3)continue;const m=i===0?12:18+Math.round(rnd()*24);s.days[k]={min:m,say:m*7,rev:10+Math.round(rnd()*12),fresh:6}}
@@ -539,8 +547,8 @@ const act={
   async copy(){const t=$('#prompt');try{await navigator.clipboard.writeText(t.value);toast('Copied. Paste it into Claude or ChatGPT.')}catch(e){t.focus();t.select();toast('Press and hold the text to copy it.')}},
   demo(){demo=!demo;S=demo?example():load();go('today')},
   async offline(d,b){b.disabled=true;const ks=Object.keys(DATA.audio);let n=0;try{for(const p of ks){b.textContent=`Saving ${++n} of ${ks.length}`;const had=packs[p];await getPack(p);if(!had)delete packs[p]}try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}toast('All voices are saved.')}catch(e){toast('The download stopped. Check the internet and try again.')}if(view==='settings')draw()},
-  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`say-again-backup-${E.dayKey()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
-  import(){$('#imp').click()}
+  export(){if(demo){toast('Leave the example first.');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`say-again-backup-${E.dayKey()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
+  import(){if(demo){toast('Leave the example first.');return}$('#imp').click()}
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&act[b.dataset.a])act[b.dataset.a](b.dataset,b)});
 document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.c;if(k){S.set[k]=e.target.checked;save()}});
@@ -550,9 +558,11 @@ addEventListener('pagehide',save);
 /* ---------- updates reach every installed copy ---------- */
 let newer=false;
 async function look(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(r.ok&&(await r.json()).v!==DATA.v){newer=true;applyUpdate()}}catch(e){}}
-async function applyUpdate(){if(!newer||D||rec||demo||!['today','speak','games','library','progress'].includes(view))return;
-  try{if(sessionStorage.getItem('sa-up')===DATA.v)return;sessionStorage.setItem('sa-up',DATA.v)}catch(e){return}
-  save();try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}location.reload()}
+const calm=()=>newer&&!D&&!rec&&!demo&&['today','speak','games','progress'].includes(view);
+async function applyUpdate(){if(!calm())return;
+  try{if(sessionStorage.getItem('sa-up')===DATA.v)return}catch(e){return}
+  try{const r=await navigator.serviceWorker.getRegistration();if(r)await r.update()}catch(e){}
+  if(!calm())return;save();try{sessionStorage.setItem('sa-up',DATA.v)}catch(e){return}location.reload()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){look();if(D&&(S.set.wake||D.live))wake(true);if(!D&&view==='today')draw()}else save()});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{history.replaceState({v:'today',a:null},'')}catch(e){}

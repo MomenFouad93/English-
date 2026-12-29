@@ -6,7 +6,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(--f)}
+body{overflow-wrap:anywhere;margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.45 var(--f)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;touch-action:manipulation}
 #app{max-width:600px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 100px)}
@@ -32,8 +32,8 @@ p{margin:0 0 10px}.soft{color:var(--soft)}.small{font-size:15px}
 .btn svg{width:22px;height:22px;flex:none}
 .row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1 1 0}.row>.fix{flex:0 0 auto}
 .mt{margin-top:14px}
-.pick{display:flex;gap:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--sheet)}
-.pick button{flex:1;border:0;background:none;min-height:46px;padding:6px 4px;font-weight:600;border-left:1px solid var(--rule)}
+.pick{display:flex;flex-wrap:wrap;gap:0;border:2px solid var(--ink);border-radius:10px;overflow:hidden;background:var(--sheet)}
+.pick button{flex:1 1 auto;min-width:52px;border:0;background:none;min-height:46px;padding:6px 4px;font-weight:600;border-left:1px solid var(--rule)}
 .pick button:first-child{border-left:0}.pick button[aria-pressed=true]{background:var(--ink);color:#fff}
 .sign .pick{border-color:var(--paint);background:none}.sign .pick button{border-color:rgba(255,255,255,.45);color:#fff}.sign .pick button[aria-pressed=true]{background:var(--paint);color:var(--sign)}
 .list{background:var(--sheet);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);margin:0 -18px;padding:0}
@@ -75,7 +75,7 @@ p{margin:0 0 10px}.soft{color:var(--soft)}.small{font-size:15px}
 #drive .top{display:flex;justify-content:space-between;align-items:center;font-weight:600}
 #drive .top button{background:none;border:0;color:#fff;font-weight:600;min-height:48px;padding:6px 0}
 #drive .sign{flex:1;display:flex;min-height:0;margin:8px 0 0;transition:background-color .15s}
-#drive .sign>div{flex:1;display:flex;flex-direction:column;justify-content:center;overflow:auto}
+#drive .sign>div{flex:1;display:flex;flex-direction:column;justify-content:safe center;overflow:auto}
 #drive .state{font-weight:600;font-size:21px;margin:0 0 10px}
 #drive .big{font-size:clamp(28px,8.6vw,46px)}#drive .big.long{font-size:clamp(23px,6.3vw,34px)}
 #drive .ar{font-size:21px;margin-top:14px}
@@ -84,4 +84,5 @@ p{margin:0 0 10px}.soft{color:var(--soft)}.small{font-size:15px}
 .ctl button{border:0;border-radius:14px;min-height:112px;background:#4A5158;color:#fff;font-weight:600;font-size:18px;padding:8px 4px}
 .ctl button svg{display:block;width:42px;height:42px;margin:0 auto 6px}.ctl .pp{background:var(--lane);color:#1C2126}
 @media(max-height:620px){.ctl button{min-height:80px}.ctl button svg{width:30px;height:30px}#lane{height:40px}}
+@media(max-height:480px) and (orientation:landscape){#drive .in{max-width:none;display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;column-gap:12px}#drive .top,#lane{grid-column:1/-1}#lane{height:26px;margin:6px 0 0}.ctl{grid-template-columns:1fr;margin-top:8px}.ctl button{min-height:0;display:flex;align-items:center;justify-content:center;gap:10px}.ctl button svg{width:26px;height:26px;margin:0}#drive .big,#drive .big.long{font-size:25px}#drive .state{font-size:18px;margin:0 0 4px}#drive .ar{font-size:18px;margin-top:6px}#drive .sign>div{padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
