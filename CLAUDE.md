@@ -9,7 +9,7 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 - Own phrases use the phone voice (screen on). To give them recorded voices, add them to a pack in `content/packs`.
 
 ## Update steps
-1. Content change: edit `content/`, run `python3 tools/clips.py`, push main. GitHub Actions records only new clips and commits `audio/`. Pull before the next push, otherwise the next run records everything again.
+1. Content change: edit `content/`, run `python3 tools/clips.py`, push main. GitHub Actions records only new clips and commits `audio/`.
 2. Read `audio/report.json` (speech-to-text check) for clips with low `r`.
 3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`.
 4. Push `dist/` to `gh-pages`. Installed copies compare `version.json` when opened and reload by themselves.

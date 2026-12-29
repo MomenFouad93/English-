@@ -6,21 +6,37 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-concurrency: { group: audio, cancel-in-progress: false }
+concurrency: { group: audio-parallel, cancel-in-progress: true }
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 60
+    strategy: { fail-fast: true, matrix: { part: [0,1,2,3,4,5,6,7,8,9,10,11] } }
     steps:
       - uses: actions/checkout@v4
+        with: { ref: main }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
-      - run: pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro==0.9.4" "transformers<5" soundfile faster-whisper && python -c "import kokoro"
-      - run: python tools/tts.py 2>&1 | tee audio.log
+      - run: pip install -q torch==2.6.0 --index-url https://download.pytorch.org/whl/cpu && pip install -q "kokoro==0.9.4" "transformers<5" soundfile faster-whisper
+      - run: python tools/tts.py --shard ${{ matrix.part }} 12
+      - uses: actions/upload-artifact@v4
+        with: { name: "shard-${{ matrix.part }}", path: shards, retention-days: 2 }
+  join:
+    needs: record
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg && pip install -q numpy
+      - uses: actions/download-artifact@v4
+        with: { path: shards }
+      - run: set -o pipefail; python tools/tts.py --merge 2>&1 | tee audio.log
       - run: |
-          git config user.name "audio-builder"
-          git config user.email "actions@users.noreply.github.com"
-          tail -c 20000 audio.log > audio/last-run.txt
-          git add audio && git commit -m "Record audio" || exit 0
-          for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+          tail -c 20000 audio.log > audio/last-run.txt; mv audio /tmp/audio-new
+          git config user.name "audio-builder"; git config user.email "actions@users.noreply.github.com"
+          git fetch origin main && git reset --hard origin/main
+          rm -rf audio && mv /tmp/audio-new audio
+          git add -A audio && git commit -m "Record audio" && git push origin HEAD:main
