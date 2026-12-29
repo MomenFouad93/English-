@@ -1,0 +1,22 @@
+{"id":"quality","title":"GMP, audits and safety","ar":"الجودة والتفتيش والسلامة","items":[
+{"p":"let me pull up the record","ar":"خليني أطلع لك السجل","cue":"The auditor asks for proof. Offer to show the document on screen.","s":"Let me pull up the record | so we can check the exact date."},
+{"p":"I'd rather check than guess","ar":"أفضل أتأكد بدل ما أخمن","cue":"The auditor asks something you are not sure about. Be honest.","s":"That's a good question, | but I'd rather check than guess.","n":"Auditors respect this. Never invent an answer."},
+{"p":"we raised a deviation","ar":"سجلنا انحراف","cue":"A step went outside the limits. Say you documented it officially.","s":"We raised a deviation | as soon as the temperature | went out of range.","n":"Raise or open a deviation, not 'make a deviation'."},
+{"p":"get to the root cause","ar":"نوصل للسبب الجذري","cue":"Fixing the symptom is not enough. You want the real reason.","s":"We need to get to the root cause | before we close this."},
+{"p":"stop the line","ar":"وقف الخط","cue":"You see a danger near the machine. Order production to halt.","s":"Stop the line now; | someone has opened the guard | on the cartoner."},
+{"p":"there's no impact on the batch","ar":"مفيش تأثير على التشغيلة","cue":"The inspector worries about the product. Say it was not affected.","s":"We checked all the samples, | and there's no impact on the batch.","n":"Impact on, not 'impact in' or 'impact for'."},
+{"p":"put the batch on hold","ar":"نوقف التشغيلة لحد ما نراجع","cue":"Product quality is in doubt. Block it until the investigation ends.","s":"Let's put the batch on hold | until QA finishes the review."},
+{"p":"keep it from happening again","ar":"نمنع إنها تتكرر","cue":"The problem is fixed. Now talk about preventing a repeat.","s":"We added a second sensor | to keep it from happening again.","n":"Not 'prevent it to happen'."},
+{"p":"according to the procedure","ar":"حسب الإجراء المكتوب","cue":"Justify your action by referring to the written instructions.","s":"According to the procedure, | we clean the line | after every product change.","n":"Never say 'according to me'. Say 'in my opinion'."},
+{"p":"that was a near miss","ar":"كانت هتبقى حادثة","cue":"A pallet fell and almost hit someone. Nobody was hurt.","s":"That was a near miss, | so please report it | before the shift ends."},
+{"p":"it's not safe to run","ar":"مش أمان نشغلها","cue":"The boss wants to start the machine, but a guard is broken.","s":"With that guard missing, | it's not safe to run, | even for five minutes."},
+{"p":"lock it out first","ar":"افصلها واقفلها الأول","cue":"A technician wants to repair a machine that still has power.","s":"Before you touch that motor, | lock it out first | and test it."},
+{"p":"the CAPA is still open","ar":"الإجراء التصحيحي لسه مفتوح","cue":"The corrective action is not finished yet. Tell the quality manager.","s":"The CAPA is still open | because we are waiting for one part.","n":"People say CAPA as one word, not letter by letter."},
+{"p":"back it up with evidence","ar":"ندعمه بدليل","cue":"A claim alone will not convince the auditor. You need proof.","s":"If we say the filter was changed, | we must back it up with evidence.","n":"Evidence has no plural: not 'evidences'."},
+{"p":"within the validated range","ar":"جوه المدى المعتمد","cue":"The setting stayed between the limits you tested and approved.","s":"We kept the sealing temperature | within the validated range | for the whole run."},
+{"p":"sign off on the protocol","ar":"يعتمد البروتوكول","cue":"The validation document is ready. It needs official approval.","s":"Quality has to sign off on the protocol | before we start testing."},
+{"p":"we caught it in time","ar":"لحقناها في الوقت المناسب","cue":"You found the defect before the product was shipped.","s":"The wrong leaflet was loaded, | but we caught it in time.","n":"In time means early enough. On time means punctual."},
+{"p":"it's fully traceable","ar":"كل حاجة متسجلة ونقدر نتتبعها","cue":"You can follow every change and see who did it.","s":"Every change is logged in the system, | so it's fully traceable."},
+{"p":"speak up if you see a risk","ar":"اتكلم لو شفت خطر","cue":"Encourage technicians to report any danger they notice.","s":"Please speak up if you see a risk, | even a small one."},
+{"p":"we're closing the gap","ar":"بنعالج النقص","cue":"The audit found something missing. Say you are fixing it now.","s":"We're closing the gap now, | and the training will finish by Friday."}
+]}

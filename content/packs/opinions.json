@@ -1,0 +1,22 @@
+{"id":"opinions","title":"Agree and push back","ar":"توافق أو تعترض بأدب","items":[
+{"p":"I see your point","ar":"فاهم وجهة نظرك","cue":"You understand their argument, even if you do not fully accept it.","s":"I see your point, | but the filter still has to be replaced.","n":"Often followed by 'but'. It softens the disagreement."},
+{"p":"I totally agree with you","ar":"متفق معاك تماما","cue":"You share exactly the same opinion as your colleague.","s":"I totally agree with you, | we need a spare motor on site.","n":"Not 'I am agree'. Agree is a verb."},
+{"p":"I'm not so sure about that","ar":"مش متأكد أوي من الكلام ده","cue":"You doubt what someone said, and you want to be polite.","s":"I'm not so sure about that, | because the trend started before the cleaning.","n":"Much softer than 'You are wrong'."},
+{"p":"I agree up to a point","ar":"متفق معاك لحد معين","cue":"You accept part of the idea, but not all of it.","s":"I agree up to a point, | but training alone won't solve it."},
+{"p":"I see it differently","ar":"أنا شايفها بشكل مختلف","cue":"Your opinion is not the same, and you say so calmly.","s":"Maybe I see it differently | because I work with the technicians every day."},
+{"p":"what if we tried","ar":"طب إيه رأيك لو جربنا","cue":"You want to suggest a new option gently, as a question.","s":"What if we tried a smaller batch first | and checked the results?","n":"Use the past form: 'tried', not 'try', for a softer suggestion."},
+{"p":"that makes sense to me","ar":"كلام منطقي بالنسبة لي","cue":"You find the idea logical and you accept it.","s":"You want to clean the tank before the audit? | That makes sense to me."},
+{"p":"my main concern is","ar":"أكتر حاجة قلقاني هي","cue":"You want to name the biggest thing that worries you.","s":"The plan looks good, | but my main concern is the cleaning time."},
+{"p":"you have a point there","ar":"عندك حق في النقطة دي","cue":"Your colleague says something true, and you admit it.","s":"You have a point there. | We never tested it at full speed."},
+{"p":"I'd rather wait","ar":"أفضل نستنى","cue":"You prefer not to act now.","s":"I'd rather wait for the lab results | before we restart the line.","n":"After 'would rather', use the plain verb, without 'to'."},
+{"p":"with all due respect","ar":"مع كامل احترامي","cue":"You are about to disagree strongly with someone senior.","s":"With all due respect, | I don't think this deadline is realistic.","n":"It is strong. Use it rarely, or it sounds rude."},
+{"p":"let's look at the other side","ar":"نبص للموضوع من الناحية التانية","cue":"The team sees only the benefits, and you want some balance.","s":"The new machine is faster, | but let's look at the other side."},
+{"p":"I can live with that","ar":"ماشي، أقدر أقبل بده","cue":"It is not perfect, but you accept the compromise.","s":"Two extra days is not ideal, | but I can live with that."},
+{"p":"a better option would be","ar":"الاختيار الأحسن هيكون","cue":"You suggest an alternative that you think is stronger.","s":"A better option would be | to repair the pump and order a new one."},
+{"p":"I stand corrected","ar":"معاك حق، أنا كنت غلطان","cue":"Someone proves that you made a mistake, and you accept it.","s":"I stand corrected, | the calibration was done last month.","n":"Professional way to admit a mistake quickly."},
+{"p":"it's not worth the risk","ar":"الموضوع مش مستاهل المخاطرة","cue":"The benefit is small, and the danger is too big.","s":"We could skip the test, | but it's not worth the risk.","n":"Not 'it doesn't worth'. Worth is not a verb."},
+{"p":"we're saying the same thing","ar":"إحنا بنقول نفس الكلام","cue":"You are arguing, but your ideas are actually identical.","s":"I think we're saying the same thing | in two different ways."},
+{"p":"I'll go along with that","ar":"همشي معاكم في القرار ده","cue":"You accept the group's decision, even with small doubts.","s":"If quality is happy with the plan, | I'll go along with that."},
+{"p":"can we meet halfway","ar":"ممكن نوصل لحل وسط","cue":"Both sides want different things, and you propose a compromise.","s":"You need five days and I have two. | Can we meet halfway?"},
+{"p":"let's agree to disagree","ar":"كل واحد يفضل على رأيه","cue":"Nobody will change their mind, so you end the argument peacefully.","s":"We've discussed this three times, | so let's agree to disagree for today.","n":"Use it for small matters, not for safety or quality decisions."}
+]}

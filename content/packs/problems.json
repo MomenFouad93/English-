@@ -1,0 +1,22 @@
+{"id":"problems","title":"Breakdowns and root cause","ar":"الأعطال وسببها","items":[
+{"p":"the machine keeps stopping","ar":"المكنة كل شوية تقف","cue":"The equipment runs, then halts, again and again.","s":"The machine keeps stopping | every time we increase the speed.","n":"Keep plus the ing form means it repeats: keeps stopping, keeps failing."},
+{"p":"find the root cause","ar":"نوصل للسبب الأساسي","cue":"You want the real reason, not only the symptom.","s":"We need to find the root cause | before we change any more parts."},
+{"p":"it comes and goes","ar":"بيظهر ويختفي","cue":"The fault is intermittent, so you cannot see it all the time.","s":"The alarm is hard to trace | because it comes and goes.","n":"Easy way to say 'intermittent'."},
+{"p":"it's just a temporary fix","ar":"ده حل مؤقت بس","cue":"The repair works today, but it will not last.","s":"We tightened the old belt, | but it's just a temporary fix."},
+{"p":"we need a permanent solution","ar":"محتاجين حل نهائي","cue":"You are tired of repairing the same fault every month.","s":"This is the third leak this month, | so we need a permanent solution."},
+{"p":"it broke down last night","ar":"عطلت امبارح بالليل","cue":"The equipment failed during the previous evening shift.","s":"The main compressor is out of service. | It broke down last night.","n":"The verb is two words: break down. The noun is one: a breakdown."},
+{"p":"we ruled out the sensor","ar":"استبعدنا إن السنسور هو السبب","cue":"You tested the detector, and it is not the cause.","s":"We ruled out the sensor, | so now we're checking the wiring.","n":"Rule out means remove from the list of possible causes."},
+{"p":"we're out of spare parts","ar":"قطع الغيار خلصت من عندنا","cue":"The warehouse has no replacement components left.","s":"We're out of spare parts for this pump, | so we ordered two today.","n":"Not 'spare parts are finished'."},
+{"p":"it's making a strange noise","ar":"بيطلع صوت غريب","cue":"You hear an unusual sound from the gearbox.","s":"Please check the gearbox on line two. | It's making a strange noise."},
+{"p":"when did it start happening","ar":"بدأ يحصل من إمتى","cue":"You ask about the first time the fault appeared.","s":"I see the tablets are breaking. | When did it start happening?"},
+{"p":"what changed since yesterday","ar":"إيه اللي اتغير من امبارح","cue":"It was fine one day ago, so you look for a difference.","s":"The line was perfect on the last shift. | What changed since yesterday?"},
+{"p":"we couldn't reproduce the fault","ar":"ما عرفناش نخلي العطل يحصل تاني","cue":"You tested many times, but the problem did not appear again.","s":"We ran the machine for two hours, | but we couldn't reproduce the fault."},
+{"p":"it tripped the breaker","ar":"فصل القاطع","cue":"An overload made the electrical protection switch off.","s":"The motor was overloaded, | and it tripped the breaker twice.","n":"Say 'tripped', not 'the breaker fell'."},
+{"p":"it's due to normal wear","ar":"ده بسبب التآكل الطبيعي","cue":"The part got old from regular use, not from a mistake.","s":"The seal is damaged, | but it's due to normal wear."},
+{"p":"keep an eye on it","ar":"خلي عينك عليه","cue":"You ask the next shift to watch the equipment carefully.","s":"The temperature is a little high tonight, | so please keep an eye on it."},
+{"p":"hand over to the next shift","ar":"نسلم للوردية اللي بعدنا","cue":"Your work ends now, and another team will continue.","s":"Write down the open issues | before you hand over to the next shift.","n":"Verb: hand over. Noun: a handover."},
+{"p":"it's back to normal","ar":"رجع طبيعي","cue":"The problem is gone, and everything works as before.","s":"We cleaned the filter this morning, | and now it's back to normal."},
+{"p":"we need to shut it down","ar":"لازم نوقفها","cue":"Running the equipment is unsafe, so it must stop now.","s":"The guard is broken, | so we need to shut it down right away."},
+{"p":"stop it from happening again","ar":"نمنع إنه يتكرر","cue":"You want an action that prevents the same failure.","s":"We added a monthly check | to stop it from happening again.","n":"Stop it from plus the ing form. Not 'stop it to happen'."},
+{"p":"it wasn't an operator error","ar":"ما كانش غلط من المشغل","cue":"You explain that the person running the machine did nothing wrong.","s":"The investigation shows it wasn't an operator error. | The valve was stuck closed."}
+]}

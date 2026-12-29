@@ -1,0 +1,22 @@
+{"id":"updates","title":"Give an update","ar":"تقول آخر التطورات","items":[
+{"p":"we're on track","ar":"إحنا ماشيين حسب الخطة","cue":"The project is going exactly as planned.","s":"We're on track | to finish the installation by the end of March."},
+{"p":"we're running behind schedule","ar":"إحنا متأخرين عن الجدول","cue":"The work is late compared to the plan.","s":"We're running behind schedule | because the panel arrived two weeks late.","n":"Not 'late from the schedule'. Say 'behind schedule', without 'the'."},
+{"p":"we're ahead of schedule","ar":"إحنا سابقين الجدول","cue":"The work is moving faster than the plan.","s":"The good news is that we're ahead of schedule | on the electrical work."},
+{"p":"we're still waiting for","ar":"لسه مستنيين","cue":"Something has not arrived yet, and you cannot continue.","s":"We're still waiting for the final approval | from the quality team.","n":"Wait for something. Not 'waiting the approval'."},
+{"p":"the next step is","ar":"الخطوة اللي بعد كده هي","cue":"You explain what will happen after this stage.","s":"The next step is to run three trial batches | with the new settings."},
+{"p":"I'll keep you posted","ar":"هبلغك بأي جديد","cue":"You promise to share any news as it happens.","s":"The supplier will call us this afternoon, | and I'll keep you posted.","n":"Friendly and common. 'I'll keep you updated' also works."},
+{"p":"it's almost done","ar":"قرب يخلص","cue":"The job is very close to complete.","s":"The risk assessment is with me now, | and it's almost done."},
+{"p":"we've made good progress","ar":"عملنا شغل كويس وتقدمنا","cue":"A lot of work was completed since the last review.","s":"We've made good progress this week | on closing the open deviations.","n":"Make progress, not 'do progress'. Never 'a progress'."},
+{"p":"we need your support on this","ar":"محتاجين دعمك في الموضوع ده","cue":"You ask a manager to help the team with an issue.","s":"The budget is still not approved, | so we need your support on this."},
+{"p":"it's taking longer than expected","ar":"واخد وقت أكتر من المتوقع","cue":"The task needs extra hours that you did not plan.","s":"The software update is not finished. | It's taking longer than expected."},
+{"p":"we hit a snag","ar":"قابلتنا مشكلة صغيرة","cue":"A small, unexpected problem slowed the work.","s":"We hit a snag with the PLC backup, | but we'll fix it tomorrow.","n":"A snag is small. For something big, say 'a serious problem'."},
+{"p":"where do we stand on this","ar":"وصلنا لفين في الموضوع ده","cue":"You ask for the current status of a topic.","s":"The audit is in two weeks. | Where do we stand on this?","n":"Not 'where did we reach', which is translated Arabic."},
+{"p":"as of this morning","ar":"لحد النهارده الصبح","cue":"You give information that was correct a few hours ago.","s":"As of this morning, | both packaging lines are running normally."},
+{"p":"it's up and running","ar":"اشتغل وماشي كويس","cue":"The system was stopped or new, and now it works.","s":"We replaced the sensor last night, | and now it's up and running."},
+{"p":"it's on hold for now","ar":"واقف مؤقتا دلوقتي","cue":"The work has stopped temporarily, and you are waiting.","s":"We finished the design for the warehouse, | but it's on hold for now."},
+{"p":"we're waiting on the supplier","ar":"الموضوع واقف على المورد","cue":"The delay is because an outside company has not delivered.","s":"Our part is finished, | and now we're waiting on the supplier.","n":"'Waiting on' often means they are the reason for the delay."},
+{"p":"we can still make the deadline","ar":"لسه نقدر نلحق المعاد","cue":"Time is short, but finishing by the due date is possible.","s":"If the parts arrive by Monday, | we can still make the deadline.","n":"Make or meet a deadline, not 'reach the deadline'."},
+{"p":"we need to catch up","ar":"محتاجين نعوض التأخير","cue":"You are late, so the team must work faster.","s":"We lost two days during the shutdown, | so we need to catch up."},
+{"p":"nothing major to report","ar":"مفيش حاجة مهمة تتقال","cue":"It is your turn to speak, but everything is normal.","s":"From the utilities side, | there's nothing major to report this week."},
+{"p":"it's been signed off","ar":"اتوافق عليه رسمي","cue":"The document has its official final approval.","s":"You can use the new procedure now, | because it's been signed off.","n":"To sign off means to approve formally."}
+]}

@@ -1,0 +1,22 @@
+{"id":"leading","title":"Lead your team","ar":"قيادة الفريق","items":[
+{"p":"can you take the lead on this","ar":"ممكن تمسك الموضوع ده","cue":"Give a technician full ownership of a job.","s":"You know this machine best; | can you take the lead on this?"},
+{"p":"you did a great job","ar":"عملت شغل ممتاز","cue":"Praise a technician after a fast repair.","s":"You did a great job | on the gearbox last night.","n":"Not 'you made a great job'."},
+{"p":"what do you need from me","ar":"محتاج مني إيه","cue":"Offer your support to someone on your team, as a question.","s":"What do you need from me | to finish this before the weekend?"},
+{"p":"can I give you some feedback","ar":"ممكن أقولك ملاحظة على شغلك","cue":"Politely ask permission before commenting on his work.","s":"Can I give you some feedback | on how you handled the handover?","n":"Not 'a feedback' or 'feedbacks'."},
+{"p":"you've got a lot on your plate","ar":"عندك شغل كتير","cue":"Show someone you know how busy he is.","s":"I know you've got a lot on your plate, | so let's set priorities."},
+{"p":"I trust your judgment","ar":"أنا واثق في قرارك","cue":"Tell him to decide, because you believe in his choice.","s":"Change the bearing if you think it's worn; | I trust your judgment.","n":"Not 'I trust in your judgment' in everyday speech."},
+{"p":"what would you do differently","ar":"لو رجع بيك الوقت هتغير إيه","cue":"Coach someone after a mistake. Ask him to reflect.","s":"If it happened again tomorrow, | what would you do differently?"},
+{"p":"how are you holding up","ar":"عامل إيه مع الضغط ده","cue":"A technician had a hard week. Ask about him kindly.","s":"You've had three night shifts in a row; | how are you holding up?","n":"Use it when someone is under pressure, not as hello."},
+{"p":"flag it early","ar":"بلغ بدري","cue":"Tell the team to warn you about problems before they grow.","s":"If you see a delay coming, | flag it early | and we'll find help."},
+{"p":"share the workload","ar":"نوزع الشغل","cue":"One person does everything. You want tasks divided fairly.","s":"We need to share the workload | better between the two shifts.","n":"Workload is one amount: 'a heavy workload', not 'many workloads'."},
+{"p":"don't hesitate to ask","ar":"ما تترددش تسأل","cue":"Tell a new team member that questions are always welcome.","s":"If the drawing isn't clear, | don't hesitate to ask me or the supervisor.","n":"Hesitate to ask, not 'hesitate in asking'."},
+{"p":"I've got your back","ar":"أنا في ضهرك","cue":"Promise your support if others blame your technician.","s":"If production complains about the stop, | I've got your back."},
+{"p":"let's talk about what happened","ar":"تعال نتكلم في اللي حصل","cue":"Open a calm, difficult conversation after an incident.","s":"Sit down for a minute; | let's talk about what happened | on night shift.","n":"Not 'discuss about'. Talk about, or just discuss."},
+{"p":"this can't keep happening","ar":"مينفعش ده يفضل يتكرر","cue":"The same mistake comes again and again. Be firm.","s":"That's the third late report, | and this can't keep happening."},
+{"p":"learn from it and move on","ar":"نتعلم منها ونكمل","cue":"After an error, encourage the team without blame.","s":"Everyone makes mistakes; | we learn from it and move on."},
+{"p":"give credit to the team","ar":"أنسب الفضل للفريق","cue":"Management praises you. Pass the praise to your people.","s":"I want to give credit to the team | for finishing two days early."},
+{"p":"you really stepped up","ar":"كنت قد المسؤولية بجد","cue":"Recognize someone who took extra responsibility in a crisis.","s":"You really stepped up | when the boiler failed on Sunday."},
+{"p":"show him the ropes","ar":"علمه أصول الشغل","cue":"A new technician joined. Ask a senior to teach him the basics.","s":"He starts on Sunday, | so please show him the ropes this week."},
+{"p":"you're ready for the next step","ar":"انت جاهز للخطوة الجاية","cue":"Tell a strong technician he can take a bigger role.","s":"You've mastered the basics, | and I think you're ready for the next step."},
+{"p":"go the extra mile","ar":"يعمل أكتر من المطلوب","cue":"Some people do more than their job requires.","s":"I notice when people go the extra mile, | and I appreciate it."}
+]}

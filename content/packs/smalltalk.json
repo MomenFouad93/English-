@@ -1,0 +1,22 @@
+{"id":"smalltalk","title":"Small talk and travel","ar":"دردشة وسفر","items":[
+{"p":"how was your weekend","ar":"عملت إيه في الإجازة","cue":"You ask a colleague about his Saturday and Sunday.","s":"Good morning, how was your weekend? | Did you do anything nice?","n":"Say 'how was', not 'how is', when it is finished."},
+{"p":"nice to finally meet you","ar":"أخيرا اتقابلنا، فرصة سعيدة","cue":"You know him from calls, now you see him in person.","s":"We've talked online so many times, | it's nice to finally meet you.","n":"Only for the first time. After that, 'good to see you'."},
+{"p":"how's the weather over there","ar":"الجو عندكم عامل إيه","cue":"You are waiting on a call with France. Ask about rain or sun.","s":"While we wait for the others, | how's the weather over there?"},
+{"p":"I can't complain","ar":"الحمد لله ماشي الحال","cue":"Someone asks how you are, and things are fine.","s":"Work is busy as always, | but I can't complain.","n":"It is positive. It means things are good."},
+{"p":"any plans for the weekend","ar":"ناوي على إيه في الإجازة","cue":"It's the last working day and you chat about tomorrow.","s":"So, any plans for the weekend, | or are you just resting?"},
+{"p":"where are you based","ar":"مكان شغلك فين","cue":"You ask which city a foreign colleague works in.","s":"I know you travel a lot, | but where are you based?","n":"More natural at work than 'where do you live'."},
+{"p":"how was your flight","ar":"الرحلة كانت عاملة إيه","cue":"Your visitor has just arrived from the airport.","s":"Welcome to Cairo, | how was your flight this morning?","n":"'Flight' is the plane. 'Trip' is the whole journey."},
+{"p":"thanks for having us","ar":"شكرا على استضافتكم","cue":"Your site visit is over and you show gratitude to the host.","s":"Thanks for having us, | the tour of the plant was really useful.","n":"If you are alone, say 'thanks for having me'."},
+{"p":"could you show me around","ar":"ممكن تفرجني على المكان","cue":"You are visiting a plant and want a tour.","s":"If you have time after lunch, | could you show me around the plant?"},
+{"p":"I'd like to check in","ar":"عايز أستلم الأوضة","cue":"You have just arrived at the hotel reception.","s":"Good evening, I'd like to check in, | I have a reservation for three nights."},
+{"p":"is breakfast included","ar":"الفطار داخل في السعر","cue":"You ask the hotel if the morning meal costs extra.","s":"One quick question about my booking, | is breakfast included in the rate?"},
+{"p":"what do you recommend","ar":"تنصحني بإيه","cue":"You can't choose from the menu, so you ask the waiter.","s":"Everything on the menu looks good, | so what do you recommend?","n":"Not 'what do you recommend me'."},
+{"p":"does this have any pork in it","ar":"الأكل ده فيه لحم خنزير","cue":"You check if the food is halal before ordering.","s":"Excuse me, does this have any pork in it, | or is it only beef?"},
+{"p":"I'm fasting today","ar":"أنا صايم النهارده","cue":"It's Ramadan and a colleague offers you lunch.","s":"Thanks for the offer, but I'm fasting today, | so please go ahead."},
+{"p":"is this seat taken","ar":"الكرسي ده فاضي","cue":"You see an empty chair beside someone in the cafeteria.","s":"Excuse me, is this seat taken, | or can I join you?","n":"If the answer is 'no', you can sit down."},
+{"p":"let me get the bill","ar":"خليني أنا أحاسب","cue":"You want to pay for everyone's lunch.","s":"You paid last time, | so please let me get the bill.","n":"In American English, say 'let me get the check'."},
+{"p":"how long have you been here","ar":"بقالك قد إيه هنا","cue":"You ask a colleague about his years at the company.","s":"You seem to know everyone, | so how long have you been here?","n":"Not 'since when are you here'."},
+{"p":"I really appreciate your hospitality","ar":"متشكر جدا على كرم الضيافة","cue":"Your host took great care of you during the trip.","s":"I really appreciate your hospitality, | you made this visit very easy."},
+{"p":"if you're ever in Cairo","ar":"لو جيت القاهرة في يوم","cue":"You invite a foreign colleague to visit your city one day.","s":"If you're ever in Cairo, | call me and I'll show you the city."},
+{"p":"I'd better get going","ar":"لازم أمشي دلوقتي","cue":"The chat is nice, but you have to leave.","s":"It was great talking to you, | but I'd better get going."}
+]}

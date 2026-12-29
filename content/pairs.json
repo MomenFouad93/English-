@@ -1,0 +1,9 @@
+[
+{"id":"p-b","title":"P or B","tip":"P has a puff of air. Hold your hand in front of your mouth: you feel P, you do not feel B.","pairs":[["pill","bill"],["pack","back"],["pest","best"],["cap","cab"],["rope","robe"],["pay","bay"]]},
+{"id":"i-ee","title":"Short i or long ee","tip":"Short i is relaxed and quick. Long ee stretches, like a smile.","pairs":[["fill","feel"],["ship","sheep"],["live","leave"],["bin","bean"],["slip","sleep"],["hit","heat"]]},
+{"id":"e-i","title":"E or short i","tip":"Open your mouth a little more for E.","pairs":[["pen","pin"],["check","chick"],["set","sit"],["bell","bill"],["lead","lid"],["ten","tin"]]},
+{"id":"f-v","title":"F or V","tip":"Same mouth position. V buzzes in your throat, F is only air.","pairs":[["fan","van"],["safe","save"],["leaf","leave"],["ferry","very"],["off","of"],["fine","vine"]]},
+{"id":"ch-sh","title":"CH or SH","tip":"CH starts with a small stop, like T. SH just flows.","pairs":[["chip","ship"],["watch","wash"],["cheap","sheep"],["catch","cash"],["choose","shoes"],["match","mash"]]},
+{"id":"th-s","title":"TH or S","tip":"For TH, the tip of your tongue touches your top teeth.","pairs":[["think","sink"],["thick","sick"],["mouth","mouse"],["path","pass"],["worth","worse"],["thumb","some"]]},
+{"id":"o-aw","title":"Go or got","tip":"Go moves: the lips close at the end. Got is one short open sound.","pairs":[["coast","cost"],["note","not"],["hope","hop"],["own","on"],["road","rod"],["won't","want"]]}
+]
