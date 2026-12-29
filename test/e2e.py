@@ -115,7 +115,7 @@ with sync_playwright() as p:
     ok('bad backups refused',g.evaluate('localStorage.sa1')==keep)
     A('#nav [data-v=speak]'); A('[data-v=talk]'); g.evaluate('()=>{const b=document.querySelector("[data-b=go]");b.click();b.click()}'); g.wait_for_selector('#cl'); time.sleep(2.2); v=int(g.inner_text('#cl')); ok('one clock only',v in(57,58,59),v); g.evaluate('()=>{const b=document.querySelector("[data-b=stop]");b.click();b.click()}'); g.wait_for_selector('[data-b=go]'); ok('round two offered','round two' in g.inner_text('#tk'))
     A('#nav [data-v=speak]'); A('[data-v=dialogue]'); A('[data-a=allLines]'); time.sleep(.2); A('[data-a=role]'); time.sleep(.2); A('[data-a=role]'); time.sleep(.3); A('#nav [data-v=today]'); time.sleep(3); ok('sound stops on leaving',g.locator('[data-a=drive]').count()==1)
-    g.evaluate('window.__say=()=>document.querySelector(".sign .big").textContent'); A('#nav [data-v=speak]'); A('[data-v=drill]'); A('[data-b2=auto]'); time.sleep(.4)
+    g.evaluate('window.__say=()=>(document.querySelector(".sign .big")||{textContent:null}).textContent'); A('#nav [data-v=speak]'); A('[data-v=drill]'); A('[data-b2=auto]'); time.sleep(.4)
     for _ in range(8): A('[data-b=skip]'); time.sleep(.1)
     ok('hands-free skip to end','clear' in g.inner_text('#dr'))
     g.set_viewport_size({'width':320,'height':640}); A('#nav [data-v=today]'); r=g.evaluate('document.querySelector("[data-v=own]").getBoundingClientRect().right'); ok('320 px modes visible',r<=320,r); shot('today320')

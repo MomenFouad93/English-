@@ -57,7 +57,7 @@ with sync_playwright() as p:
     EV("__sa.go('item','rdk-pm-1-0')"); ok('phrase opens its text',g.locator('#rq .opt').count()==6)
     EV("()=>{__sa.S.light=0;__sa.S.read={};__sa.go('today')}")
     for _ in range(6):
-        if 'story' in g.inner_text('[data-a=light]'): break
+        if 'stor' in g.inner_text('[data-a=light]').lower(): break
         EV("()=>{__sa.S.light=(__sa.S.light||0)+1;__sa.go('today')}")
     A('[data-a=light]'); go(); EV("()=>{const D=__sa.D;D.clips=new Set(D.line.filter(s=>s.k==='clip').map(s=>s.id))}"); A('[data-a=dstop]'); time.sleep(.3); ok('light story counts',EV("!!__sa.S.read['life-1']") and 'whole story' in g.inner_text('h1'))
     EV("__sa.go('progress')"); A('[data-a=demo]'); A('nav [data-v=stories]'); ok('example has stories',g.locator('[data-v=topic]').count()==7); A('.note [data-a=demo]')
