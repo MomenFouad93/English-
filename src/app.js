@@ -130,7 +130,7 @@ const lessonPlan=(l,from=place(l))=>E.plan({mode:'course',min:0,les:l,from,gap:S
 const LIGHT=[
   ['One conversation from work',()=>{const k=S.dlg%DATA.dialogues.length;return {mode:'dialogue',dialogues:[DATA.dialogues[k]]}}],
   ['Repeat easy sentences',()=>{const l=E.shuffle(learned().filter(i=>!i.own));return {mode:'shadow',review:l,fresh:E.shuffle(pool().filter(i=>!l.includes(i)))}}],
-  ['A story to listen to',()=>{const r=nextRead()||READS[Object.keys(S.days).length%READS.length];return r?{mode:'reads',reads:[r]}:null}],
+  ['Three short stories to listen to',()=>{const n=READS.filter(r=>!S.read[r.id]),l=(n.length>2?n:READS).slice(0,3);return l.length?{mode:'reads',reads:l}:null}],
   ['One accent workout',()=>({mode:'accent',acc:accQueue().slice(0,1)})],
   ['Phrases you already know',()=>{const l=learned().filter(i=>!i.own&&(!i.crs||hasClip(i.id+'.q'))).sort((a,b)=>mem(b.id).l-mem(a.id).l).slice(0,14);return l.length<6?null:{mode:'recall',review:E.shuffle(l)}}]];
 function light(){for(let k=0;k<LIGHT.length;k++){const j=((S.light||0)+k)%LIGHT.length,o=LIGHT[j][1]();if(o)return {j,read:o.reads,name:LIGHT[j][0],plan:()=>E.plan(Object.assign({min:5,gap:S.set.gap,call:S.set.call,hi:'light',bye:'lightend'},o),clipSec)}}}

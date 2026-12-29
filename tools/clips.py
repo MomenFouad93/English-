@@ -78,7 +78,7 @@ def build():
                 if l[0] in ("N", "You"): me(f"{pk}.{i}", pk, l[1])
                 else: add(f"{pk}.{i}", pk, l[1], l[3])
             r["lines"] = [l[:3] for l in r["lines"]]
-            for j, (en, arb) in enumerate(r["keep"]): me(f"rdk-{r['id']}-{j}.p", pk, en[0].upper() + en[1:] + "."); ar(f"rdk-{r['id']}-{j}.q", pk, arb + ("" if arb[-1] in "؟!." else "."))
+            for j, (en, arb) in enumerate(r["keep"]): me(f"rdk-{r['id']}-{j}.p", pk, en[0].upper() + en[1:] + "."); ar(f"rdk-{r['id']}-{j}.q", pk, "إزاي تقول: " + arb.rstrip("؟.") + "؟" if len(arb.split()) < 5 else arb + ("" if arb[-1] in "؟!." else "."))  # two words alone come out unclear
     smp = load("voices.json")  # the same words in every voice, to compare them
     for k, v in TEACH.items():
         for i, t in enumerate(smp["teacher"]): add(f"smp.{k}{i}", "voices", t, v); data["txt"][f"smp.{k}{i}"] = t
