@@ -107,7 +107,7 @@ function lesson(P,L,shuf){
   }
   const f={big:L.free.en,sub:L.free.use.join('\n')};
   U('teach');L.free.ar.forEach((t,i)=>{P.clip(c+'.f'+i,A(t));P.rest(.3)});P.clip(c+'.fe',f);P.open(Math.round(L.free.sec*1.4),f);P.clip('tch.stop',A('تمام'));P.rest(.4);
-  U('teach');P.clip('tch.model',A('اسمع طريقة ممكن تتقال بيها'));P.rest(.3);L.free.model.forEach((t,i)=>{P.clip(c+'.m'+i,{big:t});P.rest(.3)});
+  U('teach');P.clip('tch.model',A('اسمع طريقة ممكن تتقال بيها'));P.rest(.3);L.free.model.forEach((t,i)=>{P.clip(c+'.m'+i,{big:t});P.turn(c+'.m'+i,{big:t})});
   U('teach');P.clip('tch.free2',A('قولها تاني أسرع'));P.open(L.free.sec,f);P.clip('tch.stop',A('تمام'));P.rest(.4);
   U('teach');P.units[P.units.length-1].les=L.id;L.end.forEach((t,i)=>{P.clip(c+'.e'+i,A(t));P.rest(.4)});P.rest(.4);
 }
