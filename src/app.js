@@ -13,7 +13,7 @@ const DEF={v:1,items:{},own:[],days:{},check:[],dlg:0,seen:false,
 let demo=false,S=load();
 function sound(o){const O=x=>x&&typeof x==='object'&&!Array.isArray(x),N=x=>typeof x==='number'&&isFinite(x);
   return O(o)&&o.v===1&&O(o.items)&&Object.values(o.items).every(m=>O(m)&&N(m.l)&&m.l>=0&&m.l<=7&&N(m.due))&&Array.isArray(o.own)&&o.own.every(x=>O(x)&&typeof x.p==='string'&&/^own-[a-z0-9]+$/.test(x.id))
-    &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.course==null||(O(o.course)&&O(o.course.done)&&O(o.course.exam)&&N(o.course.from)&&(o.course.at==null||(O(o.course.at)&&Object.values(o.course.at).every(x=>O(x)&&N(x.u)&&N(x.n))))))&&(o.acc==null||(O(o.acc)&&O(o.acc.done)&&O(o.acc.best)))&&(o.flu==null||(Array.isArray(o.flu)&&o.flu.every(f=>O(f)&&N(f.t)&&(f.k==='fast'?N(f.start):N(f.rate)&&N(f.longest)&&N(f.ppm)))))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
+    &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.course==null||(O(o.course)&&O(o.course.done)&&O(o.course.exam)&&N(o.course.from)&&(o.course.at==null||(O(o.course.at)&&Object.values(o.course.at).every(x=>O(x)&&N(x.u)&&N(x.n)&&(x.s==null||Array.isArray(x.s)))))))&&(o.acc==null||(O(o.acc)&&O(o.acc.done)&&O(o.acc.best)))&&(o.flu==null||(Array.isArray(o.flu)&&o.flu.every(f=>O(f)&&N(f.t)&&(f.k==='fast'?N(f.start):N(f.rate)&&N(f.longest)&&N(f.ppm)))))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
 function load(){let s;try{s=JSON.parse(localStorage.getItem('sa1')||'null')}catch(e){}if(s&&!sound(s))s=null;
   s=Object.assign(JSON.parse(JSON.stringify(DEF)),s||{});s.set=Object.assign({},DEF.set,s.set);if(!s.course){s.course={done:{},exam:{},from:1};s.set.mode='course'}if(!s.course.at)s.course.at={};if(!s.acc)s.acc={done:{},best:{}};if(!Array.isArray(s.flu))s.flu=[];if(s.set.mode==='recall')s.set.mode='mixed';return s}
 function save(){if(demo)return;try{localStorage.setItem('sa1',JSON.stringify(S))}catch(e){toast('Your progress could not be saved. Free some space on the phone.')}}
@@ -180,24 +180,30 @@ function follow(){ // runs with the screen locked too, because it hangs on timeu
     for(let u=D.line[D.i].u;u<D.line[i].u;u++){const it=D.pl.units[u].item;if(it)D.heard[it]=(D.heard[it]||0)+1}
   }
   D.i=i;const s=D.line[i];
-  if(D.pl.part&&(!prevU||prevU!==s.u)){prevU=s.u;keepPlace(D,false);save()}
+  if(D.seenU!==s.u){D.seenU=s.u;keepPlace(D,false);S.pend={ids:Object.keys(D.heard),asked:[...D.asked]};save()}
   meta(s);paint();
 }
 /* remembers the block of the lesson he reached; runs during the drive too, so closing the app loses nothing */
 function keepPlace(d,done){
-  const p=d.pl.part;if(!p||!d.line||d.i<0&&!done)return null;if(!d.base)d.base=p.from?((S.course.at[p.id]||{}).said||0):0;
+  const p=d.pl.part;if(!p||!d.line||d.i<0&&!done)return null;if(!d.base)d.base=p.from?((S.course.at[p.id]||{}).s||[]).slice():[];
   let u=p.from;const cur=done?d.line.length-1:d.i,un=d.pl.units[d.line[Math.max(0,cur)].u];
   if(done)u=p.to;else if(un.lu!=null){u=un.lu;const k=d.pl.units.filter(x=>x.lu!=null&&x.lu<=u&&x.kind==='teach').pop();u=k?k.lu:p.from}else if(d.line.slice(0,cur).some(x=>d.pl.units[x.u].lu!=null))u=p.to;
-  let said=d.base;d.said.forEach(k=>{if(d.pl.units[d.line[k].u].lu!=null)said++});
-  const r={id:p.id,u,said,n:p.n,turns:p.turns};if(!S.course.done[p.id]||u<p.n)S.course.at[p.id]={u,said,n:p.n};return r;
+  const said=new Set(d.base);d.said.forEach(k=>{const x=d.line[k];if(d.pl.units[x.u].lu!=null&&x.lt!=null)said.add(x.lt)});
+  const r={id:p.id,u,n:p.n,end:u>=p.n,ok:said.size>=p.turns*.6};
+  if(!r.end)S.course.at[p.id]={u,n:p.n,p:p.ts[u]||0,s:[...said]};
+  else{delete S.course.at[p.id];if(r.ok)S.course.done[p.id]=S.course.done[p.id]||Date.now()} // at once, in case the app is closed during the extra part
+  return r;
 }
+/* what was heard goes into the memory schedule at the end, or at the next start if the app was closed in the middle */
+function settleHeard(){const q=S.pend;delete S.pend;if(!q||!Array.isArray(q.ids))return 0;const asked=new Set(q.asked||[]);let n=0;
+  q.ids.forEach(id=>{if(!item(id))return;n++;if(!mem(id)||!mem(id).l)day().fresh++;S.items[id]=E.driveMark(mem(id),asked.has(id));if(!S.check.includes(id))S.check.push(id)});S.check=S.check.slice(-40);return n}
 function drawDrive(msg){
   drv.innerHTML=`<div class="in"><div class="top"><button data-a="dstop">${D&&D.pl.part?'Stop and save my place':'End'}</button><span id="dleft"></span></div>
   <div class="sign" id="dsign"><div><p class="state" id="dstate">${h(msg||'')}</p><p class="big" id="dbig" dir="auto"></p><p class="ar" id="dar" dir="rtl" lang="ar"></p></div></div>
   <canvas id="lane" aria-hidden="true"></canvas>
   <div class="ctl"><button data-a="dagain">${ico.again}Say again</button><button class="pp" data-a="dtoggle" id="dpp">${ico.pause}Pause</button><button data-a="dnext">${ico.next}Skip</button></div></div>`;
 }
-let lastPP=null,prevU=0;
+let lastPP=null;
 function paint(){
   if(!D||!D.P)return;const s=D.line[Math.max(0,D.i)],on=D.P.playing();
   const st=$('#dstate');if(!st)return;
@@ -226,16 +232,15 @@ function finish(done){
   if(!D)return;const d=D;if(d.P){const u=d.line[Math.max(0,d.i)];if(done&&u){const it=d.pl.units[u.u].item;if(it)d.heard[it]=(d.heard[it]||0)+1}}
   if(done&&d.P&&d.i>=0)for(let k=d.i;k<d.line.length;k++)if(d.line[k].turn)d.said.add(k);
   D=null;clearTimeout(d.raf);quiet();if(d.P)d.P.stop();closeDrive();
-  const ids=Object.keys(d.heard);ids.forEach(id=>{const f=!mem(id)||!mem(id).l;if(f)day().fresh++;S.items[id]=E.driveMark(mem(id),d.asked.has(id));if(!S.check.includes(id))S.check.push(id)});
+  const ids=Object.keys(d.heard);S.pend={ids,asked:[...d.asked]};settleHeard();
   // an accent workout counts when you spoke in at least 60 percent of its gaps
   const all={},did={};if(d.line)d.line.forEach((x,k)=>{const q=d.pl.units[x.u].part;if(q&&x.turn){all[q]=(all[q]||0)+1;if(d.said.has(k))did[q]=(did[q]||0)+1}});
   d.acc=Object.keys(all).filter(q=>q.startsWith('acc:')&&(did[q]||0)>=all[q]*.6).map(q=>q.slice(4));d.les=null;
-  const lp=keepPlace(d,done);if(lp&&lp.u>=lp.n){delete S.course.at[lp.id];if(lp.said>=lp.turns*.6)d.les=lp.id;else toast('You skipped much of this lesson, so it starts again next time.')}
-  if(d.les)S.course.done[d.les]=S.course.done[d.les]||Date.now();
+  const lp=keepPlace(d,done);if(lp&&lp.end){if(lp.ok)d.les=lp.id;else toast('You skipped much of this lesson, so it starts again next time.')}
   d.acc.forEach(a=>S.acc.done[a]=S.acc.done[a]||Date.now());
   S.check=S.check.slice(-40);if(d.pl.units.some(u=>u.kind==='talk')&&done)S.dlg++;
   save();
-  if(d.opt.back)go(...d.opt.back);else go('after',{n:ids.length,said:d.said.size,les:d.les||null,part:lp&&!d.les&&lp.u<lp.n?{id:lp.id,pc:Math.round(lp.u/lp.n*100)}:null,spk:Math.round([...d.said].reduce((a,k)=>a+d.line[k].d,0)/60)});
+  if(d.opt.back)go(...d.opt.back);else go('after',{n:ids.length,said:d.said.size,les:d.les||null,part:lp&&!lp.end?{id:lp.id,pc:Math.round(((S.course.at[lp.id]||{}).p||0)*100)}:null,spk:Math.round([...d.said].reduce((a,k)=>a+d.line[k].d,0)/60)});
 }
 
 /* ---------- microphone ---------- */
@@ -317,9 +322,9 @@ today(){
   return `<h1>${d.min>=1?`${Math.round(d.min)} minutes done today`:'Ready for the road'}</h1>
   <p class="soft">${E.streak(S.days)?`${E.streak(S.days)} ${E.streak(S.days)===1?'day':'days'} in a row.`:needsScreen()?'Start, and answer out loud.':'Start a drive, lock the phone, and answer out loud.'}</p>
   <section class="sign"><div>
-    ${u?`<p style="margin:0 0 4px">Level ${u.v.n}, ${u.les?`lesson ${u.les.no} of 5`:'exam practice'}</p><h2 class="big" style="margin:0">${h(u.les?u.les.title:u.v.title)}</h2>${ar(u.les?u.les.ar:'جمل من الليفل كله قبل الامتحان')}${u.les&&place(u.les)?`<div class="meter" style="margin:12px 0 0;background:rgba(255,255,255,.35)"><i style="background:#fff;width:${Math.round(place(u.les)/S.course.at[u.les.id].n*100)}%"></i></div>`:''}`:ac?`<p style="margin:0 0 4px">Accent</p><h2 class="big" style="margin:0">${h(ac.title)}</h2>${ar(ac.ar)}`:`<h2 class="big" style="margin:0">Drive, ${s.min} min</h2>`}
+    ${u?`<p style="margin:0 0 4px">Level ${u.v.n}, ${u.les?`lesson ${u.les.no} of 5`:'exam practice'}</p><h2 class="big" style="margin:0">${h(u.les?u.les.title:u.v.title)}</h2>${ar(u.les?u.les.ar:'جمل من الليفل كله قبل الامتحان')}${u.les&&place(u.les)?`<div class="meter" style="margin:12px 0 0;background:rgba(255,255,255,.35)"><i style="background:#fff;width:${Math.round((S.course.at[u.les.id].p||0)*100)}%"></i></div>`:''}`:ac?`<p style="margin:0 0 4px">Accent</p><h2 class="big" style="margin:0">${h(ac.title)}</h2>${ar(ac.ar)}`:`<h2 class="big" style="margin:0">Drive, ${s.min} min</h2>`}
     <ul class="legs">${legs.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join('')}</ul>
-    <div class="mt">${pick('min',[5,10,15,20,30,45].map(n=>[n,n]),st.min)}</div>
+    <div class="mt nums">${pick('min',[5,10,15,20,30,45].map(n=>[n,n]),st.min)}</div>
     <div class="mt six">${pick('mode',MODES,st.mode)}</div>
     <p class="small">${MODEINFO[st.mode]}</p>
     <button class="btn paint wide mt" data-a="drive">${ico.play}${u?(u.les?(place(u.les)?'Continue the lesson':'Start the lesson'):'Start practice'):ac?'Start the workout':'Start driving'}</button></div></section>
@@ -777,7 +782,7 @@ const act={
   go(d){go(d.v,d.x||null)},
   set(d){const v=['min','rate'].includes(d.k)?+d.v:d.v;S.set[d.k]=v;save();const y=scrollY;draw();scrollTo(0,y)},
   drive(){startDrive(curPlan||buildPlan())},seen(){S.seen=true;save();draw()},
-  light(){const l=light();S.light=l.j+1;save();startDrive(l.plan())},more(){const u=nextUp();if(!u||!u.les){go('today');return}startDrive(E.plan({mode:'course',min:5,les:u.les,from:place(u.les),gap:S.set.gap},clipSec))},over(d){delete S.course.at[d.x];save();startDrive(lessonPlan(LES[d.x],0))},
+  light(){const l=light();S.light=l.j+1;save();startDrive(l.plan())},more(){const l=arg&&arg.part&&LES[arg.part.id];if(!l){go('today');return}startDrive(E.plan({mode:'course',min:5,les:l,from:place(l),gap:S.set.gap},clipSec))},over(d){startDrive(lessonPlan(LES[d.x],0))},
   workout(d){startDrive(unitPlan(unit(d.x)),{back:['unit',d.x]})},lesson(d){startDrive(lessonPlan(LES[d.x]),{back:null})},startAt(d){if(!confirm('Continue the course from level '+d.x+'?'))return;S.course.from=+d.x;save();draw()},async delVideo(d){if(!confirm('Delete this video for good?'))return;await VDB.del(d.x);go('videos',null,false)},
   dstop(){finish(false)},dtoggle:cmd.toggle,dagain:cmd.again,dnext:cmd.next,
   role(){role()},line(d){const D0=curD(),i=+d.i;hl(i);play(`dlg-${D0.id}.${i}`).then(()=>hl(-1))},allLines(){playLines('')},allCall(){playLines('t')},
@@ -806,6 +811,7 @@ async function applyUpdate(){if(!calm())return;
   if(!calm())return;save();try{sessionStorage.setItem('sa-up',DATA.v)}catch(e){return}location.reload()}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){look();if(D&&(S.set.wake||D.live))wake(true);if(!D&&view==='today')draw()}else save()});
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if(S.pend){settleHeard();save()}
 try{history.replaceState({v:'today',a:null},'')}catch(e){}
 draw();look();
 window.__sa={get S(){return S},get D(){return D},E,cmd,go,buildPlan,setSR(v){srBad=v}};

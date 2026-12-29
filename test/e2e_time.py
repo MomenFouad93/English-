@@ -33,10 +33,14 @@ with sync_playwright() as p:
     while not EV("!!__sa.S.course.done['l1-1']") and n<7:
         n+=1; EV("__sa.go('today')"); A('[data-a=drive]'); go(); speak(1); fin(); g.wait_for_function('!__sa.D',timeout=30000); time.sleep(.3)
     ok('lesson finishes in pieces',EV("!!__sa.S.course.done['l1-1']"),EV("JSON.stringify(__sa.S.course)")); ok('place cleared',not EV("!!__sa.S.course.at['l1-1']")); EV("__sa.go('today')"); ok('moves to lesson 2','lesson 2' in g.inner_text('.sign'))
+    # app closed in the middle: heard phrases and a finished lesson survive
+    EV("()=>{__sa.S.course.done={};__sa.S.course.at={};__sa.S.items={};__sa.S.check=[];__sa.go('today')}"); A('[data-k=min][data-v="45"]'); A('[data-a=drive]'); go(); speak(1)
+    EV("()=>{const D=__sa.D,us=D.pl.units;let last=0;us.forEach(u=>{if(u.lu!=null)last=u.i});us.filter(u=>u.kind==='drill').slice(0,9).forEach(u=>D.heard[u.item]=1);D.i=-1;D.P.seek(D.line.find(s=>s.u===last+1).t0+.4)}"); time.sleep(1.2)
+    g.reload(); g.wait_for_selector('.sign'); ok('finished lesson survives closing',EV("!!__sa.S.course.done['l1-1']&&!__sa.S.course.at['l1-1']")); ok('heard phrases survive closing',EV("Object.keys(__sa.S.items).length")>=9 and EV("__sa.S.check.length")>=9); ok('and count once',not EV("'pend' in JSON.parse(localStorage.sa1)"))
     # skipping everything does not finish it
     A('[data-k=min][data-v="20"]'); A('[data-a=drive]'); go(); fin(); g.wait_for_function('!__sa.D',timeout=30000); time.sleep(.3); ok('skipping is not finishing',not EV("!!__sa.S.course.done['l1-2']"))
     # five more minutes, lesson page
-    EV("__sa.go('today')"); A('[data-k=min][data-v="5"]'); A('[data-a=drive]'); go(); speak(1); fin(); g.wait_for_function('!__sa.D',timeout=30000); time.sleep(.3); A('[data-a=more]'); go(); ok('five more minutes',EV('__sa.D.pl.part.from')>0); A('[data-a=dstop]')
+    EV("__sa.go('today')"); A('[data-k=min][data-v="5"]'); A('[data-a=drive]'); go(); speak(1); fin(); g.wait_for_function('!__sa.D',timeout=30000); time.sleep(.3); A('[data-a=more]'); go(); ok('five more minutes',EV('__sa.D.pl.part.from')>0 and EV('__sa.D.pl.part.id')=='l1-2'); A('[data-a=dstop]')
     EV("__sa.go('lesson','l1-2')"); shot('t-lesson'); ok('lesson page offers both',g.locator('[data-a=over]').count()==1 and 'left' in g.inner_text('#app')); A('[data-a=over]'); go(); ok('start again from zero',EV('__sa.D.pl.part.from')==0); A('[data-a=dstop]')
     # light days, a different kind each time
     kinds=[]

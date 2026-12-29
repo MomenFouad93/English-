@@ -41,3 +41,5 @@ console.log('engine ok');
  assert.deepEqual(seen,[...Array(seen.length).keys()]);
  for(const min of [5,10,15,20,30,45])for(const fill of ['accent','talk','shadow']){const r=E.plan({mode:'course',min,les:L,fill,acc:data.accent,dialogues:data.dialogues,review:items.slice(0,40)},d2);assert(r.dur>min*60*.6&&r.dur<min*60+130,min+' '+fill+' '+r.dur/60)}
  const f=E.plan({mode:'course',min:0,les:L},d2);assert(f.part.to===f.part.n&&f.part.left===0);console.log('time-boxed lessons ok')}
+
+{const r=E.plan({mode:'course',min:45,les:data.course[0].lessons[0],fill:'talk',dialogues:data.dialogues,review:items.slice(0,6)},id=>2.5);const t=r.units.filter(u=>u.kind==='talk').map(u=>u.label).filter((x,i,a)=>x!==a[i-1]);assert(new Set(t).size===t.length,'same conversation twice: '+t);console.log('no conversation twice',t.length)}

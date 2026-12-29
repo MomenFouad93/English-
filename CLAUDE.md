@@ -15,6 +15,13 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 - The Arabic teacher is recorded by `tools/teacher.py` with oddadmix/tiny-voca-neural-egyptian-code-switching (Apache-2.0, synthetic voice, Momen approved on 2026-12-29). The package was read before use and is pinned by `tools/teacher-voice.sha256`; its job has read access only. Lessons play with the phone locked.
 - All 40 lessons were reviewed by two instructor reviewers (2026-12-29).
 
+## Time control (2026-12-29, he asked for it: 15 min, 30 min, 5 min with no mood)
+- `lessonPart()` in `src/engine.js` cuts a lesson to 5/10/15/20/30/45 min, only at the start of a `teach` block. Place in `S.course.at[lesson]` = `{u block, n blocks, p share of time, s spoken turns}`, saved while playing (`keepPlace`).
+- A lesson is done when its last block is reached and 60% of its turns were spoken, all pieces together (`s` is a set, so repeating does not count twice). It is marked at once, not at the end of the drive.
+- `S.pend` = phrases heard in a drive that was closed; `settleHeard()` adds them at the next start.
+- Left-over time after a lesson rotates by day: accent, conversation, shadowing. "Not in the mood" = `light()`, a different kind each time.
+- Test: `python3 test/e2e_time.py`.
+
 ## Accent and speed
 - `content/accent.json`: 24 workouts for Egyptian speakers (spec `content/ACCENT-SPEC.md`, checker `tools/accent_check.py`). Rhythm and stress first, then sounds.
 - `src/voice.js` (VX) measures on the phone: speed, silences, time to start, and rhythm and tune against the model (DTW on mel bands). It does not judge single sounds; never claim it does. Calibrated 2026-12-29 on two voices saying the same sentences: same sentence loudness match 0.86, other sentence 0.48.
@@ -24,7 +31,7 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 ## Update steps
 1. Content change: edit `content/`, run `python3 tools/clips.py`, push main. GitHub Actions records only new clips and commits `audio/`.
 2. Read `audio/report.json` (speech-to-text check) for clips with low `r`.
-3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`.
+3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`; `python3 test/e2e_time.py`.
 4. `tools/publish.sh "message"` (pushes `dist/` to `gh-pages`). Installed copies compare `version.json` when opened and reload by themselves.
 
 ## Not verified on a real iPhone
