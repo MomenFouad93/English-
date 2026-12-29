@@ -282,7 +282,10 @@ function draw(){
   app.innerHTML=(demo?`<div class="note"><b>You are looking at an example.</b> It shows the app after three weeks of use. Nothing here changes your own progress.<div class="mt"><button class="btn main" data-a="demo">Leave the example</button></div></div>`:'')+V[view](arg);
   if(after[view])after[view](arg);
 }
-const after={today(){applyUpdate()}};
+/* fetch the voices of the next drive while there is internet, so the car can start without it */
+let ahead=0;function prefetch(){clearTimeout(ahead);ahead=setTimeout(async()=>{if(D||demo||!curPlan||view!=='today'||(navigator.connection&&navigator.connection.saveData))return;const pl=curPlan;
+  for(const k of new Set(pl.steps.filter(x=>x.k==='clip'&&hasClip(x.id)).map(x=>DATA.idx[x.id][0]))){if(D||pl!==curPlan)return;try{await getPack(k)}catch(e){return}}},2500)}
+const after={today(){applyUpdate();prefetch()}};
 const MODES=[['course','Course'],['mixed','Mixed'],['accent','Accent'],['shadow','Shadow'],['dialogue','Talks'],['own','Mine']];
 const MODEINFO={course:'Your teacher explains in Arabic, and you speak. Extra time goes to review.',mixed:'New phrases and old ones from memory. Longer drives end with a conversation.',accent:'One accent skill at a time: words, then sentences, slow to fast.',shadow:'Repeat whole sentences until you speak together with the voice.',dialogue:'Meetings and calls. First you repeat, then you answer.',own:'Your own words. Uses the phone voice, so the screen stays on.'};
 let curPlan=null;
