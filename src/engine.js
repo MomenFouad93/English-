@@ -1,0 +1,167 @@
+/* Pure logic: memory schedule, session planner, audio stitching, speech comparison. No DOM here. */
+const E=(()=>{
+const DAY=864e5, FRAME=144, FSEC=.024, BPS=6000;
+const INT=[0,1,3,7,16,35,80,180]; // days until the next review, by memory level
+const dayKey=(t=Date.now())=>{const d=new Date(t);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const dayStart=(t=Date.now())=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
+const addDays=(t,n)=>{const d=new Date(dayStart(t));d.setDate(d.getDate()+n);return d.getTime()};
+
+/* grade: 0 again, 1 hard, 2 good, 3 easy */
+function grade(m,g,now=Date.now()){
+  m=Object.assign({l:0,due:0,n:0,a:0},m);m.n++;m.last=now;
+  if(g===0){m.a++;m.l=Math.max(1,m.l-2);m.due=addDays(now,0)}
+  else if(g===1){m.l=Math.max(1,m.l);m.due=addDays(now,Math.max(1,Math.round(INT[m.l]/2)))}
+  else{m.l=Math.min(7,Math.max(m.l,0)+(g===3?2:1));m.due=addDays(now,INT[m.l])}
+  return m;
+}
+/* a drive has no screen check: hearing it is weak evidence, "say it again" is evidence that it is hard */
+function driveMark(m,asked,now=Date.now()){
+  m=Object.assign({l:0,due:0,n:0,a:0},m);m.last=now;
+  if(asked){m.a++;m.l=Math.max(1,m.l-1)}else m.l=Math.max(1,m.l);
+  m.due=addDays(now,1);return m;
+}
+const isDue=(m,now=Date.now())=>!!m&&m.l>0&&m.due<=dayStart(now);
+
+const NEWCAP=min=>min<=10?4:min<=20?8:min<=30?11:15;
+const GAPS={short:.95,normal:1.35,long:1.9};
+
+/* Session planner. dur(clipId)->seconds. Returns {steps,units}. */
+function planner(dur,o){
+  const steps=[],G=GAPS[o.gap]||1.35;let t=0,u=-1,cell=0;
+  const units=[];
+  const push=s=>{s.u=u;s.cell=cell;s.t0=t;t+=s.d;s.t1=t;steps.push(s)};
+  const P={
+    get t(){return t},steps,units,
+    unit(kind,item,label){u++;cell++;units.push({kind,item,label,t0:t,i:u})},
+    clip(id,show){push({k:'clip',id,d:dur(id),show})},
+    rest(d){push({k:'gap',d})},
+    turn(id,show,extra=0){push({k:'gap',turn:true,d:Math.max(1.2,dur(id)*G+.5+extra),say:id,show});cell++},
+  };
+  return P;
+}
+function intro(P,it){
+  const i=it.id,p={big:it.p,ar:it.ar},q={big:it.cue,cue:1},s={big:it.s,ar:it.ar};
+  P.unit('new',i,'New phrase');
+  P.clip('coach.new',p);P.rest(.25);P.clip(i+'.p',p);P.turn(i+'.p',p);
+  P.clip(i+'.w',p);P.turn(i+'.w',p);
+  P.clip('coach.means',q);P.rest(.2);P.clip(i+'.q',q);P.rest(.7);
+  P.clip('coach.sentence',s);P.rest(.2);P.clip(i+'.s',s);P.rest(.6);
+  if(it.c.length>1)it.c.forEach((c,k)=>{const x={big:c};P.clip(i+'.c'+k,x);P.turn(i+'.c'+k,x)});
+  P.clip('coach.whole',s);P.rest(.2);P.clip(i+'.s',s);P.turn(i+'.s',s);P.rest(.5);
+}
+function recall(P,it,stage){
+  const i=it.id,p={big:it.p,ar:it.ar},q={big:it.cue,cue:1},s={big:it.s,ar:it.ar};
+  P.unit('recall',i,'From memory');
+  P.clip(i+'.q',q);P.rest(.2);if(stage<1)P.clip('coach.recall',q);
+  P.turn(i+'.p',q,stage<1?1.8:1.3);
+  P.clip(i+'.p',p);P.turn(i+'.p',p);
+  if(stage%2===1){P.clip(i+'.s',s);P.turn(i+'.s',s)}
+  P.rest(.5);
+}
+function shadow(P,it){
+  const i=it.id,s={big:it.s,ar:it.ar};
+  P.unit('shadow',i,'Shadowing');
+  P.clip(i+'.s',s);P.turn(i+'.s',s);
+  if(it.c.length>1)it.c.forEach((c,k)=>{const x={big:c};P.clip(i+'.c'+k,x);P.turn(i+'.c'+k,x)});
+  P.clip(i+'.s',s);P.turn(i+'.s',s);
+  P.clip(i+'.s',{big:it.s,ar:it.ar,with:1});P.rest(.8);
+}
+function dialogue(P,d,call){
+  const id=n=>'dlg-'+d.id+'.'+n,L=n=>({big:d.lines[n][1],who:d.lines[n][0]===d.you?'You':'Them'});
+  P.unit('talk',null,d.title);P.clip('coach.start-dialogue',{big:d.title,ar:d.ar});P.rest(.5);
+  d.lines.forEach((l,n)=>{P.clip(id(n),L(n));P.rest(.35)});P.rest(.8);
+  P.unit('talk',null,d.title);P.clip('coach.line',{big:d.title,ar:d.ar});P.rest(.3);
+  d.lines.forEach((l,n)=>{if(n)P.unit('talk',null,d.title);P.clip(id(n),L(n));P.turn(id(n),L(n))});
+  P.unit('talk',null,d.title);P.clip('coach.yourturn',{big:d.title,ar:d.ar});P.rest(.5);
+  d.lines.forEach((l,n)=>{
+    if(l[0]===d.you){P.turn(id(n),{big:n?'Answer: '+d.lines[n-1][1]:'You start',cue:1},1.2);P.clip(id(n),L(n));P.rest(.5)}
+    else{if(n)P.unit('talk',null,d.title);P.clip(id(n)+(call?'t':''),L(n));P.rest(.15)}
+  });P.rest(.8);
+}
+/* graduated recall: a new phrase comes back after about 30 s, 2 min, 5 min, 10 min */
+const STAGES=[30,120,300,600];
+function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal'},dur){
+  const P=planner(dur,{gap}),total=min*60;
+  const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'?null:'coach.start-recall';
+  if(start){P.unit('coach',null,'Start');P.clip(start,{big:'Say it out loud in every gap'});P.rest(.8)}
+  if(mode==='dialogue'){for(const d of dialogues){if(P.t>total-60&&P.t>30)break;dialogue(P,d,call)}}
+  else if(mode==='shadow'){
+    const all=review.concat(fresh);for(const it of all){if(P.t>total-20)break;shadow(P,it)}
+  }else{
+    const talk=mode==='mixed'&&min>=20&&dialogues[0]?dialogues[0]:null;
+    const end=total-(talk?200:0)-8;
+    const F=fresh.slice(0,NEWCAP(min)),R=review.slice(),pend=[];let turn=0;
+    while(P.t<end){
+      pend.sort((a,b)=>a.at-b.at);
+      if(pend[0]&&pend[0].at<=P.t){const x=pend.shift();recall(P,x.it,x.st);
+        const nx=x.st+1;if(nx<STAGES.length&&!x.rev)pend.push({it:x.it,st:nx,at:P.t+STAGES[nx]});continue}
+      const canNew=F.length&&P.t<end-90;
+      if(R.length&&(!canNew||turn%3!==2)){const it=R.shift();turn++;recall(P,it,1);pend.push({it,st:2,at:P.t+240,rev:1});continue}
+      if(canNew){const it=F.shift();turn=0;intro(P,it);pend.push({it,st:0,at:P.t+STAGES[0]});continue}
+      if(pend[0]){pend[0].at=0;continue}
+      break;
+    }
+    // a long drive with few phrases: shadow today's sentences, then more conversations
+    const used=[...new Set(P.units.map(u=>u.item).filter(Boolean))],all=fresh.concat(review);let dl=0;
+    if(used.length>2)for(const id of used){if(P.t>=end-20)break;shadow(P,all.find(i=>i.id===id))}
+    if(talk){dialogue(P,talk,call);dl=1}
+    while(used.length>2&&dialogues[dl]&&P.t<total-100)dialogue(P,dialogues[dl++],call);
+  }
+  if(P.steps.length>2){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
+  return {steps:P.steps,units:P.units,dur:P.t};
+}
+/* Join MP3 frames byte by byte. get(id)->Uint8Array. Works because every clip is CBR with no bit reservoir. */
+function stitch(steps,get,silence,rate=1){
+  let n=0;const parts=[],line=[];
+  for(const s of steps){
+    if(s.k==='clip'){const b=get(s.id);parts.push(b);line.push(Object.assign({},s,{t0:n/BPS,t1:(n+b.length)/BPS}));n+=b.length}
+    else{const f=Math.max(1,Math.round(s.d*rate/FSEC)),b=new Uint8Array(f*FRAME);for(let i=0;i<f;i++)b.set(silence,i*FRAME);
+      parts.push(b);line.push(Object.assign({},s,{t0:n/BPS,t1:(n+b.length)/BPS}));n+=b.length}
+  }
+  return {parts,line,dur:n/BPS};
+}
+function at(line,t){let a=0,b=line.length-1;while(a<b){const m=(a+b)>>1;if(line[m].t1<=t)a=m+1;else b=m}return a}
+/* "Again": start of the current say-cell, or the one before when pressed right at its start */
+function againTo(line,t){
+  const i=at(line,t);let c=line[i].cell,k=i;while(k>0&&line[k-1].cell===c)k--;
+  if(t-line[k].t0<1.2&&k>0){c=line[k-1].cell;k--;while(k>0&&line[k-1].cell===c)k--}
+  return line[k].t0+.01;
+}
+function nextTo(line,t){const i=at(line,t),u=line[i].u;let k=i;while(k<line.length-1&&line[k].u===u)k++;return line[k].u===u?line[line.length-1].t1-.05:line[k].t0+.01}
+
+/* ---------- speech comparison ---------- */
+const ONES='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' ');
+const TENS=',,twenty,thirty,forty,fifty,sixty,seventy,eighty,ninety'.split(',');
+const num=n=>n<20?ONES[n]:n<100?TENS[n/10|0]+(n%10?' '+ONES[n%10]:''):n<1000?ONES[n/100|0]+' hundred'+(n%100?' '+num(n%100):''):String(n);
+const CON={"won't":'will not',"can't":'can not','cannot':'can not',"let's":'let us','gonna':'going to','wanna':'want to','ok':'okay',"shan't":'shall not','grey':'gray'};
+function words(t){
+  t=String(t).toLowerCase().replace(/[\u2018\u2019]/g,"'").replace(/(\d)%/g,'$1 percent').replace(/\b\d{1,3}\b/g,x=>num(+x)).replace(/[-/]/g,' ').replace(/[^a-z0-9' ]+/g,' ');
+  const out=[];
+  t.split(/\s+/).filter(Boolean).forEach(w=>{
+    w=w.replace(/^'+|'+$/g,'');if(!w)return;
+    if(CON[w])return out.push(...CON[w].split(' '));
+    const m=w.match(/^(.+)(n't|'re|'ll|'ve|'m|'d|'s)$/);
+    if(m)return out.push(m[1],{"n't":'not',"'re":'are',"'ll":'will',"'ve":'have',"'m":'am',"'d":'would',"'s":'is'}[m[2]]);
+    out.push(w);
+  });
+  const j=[];for(let i=0;i<out.length;i++){if(out[i].length===1&&!/[ai]/.test(out[i])||(out[i].length===1&&out[i+1]&&out[i+1].length===1)){let s=out[i];while(out[i+1]&&out[i+1].length===1){s+=out[++i]}j.push(s)}else j.push(out[i])}
+  return j;
+}
+function ed(a,b){const m=a.length,n=b.length;let p=[...Array(n+1).keys()];for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[n]}
+const HOM=[['their','there'],['its','it'],['two','to','too'],['for','four'],['by','buy','bye'],['right','write'],['weight','wait'],['here','hear'],['one','won'],['we','wee'],['meet','meat'],['would','had'],['is','has','us']];
+const same=(a,b)=>a===b||(a.length>4&&b.length>3&&ed(a,b)<=1)||HOM.some(h=>h.includes(a)&&h.includes(b));
+function compare(target,heard){
+  const shown=String(target).split(/\s+/).filter(Boolean),T=[],own=[];
+  shown.forEach((w,i)=>words(w).forEach(x=>{T.push(x);own.push(i)}));
+  const H=words(heard),m=T.length,n=H.length,L=Array.from({length:m+1},()=>new Uint16Array(n+1));
+  for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)L[i][j]=same(T[i],H[j])?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const hit=new Array(m).fill(false);let i=0,j=0;
+  while(i<m&&j<n){if(same(T[i],H[j])&&L[i][j]===L[i+1][j+1]+1){hit[i]=true;i++;j++}else if(L[i+1][j]>=L[i][j+1])i++;else j++}
+  const ok=shown.map((w,k)=>{const x=own.map((o,q)=>o===k?hit[q]:null).filter(v=>v!==null);return !x.length||x.filter(Boolean).length*2>=x.length});
+  return {score:m?hit.filter(Boolean).length/m:0,words:shown.map((w,k)=>({w,ok:ok[k]}))};
+}
+function streak(days,now=Date.now()){let n=0,t=dayStart(now);const on=k=>days[k]&&(days[k].min>=1||days[k].rev>0||days[k].say>0);if(!on(dayKey(t)))t=addDays(t,-1);while(on(dayKey(t))){n++;t=addDays(t,-1)}return n}
+const shuffle=(a,r=Math.random)=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=r()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+return {DAY,FRAME,FSEC,BPS,INT,dayKey,dayStart,addDays,grade,driveMark,isDue,NEWCAP,plan,stitch,at,againTo,nextTo,words,compare,streak,shuffle};
+})();
+if(typeof module!=='undefined')module.exports=E;
