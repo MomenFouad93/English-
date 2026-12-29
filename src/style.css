@@ -94,3 +94,7 @@ p{margin:0 0 10px}.soft{color:var(--soft)}.small{font-size:15px}
 @media(max-height:620px){.ctl button{min-height:80px}.ctl button svg{width:30px;height:30px}#lane{height:40px}}
 @media(max-height:480px) and (orientation:landscape){#drive .in{max-width:none;display:grid;grid-template-columns:1.7fr 1fr;grid-template-rows:auto minmax(0,1fr) auto;column-gap:12px}#drive .top,#lane{grid-column:1/-1}#drive .sign{grid-area:2/1}#lane{grid-row:3;height:26px;margin:6px 0 0}.ctl{grid-area:2/2;grid-template-columns:1fr;margin-top:8px}.ctl button{min-height:0;display:flex;align-items:center;justify-content:center;gap:10px}.ctl button svg{width:26px;height:26px;margin:0}#drive .big,#drive .big.long{font-size:25px}#drive .state{font-size:18px;margin:0 0 4px}#drive .ar{font-size:18px;margin-top:6px}#drive .sign>div{padding:8px 14px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.voice{display:flex;align-items:center;gap:14px;padding:12px 18px;min-height:72px}.voice .t{flex:1;min-width:0}.voice .t b{display:block}.voice .ar{display:block;text-align:left;color:var(--soft);font-size:16px}
+.voice .btn{min-width:92px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.voice .btn svg{width:18px;height:18px}.voice .btn[aria-pressed=true]{background:var(--ink);color:#fff}
+.hear{width:48px;height:48px;flex:none;border-radius:50%;border:2px solid var(--ink);background:none;color:var(--ink);display:grid;place-items:center}.hear svg{width:22px;height:22px}.hear.on{background:var(--ink);color:#fff}
