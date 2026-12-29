@@ -8,6 +8,9 @@ ORDER = ["clarify","meetings","opinions","updates","problems","planning","explai
          "suppliers","leading","phrasal","idioms","smalltalk","career"]
 
 def slug(t): return re.sub(r"[^a-z0-9]+", "-", t.lower().replace("'", "")).strip("-")
+def twice(t):
+    T = t[0].upper() + t[1:]
+    return f"{T} {T}" if t[-1] in ".?!" else f"{T} {t[:-1]}." if t[-1] == "," else f"{T}, {t}."
 def load(p, d=None):
     f = C / p
     return json.loads(f.read_text("utf-8")) if f.exists() else d
@@ -91,7 +94,7 @@ def build():
         c, pk = "acc-" + u["id"], "acc-" + u["id"]; M, F = "am_michael", "af_heart"
         for k in ("why", "how", "tip"):
             for i, t in enumerate(u[k]): ar(f"{c}.{k[0]}{i}", pk, t)
-        for i, t in enumerate(u["words"]): add(f"{c}.o{i}", pk, f"{t[0].upper() + t[1:]}, {t}.", (M, F)[i % 2], 0.9)  # twice: single words come out unclear
+        for i, t in enumerate(u["words"]): add(f"{c}.o{i}", pk, twice(t), (M, F)[i % 2], 0.9)  # twice: single words come out unclear
         for i, b in enumerate(u["build"]):
             for j, t in enumerate(b): add(f"{c}.b{i}{j}", pk, t if j == len(b) - 1 and t[-1] in ".?!" else t + ".", M)
         for i, l in enumerate(u["lines"] + [u["test"]]):
