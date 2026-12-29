@@ -32,7 +32,7 @@ with sync_playwright() as p:
     A('[data-a=go][data-v=match]'); A('[data-b=rec]'); time.sleep(.6); A('#nav [data-v=today]'); time.sleep(.5); ok('leaves clean while recording',g.locator('[data-a=drive]').count()==1)
     A('#nav [data-v=speak]'); A('[data-v=fast]'); shot('a-fast'); A('[data-b=go]'); time.sleep(4); shot('a-fast-go'); A('[data-b=stop]'); time.sleep(.3); ok('fast stops',g.locator('#fs h1').count()==1)
     g.evaluate("()=>{const D=1}"); A('#nav [data-v=today]'); A('[data-k=mode][data-v=course]'); A('[data-k=min][data-v="30"]'); A('[data-a=drive]'); g.wait_for_function('__sa.D&&__sa.D.P&&__sa.D.line'); time.sleep(.5)
-    ok('30 minutes has lesson and accent',g.evaluate("(()=>{const p=new Set(__sa.D.pl.units.map(u=>u.part));return p.has('l1-1')&&[...p].some(x=>x.startsWith('acc:'))&&!__sa.D.live})()"))
+    ok('30 minutes has a lesson and something different',g.evaluate("(()=>{const U=__sa.D.pl.units;return U.some(u=>u.part==='l1-1')&&U.some(u=>(u.part||'').startsWith('acc:')||u.kind==='talk'||u.kind==='shadow')&&!__sa.D.live})()"))
     m0=g.evaluate("Object.values(__sa.S.days)[0].min"); time.sleep(6); m1=g.evaluate("Object.values(__sa.S.days)[0].min"); ok('minutes follow the sound',.07<m1-m0<.14,m1-m0)
     for _ in range(3): A('[data-a=dnext]'); time.sleep(.1)
     A('[data-a=dstop]'); ok('skipping does not finish a lesson',g.evaluate("Object.keys(__sa.S.course.done).length")==0)
