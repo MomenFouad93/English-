@@ -6,41 +6,19 @@ import json, subprocess, pathlib, sys, re, difflib, time
 import numpy as np
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from clips import build, ROOT
+from audio_io import trim, level, mp3
 A = ROOT / "audio"; A.mkdir(exist_ok=True)
 SR = 24000
 def jl(n, d):
     f = A / n
     return json.loads(f.read_text()) if f.exists() else d
 _, clips = build()
-clips = [c for c in clips if c["voice"] != "teacher"]  # no approved Arabic voice yet: the app reads these with the phone voice
+if "--merge" not in sys.argv: clips = [c for c in clips if c["voice"] != "teacher"]  # the Arabic teacher is recorded by teacher.py
 idx, man, rep = jl("index.json", {}), jl("manifest.json", {}), jl("report.json", {})
 bins = {p.stem: p.read_bytes() for p in A.glob("*.bin")}
 old = {}
 for cid, (pk, o, l) in idx.items():
     if pk in bins and cid in man: old[cid] = (man[cid], bins[pk][o:o + l])
-
-def trim(x):
-    e = np.abs(x); win = 240
-    r = np.sqrt(np.convolve(x ** 2, np.ones(win) / win, "same"))
-    on = np.where(r > max(r.max() * 0.02, 1e-4))[0]
-    if len(on) == 0: return x
-    a, b = max(0, on[0] - 720), min(len(x), on[-1] + 1920)
-    y = x[a:b].copy(); f = 240
-    y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f)
-    return y
-def level(x):
-    act = x[np.abs(x) > 0.01]
-    if len(act) == 0: return x
-    g = 0.115 / np.sqrt((act ** 2).mean())
-    return np.tanh(x * g * 1.0) if np.abs(x * g).max() > 0.95 else x * g
-def mp3(x, fx):
-    af = ["-af", "highpass=f=380,lowpass=f=2900,acompressor=threshold=-20dB:ratio=6:attack=5:release=60,volume=3dB,alimiter=limit=0.9"] if fx == "call" else []
-    p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", *af, "-ar", str(SR), "-ac", "1",
-        "-c:a", "libmp3lame", "-b:a", "48k", "-reservoir", "0", "-write_xing", "0", "-id3v2_version", "0", "-f", "mp3", "-"],
-        input=x.astype("<f4").tobytes(), capture_output=True, check=True)
-    b = p.stdout
-    assert b[0] == 0xFF and (b[1] & 0xE0) == 0xE0 and len(b) % 144 == 0, (len(b), b[:4])
-    return b
 
 import pickle
 MERGE = "--merge" in sys.argv; SHARD = None
@@ -52,6 +30,13 @@ new, wav = {}, {}
 if MERGE:
     for f in sorted(pathlib.Path("shards").rglob("*.pkl")):
         a, b = pickle.loads(f.read_bytes()); new.update(a); rep.update(b)
+    tj = next(iter(pathlib.Path("shards").rglob("teacher.json")), None)
+    if tj:
+        t = json.loads(tj.read_text()); b = tj.with_name("teacher.bin").read_bytes(); want = {c["id"]: c["hash"] for c in clips}
+        for k, (o, l, h) in t["clips"].items():
+            assert want.get(k) == h and l % 144 == 0 and b[o] == 0xFF, k
+            new[k] = b[o:o + l]
+        rep.update(t["report"])
     miss = [c["id"] for c in todo if c["id"] not in new]; assert not miss, miss[:5]
 elif todo:
     from kokoro import KPipeline
