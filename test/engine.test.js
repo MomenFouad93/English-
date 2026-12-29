@@ -34,3 +34,10 @@ assert(E.driveMark({l:4},false,now).l===4&&E.driveMark({l:4},true,now).l===3);
 assert(E.streak({'2026-12-28':{min:5},'2026-12-27':{min:5}},now)===2);assert(E.streak({},now)===0);
 console.log('engine ok');
 {let m,t=now,ls=[];for(let i=0;i<30;i++){if(!m||E.isDue(m,t)||i<2)m=E.driveMark(m,false,t);ls.push(m.l);t=E.addDays(t,1)}assert(Math.max(...ls)===3&&ls[0]===1);const far={l:6,due:E.addDays(now,80)};assert(E.driveMark(far,false,now).due===far.due&&E.driveMark(far,true,now).l===5);console.log('drive memory ok',ls.join(''))}
+
+{const L=data.course[0].lessons[0],d2=id=>/\.[iwxfeajs]\w*$|\.q$/.test(id)?4:2.4;let from=0,k=0,said=0,seen=[];
+ while(1){const r=E.plan({mode:'course',min:5,les:L,from},d2);const p=r.part;console.log('5 min session',++k,'units',p.from+'-'+p.to,'of',p.n,(r.dur/60).toFixed(1)+' min, left',(p.left/60).toFixed(1));assert(p.from===from&&p.to>from);assert(r.dur<7.2*60,'too long');for(let i=1;i<r.steps.length;i++)assert(Math.abs(r.steps[i].t0-r.steps[i-1].t1)<1e-6);
+  for(let i=1;i<r.steps.length;i++)assert(r.steps[i].u>=r.steps[i-1].u&&r.steps[i].cell>=r.steps[i-1].cell);r.units.forEach(u=>u.lu!=null&&seen.push(u.lu));if(p.to>=p.n)break;from=p.to;assert(k<8)}
+ assert.deepEqual(seen,[...Array(seen.length).keys()]);
+ for(const min of [5,10,15,20,30,45])for(const fill of ['accent','talk','shadow']){const r=E.plan({mode:'course',min,les:L,fill,acc:data.accent,dialogues:data.dialogues,review:items.slice(0,40)},d2);assert(r.dur>min*60*.6&&r.dur<min*60+130,min+' '+fill+' '+r.dur/60)}
+ const f=E.plan({mode:'course',min:0,les:L},d2);assert(f.part.to===f.part.n&&f.part.left===0);console.log('time-boxed lessons ok')}

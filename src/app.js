@@ -13,9 +13,9 @@ const DEF={v:1,items:{},own:[],days:{},check:[],dlg:0,seen:false,
 let demo=false,S=load();
 function sound(o){const O=x=>x&&typeof x==='object'&&!Array.isArray(x),N=x=>typeof x==='number'&&isFinite(x);
   return O(o)&&o.v===1&&O(o.items)&&Object.values(o.items).every(m=>O(m)&&N(m.l)&&m.l>=0&&m.l<=7&&N(m.due))&&Array.isArray(o.own)&&o.own.every(x=>O(x)&&typeof x.p==='string'&&/^own-[a-z0-9]+$/.test(x.id))
-    &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.course==null||(O(o.course)&&O(o.course.done)&&O(o.course.exam)&&N(o.course.from)))&&(o.acc==null||(O(o.acc)&&O(o.acc.done)&&O(o.acc.best)))&&(o.flu==null||(Array.isArray(o.flu)&&o.flu.every(f=>O(f)&&N(f.t)&&(f.k==='fast'?N(f.start):N(f.rate)&&N(f.longest)&&N(f.ppm)))))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
+    &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.course==null||(O(o.course)&&O(o.course.done)&&O(o.course.exam)&&N(o.course.from)&&(o.course.at==null||(O(o.course.at)&&Object.values(o.course.at).every(x=>O(x)&&N(x.u)&&N(x.n))))))&&(o.acc==null||(O(o.acc)&&O(o.acc.done)&&O(o.acc.best)))&&(o.flu==null||(Array.isArray(o.flu)&&o.flu.every(f=>O(f)&&N(f.t)&&(f.k==='fast'?N(f.start):N(f.rate)&&N(f.longest)&&N(f.ppm)))))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
 function load(){let s;try{s=JSON.parse(localStorage.getItem('sa1')||'null')}catch(e){}if(s&&!sound(s))s=null;
-  s=Object.assign(JSON.parse(JSON.stringify(DEF)),s||{});s.set=Object.assign({},DEF.set,s.set);if(!s.course){s.course={done:{},exam:{},from:1};s.set.mode='course'}if(!s.acc)s.acc={done:{},best:{}};if(!Array.isArray(s.flu))s.flu=[];if(s.set.mode==='recall')s.set.mode='mixed';return s}
+  s=Object.assign(JSON.parse(JSON.stringify(DEF)),s||{});s.set=Object.assign({},DEF.set,s.set);if(!s.course){s.course={done:{},exam:{},from:1};s.set.mode='course'}if(!s.course.at)s.course.at={};if(!s.acc)s.acc={done:{},best:{}};if(!Array.isArray(s.flu))s.flu=[];if(s.set.mode==='recall')s.set.mode='mixed';return s}
 function save(){if(demo)return;try{localStorage.setItem('sa1',JSON.stringify(S))}catch(e){toast('Your progress could not be saved. Free some space on the phone.')}}
 const day=()=>S.days[E.dayKey()]||(S.days[E.dayKey()]={min:0,say:0,rev:0,fresh:0,spk:0});
 const bank=[],byId={};
@@ -26,6 +26,7 @@ const ACC=DATA.accent||[],unit=id=>ACC.find(u=>u.id===id);
 const accQueue=()=>{const a=ACC.filter(u=>!S.acc.done[u.id]),b=ACC.filter(u=>S.acc.done[u.id]).sort((x,y)=>(S.acc.best[x.id]||0)-(S.acc.best[y.id]||0));return a.concat(b)};
 const lvl=n=>LV.find(v=>v.n===n),lvItems=v=>v.lessons.flatMap(l=>[...Array(12)].map((_,n)=>byId['crs-'+l.id+'-d'+n]));
 const passed=n=>!!(S.course.exam[n]&&S.course.exam[n].pass),open=n=>n<=S.course.from||passed(n-1),lvDone=v=>v.lessons.filter(l=>S.course.done[l.id]).length;
+const place=l=>(S.course.at[l.id]||{}).u||0;
 /* what the teacher gives next: a lesson, or exam practice when all lessons of the level are done */
 function nextUp(){for(const v of LV){if(v.n<S.course.from)continue;if(!open(v.n))break;const l=v.lessons.find(l=>!S.course.done[l.id]);if(l)return {les:l,v};if(!passed(v.n))return {v,exam:true}}return LV.length?{v:LV[LV.length-1],exam:true,all:true}:null}
 const ownItems=()=>S.own.map(o=>Object.assign({c:[o.s||o.p],n:'',pack:'own',own:true},o,{s:o.s||o.p,cue:o.cue||o.ar||'Say your phrase.'}));
@@ -102,10 +103,17 @@ function driveItems(){
 }
 function buildPlan(){
   const st=S.set,x=driveItems(),k=S.dlg%DATA.dialogues.length,dl=DATA.dialogues.slice(k).concat(DATA.dialogues.slice(0,k));
-  return E.plan({mode:st.mode==='own'?'recall':st.mode,min:st.min,review:x.review,fresh:x.fresh,dialogues:dl,call:st.call,gap:st.gap,les:st.mode==='course'?(nextUp()||{}).les:null,acc:accQueue()},clipSec);
+  return E.plan({mode:st.mode==='own'?'recall':st.mode,min:st.min,review:x.review,fresh:x.fresh,dialogues:dl,call:st.call,gap:st.gap,les:st.mode==='course'?(nextUp()||{}).les:null,from:st.mode==='course'&&(nextUp()||{}).les?place(nextUp().les):0,fill:['accent','talk','shadow'][Object.keys(S.days).length%3],acc:accQueue()},clipSec);
 }
 const unitPlan=u=>E.plan({mode:'accent',min:0,acc:[u],gap:S.set.gap},clipSec);
-const lessonPlan=l=>E.plan({mode:'course',min:0,les:l,gap:S.set.gap},clipSec);
+const lessonPlan=(l,from=place(l))=>E.plan({mode:'course',min:0,les:l,from,gap:S.set.gap},clipSec);
+/* a day without energy: a few easy minutes, a different kind each time */
+const LIGHT=[
+  ['One conversation from work',()=>{const k=S.dlg%DATA.dialogues.length;return {mode:'dialogue',dialogues:[DATA.dialogues[k]]}}],
+  ['Repeat easy sentences',()=>{const l=E.shuffle(learned().filter(i=>!i.own));return {mode:'shadow',review:l,fresh:E.shuffle(pool().filter(i=>!l.includes(i)))}}],
+  ['One accent workout',()=>({mode:'accent',acc:accQueue().slice(0,1)})],
+  ['Phrases you already know',()=>{const l=learned().filter(i=>!i.own&&(!i.crs||hasClip(i.id+'.q'))).sort((a,b)=>mem(b.id).l-mem(a.id).l).slice(0,14);return l.length<6?null:{mode:'recall',review:E.shuffle(l)}}]];
+function light(){for(let k=0;k<LIGHT.length;k++){const j=((S.light||0)+k)%LIGHT.length,o=LIGHT[j][1]();if(o)return {j,name:LIGHT[j][0],plan:()=>E.plan(Object.assign({min:5,gap:S.set.gap,call:S.set.call,hi:'light',bye:'lightend'},o),clipSec)}}}
 function summary(pl){const c={new:new Set,recall:new Set,shadow:new Set,talk:new Set,drill:new Set};pl.units.forEach(u=>{if(c[u.kind])c[u.kind].add(u.item||u.label)});
   const nw=c.new.size,rv=[...c.recall].filter(i=>!c.new.has(i)).length;return {nw,rv,sh:c.shadow.size,tk:c.talk.size,turns:pl.steps.filter(s=>s.turn).length,min:Math.round(pl.dur/60),spk:Math.round(E.speakSec(pl.steps)/60)}}
 async function startDrive(pl,opt={}){
@@ -172,15 +180,24 @@ function follow(){ // runs with the screen locked too, because it hangs on timeu
     for(let u=D.line[D.i].u;u<D.line[i].u;u++){const it=D.pl.units[u].item;if(it)D.heard[it]=(D.heard[it]||0)+1}
   }
   D.i=i;const s=D.line[i];
+  if(D.pl.part&&(!prevU||prevU!==s.u)){prevU=s.u;keepPlace(D,false);save()}
   meta(s);paint();
 }
+/* remembers the block of the lesson he reached; runs during the drive too, so closing the app loses nothing */
+function keepPlace(d,done){
+  const p=d.pl.part;if(!p||!d.line||d.i<0&&!done)return null;if(!d.base)d.base=p.from?((S.course.at[p.id]||{}).said||0):0;
+  let u=p.from;const cur=done?d.line.length-1:d.i,un=d.pl.units[d.line[Math.max(0,cur)].u];
+  if(done)u=p.to;else if(un.lu!=null){u=un.lu;const k=d.pl.units.filter(x=>x.lu!=null&&x.lu<=u&&x.kind==='teach').pop();u=k?k.lu:p.from}else if(d.line.slice(0,cur).some(x=>d.pl.units[x.u].lu!=null))u=p.to;
+  let said=d.base;d.said.forEach(k=>{if(d.pl.units[d.line[k].u].lu!=null)said++});
+  const r={id:p.id,u,said,n:p.n,turns:p.turns};if(!S.course.done[p.id]||u<p.n)S.course.at[p.id]={u,said,n:p.n};return r;
+}
 function drawDrive(msg){
-  drv.innerHTML=`<div class="in"><div class="top"><button data-a="dstop">End</button><span id="dleft"></span></div>
+  drv.innerHTML=`<div class="in"><div class="top"><button data-a="dstop">${D&&D.pl.part?'Stop and save my place':'End'}</button><span id="dleft"></span></div>
   <div class="sign" id="dsign"><div><p class="state" id="dstate">${h(msg||'')}</p><p class="big" id="dbig" dir="auto"></p><p class="ar" id="dar" dir="rtl" lang="ar"></p></div></div>
   <canvas id="lane" aria-hidden="true"></canvas>
   <div class="ctl"><button data-a="dagain">${ico.again}Say again</button><button class="pp" data-a="dtoggle" id="dpp">${ico.pause}Pause</button><button data-a="dnext">${ico.next}Skip</button></div></div>`;
 }
-let lastPP=null;
+let lastPP=null,prevU=0;
 function paint(){
   if(!D||!D.P)return;const s=D.line[Math.max(0,D.i)],on=D.P.playing();
   const st=$('#dstate');if(!st)return;
@@ -210,15 +227,14 @@ function finish(done){
   if(done&&d.P&&d.i>=0)for(let k=d.i;k<d.line.length;k++)if(d.line[k].turn)d.said.add(k);
   D=null;clearTimeout(d.raf);quiet();if(d.P)d.P.stop();closeDrive();
   const ids=Object.keys(d.heard);ids.forEach(id=>{const f=!mem(id)||!mem(id).l;if(f)day().fresh++;S.items[id]=E.driveMark(mem(id),d.asked.has(id));if(!S.check.includes(id))S.check.push(id)});
-  // a lesson or workout counts when you spoke in at least 60 percent of its gaps
+  // an accent workout counts when you spoke in at least 60 percent of its gaps
   const all={},did={};if(d.line)d.line.forEach((x,k)=>{const q=d.pl.units[x.u].part;if(q&&x.turn){all[q]=(all[q]||0)+1;if(d.said.has(k))did[q]=(did[q]||0)+1}});
-  const parts=Object.keys(all).filter(q=>(did[q]||0)>=all[q]*.6);d.les=parts.find(q=>!q.startsWith('acc:'))||null;d.acc=parts.filter(q=>q.startsWith('acc:')).map(q=>q.slice(4));
-  if(done&&!d.les&&Object.keys(all).some(q=>!q.startsWith('acc:')))toast('You skipped much of this lesson, so it is not marked as done.');
-  if(d.les)S.course.done[d.les]=S.course.done[d.les]||Date.now();
+  d.acc=Object.keys(all).filter(q=>q.startsWith('acc:')&&(did[q]||0)>=all[q]*.6).map(q=>q.slice(4));d.les=null;
+  const lp=keepPlace(d,done);if(lp&&lp.u>=lp.n){delete S.course.at[lp.id];if(lp.said>=lp.turns*.6)d.les=lp.id;else toast('You skipped much of this lesson, so it starts again next time.')}
   d.acc.forEach(a=>S.acc.done[a]=S.acc.done[a]||Date.now());
   S.check=S.check.slice(-40);if(d.pl.units.some(u=>u.kind==='talk')&&done)S.dlg++;
   save();
-  if(d.opt.back)go(...d.opt.back);else go('after',{n:ids.length,said:d.said.size,les:d.les||null,spk:Math.round([...d.said].reduce((a,k)=>a+d.line[k].d,0)/60)});
+  if(d.opt.back)go(...d.opt.back);else go('after',{n:ids.length,said:d.said.size,les:d.les||null,part:lp&&!d.les&&lp.u<lp.n?{id:lp.id,pc:Math.round(lp.u/lp.n*100)}:null,spk:Math.round([...d.said].reduce((a,k)=>a+d.line[k].d,0)/60)});
 }
 
 /* ---------- microphone ---------- */
@@ -291,21 +307,22 @@ let ahead=0;function prefetch(){clearTimeout(ahead);ahead=setTimeout(async()=>{i
   for(const k of new Set(pl.steps.filter(x=>x.k==='clip'&&hasClip(x.id)).map(x=>DATA.idx[x.id][0]))){if(D||pl!==curPlan)return;try{await getPack(k)}catch(e){return}}},2500)}
 const after={today(){applyUpdate();prefetch()}};
 const MODES=[['course','Course'],['mixed','Mixed'],['accent','Accent'],['shadow','Shadow'],['dialogue','Talks'],['own','Mine']];
-const MODEINFO={course:'Your teacher explains in Arabic, and you speak. Extra time goes to review.',mixed:'New phrases and old ones from memory. Longer drives end with a conversation.',accent:'One accent skill at a time: words, then sentences, slow to fast.',shadow:'Repeat whole sentences until you speak together with the voice.',dialogue:'Meetings and calls. First you repeat, then you answer.',own:'Your own words. Uses the phone voice, so the screen stays on.'};
+const MODEINFO={course:'Pick the time you have. The lesson stops at a good point and continues next time.',mixed:'New phrases and old ones from memory. Longer drives end with a conversation.',accent:'One accent skill at a time: words, then sentences, slow to fast.',shadow:'Repeat whole sentences until you speak together with the voice.',dialogue:'Meetings and calls. First you repeat, then you answer.',own:'Your own words. Uses the phone voice, so the screen stays on.'};
 let curPlan=null;
 const V={
 today(){
-  const st=S.set;curPlan=buildPlan();const s=summary(curPlan),ck=S.check.filter(item).length,d=S.days[E.dayKey()]||{min:0,say:0},du=due().length;
-  const u=st.mode==='course'?nextUp():null,ac=st.mode==='accent'?accQueue()[0]:null,legs=[];if(u){legs.push(['You speak',`${s.spk} of ${s.min} min`]);if(s.rv)legs.push(['Then review',s.rv])}else if(ac){legs.push(['You speak',`${s.spk} of ${s.min} min`])}else{if(s.nw)legs.push(['New phrases',s.nw]);if(s.rv)legs.push(['From memory',s.rv]);if(s.sh)legs.push(['Sentences to shadow',s.sh]);if(s.tk)legs.push(['Conversations',s.tk]);legs.push(['Times you speak',s.turns])}
+  const st=S.set,lt=light();curPlan=buildPlan();const s=summary(curPlan),ck=S.check.filter(item).length,d=S.days[E.dayKey()]||{min:0,say:0},du=due().length;
+  const u=st.mode==='course'?nextUp():null,ac=st.mode==='accent'?accQueue()[0]:null,legs=[];if(u){legs.push(['You speak',`${s.spk} of ${s.min} min`]);const pt=curPlan.part;if(pt&&pt.to<pt.n)legs.push(['Left for next time',`${Math.max(1,Math.round(pt.left/60))} min`]);if(s.rv)legs.push(['Then review',s.rv])}else if(ac){legs.push(['You speak',`${s.spk} of ${s.min} min`])}else{if(s.nw)legs.push(['New phrases',s.nw]);if(s.rv)legs.push(['From memory',s.rv]);if(s.sh)legs.push(['Sentences to shadow',s.sh]);if(s.tk)legs.push(['Conversations',s.tk]);legs.push(['Times you speak',s.turns])}
   return `<h1>${d.min>=1?`${Math.round(d.min)} minutes done today`:'Ready for the road'}</h1>
   <p class="soft">${E.streak(S.days)?`${E.streak(S.days)} ${E.streak(S.days)===1?'day':'days'} in a row.`:needsScreen()?'Start, and answer out loud.':'Start a drive, lock the phone, and answer out loud.'}</p>
   <section class="sign"><div>
-    ${u?`<p style="margin:0 0 4px">Level ${u.v.n}, ${u.les?`lesson ${u.les.no} of 5`:'exam practice'}</p><h2 class="big" style="margin:0">${h(u.les?u.les.title:u.v.title)}</h2>${ar(u.les?u.les.ar:'جمل من الليفل كله قبل الامتحان')}`:ac?`<p style="margin:0 0 4px">Accent</p><h2 class="big" style="margin:0">${h(ac.title)}</h2>${ar(ac.ar)}`:`<h2 class="big" style="margin:0">Drive, ${s.min} min</h2>`}
+    ${u?`<p style="margin:0 0 4px">Level ${u.v.n}, ${u.les?`lesson ${u.les.no} of 5`:'exam practice'}</p><h2 class="big" style="margin:0">${h(u.les?u.les.title:u.v.title)}</h2>${ar(u.les?u.les.ar:'جمل من الليفل كله قبل الامتحان')}${u.les&&place(u.les)?`<div class="meter" style="margin:12px 0 0;background:rgba(255,255,255,.35)"><i style="background:#fff;width:${Math.round(place(u.les)/S.course.at[u.les.id].n*100)}%"></i></div>`:''}`:ac?`<p style="margin:0 0 4px">Accent</p><h2 class="big" style="margin:0">${h(ac.title)}</h2>${ar(ac.ar)}`:`<h2 class="big" style="margin:0">Drive, ${s.min} min</h2>`}
     <ul class="legs">${legs.map(l=>`<li><span>${l[0]}</span><b>${l[1]}</b></li>`).join('')}</ul>
-    <div class="mt">${pick('min',[[10,'10'],[20,'20'],[30,'30'],[45,'45']],st.min)}</div>
+    <div class="mt">${pick('min',[5,10,15,20,30,45].map(n=>[n,n]),st.min)}</div>
     <div class="mt six">${pick('mode',MODES,st.mode)}</div>
     <p class="small">${MODEINFO[st.mode]}</p>
-    <button class="btn paint wide mt" data-a="drive">${ico.play}${u?(u.les?'Start the lesson':'Start practice'):ac?'Start the workout':'Start driving'}</button></div></section>
+    <button class="btn paint wide mt" data-a="drive">${ico.play}${u?(u.les?(place(u.les)?'Continue the lesson':'Start the lesson'):'Start practice'):ac?'Start the workout':'Start driving'}</button></div></section>
+  <div class="list">${link('Not in the mood? A few light minutes',`${lt.name}. It keeps your days in a row.`,'data-a="light"',ico.play)}</div>
   ${u&&u.exam&&!u.all?`<div class="note"><b>Level ${u.v.n} lessons are done.</b><p class="mt">When you are parked, take the speaking exam to open the next level.</p><button class="btn main" data-a="go" data-v="exam" data-x="${u.v.n}">Open the exam</button></div>`:''}${st.mode==='course'&&needsScreen()?`<div class="note">The teacher uses your phone's Arabic voice for now, so keep the screen on during lessons. The other modes play with the phone locked.</div>`:''}
   ${S.seen?'':`<div class="note"><b>In the car</b><p class="mt">${needsScreen()?'Press start before you move and leave the phone in its holder.':'Press start before you move, then lock the phone. The sound keeps going.'}</p><p>The <b>previous</b> button on your steering wheel or headphones means say again. <b>Next</b> means skip. <b>Pause</b> stops the voice.</p><p class="ar" lang="ar">دوس ابدأ قبل ما تتحرك${needsScreen()?'':' واقفل الشاشة'}. زرار «السابق» في الدركسيون يعني قول تاني، و«التالي» يعني عدّي.</p><button class="btn" data-a="seen">Got it</button></div>`}
   <h2>When you are parked</h2><div class="list">
@@ -315,7 +332,7 @@ today(){
   ${link('Fast answers','Answer before you have time to translate. It times you.','data-a="go" data-v="fast"',ico.game)}
   ${link('Play a quick game','One minute, against the clock.','data-a="go" data-v="speak"',ico.game)}
   ${link('How it works','The method, the car buttons, the microphone.','data-a="go" data-v="help"',ico.ear)}</div>`},
-after(x){return `<h1>${x&&x.les?'Lesson done':x&&x.said?`You spoke ${x.said} times`:'Drive ended'}</h1>${x&&x.les?`<p>${h(LES[x.les].title)}. You spoke for about ${Math.max(1,x.spk)} ${x.spk>1?'minutes':'minute'}, ${x.said} times.</p>`:''}<p class="soft">${x&&x.n?`${x.n} phrases heard. Can you still say them without help?`:x&&x.said>9?'Now use one of those sentences today, out loud.':'Too short to count. Start again whenever you like.'}</p>
+after(x){return `<h1>${x&&x.part?'Your place is saved':x&&x.les?'Lesson done':x&&x.said?`You spoke ${x.said} times`:'Drive ended'}</h1>${x&&x.les?`<p>${h(LES[x.les].title)}. You spoke for about ${Math.max(1,x.spk)} ${x.spk>1?'minutes':'minute'}, ${x.said} times.</p>`:''}${x&&x.part?`<p>${x.part.pc}% of ${h(LES[x.part.id].title)} is done. Next time the teacher continues from here.</p><button class="btn" data-a="more">Five more minutes now</button>`:''}<p class="soft">${x&&x.n?`${x.n} phrases heard. Can you still say them without help?`:x&&x.said>9?'Now use one of those sentences today, out loud.':'Too short to count. Start again whenever you like.'}</p>
   <div class="row mt">${S.check.length?`<button class="btn yes" data-a="go" data-v="check" data-x="drive">Check them now</button>`:''}<button class="btn" data-a="go" data-v="today">Later</button></div>
   <div class="note mt" ${S.check.length?'':'hidden'}>Still driving? Leave this for later. It waits for you on the Today page.</div>`},
 course(){const u=nextUp();if(!LV.length)return '<h1>Course</h1><p>The lessons are not ready yet.</p>';
@@ -331,9 +348,10 @@ level(n){const v=lvl(+n),o=open(v.n),x=S.course.exam[v.n]||{};return `${back('Co
   <h2>Exam</h2><div class="list">${link('Say ten sentences',x.p1!=null?`Best: ${x.p1} of 10. You need 8.`:'From Arabic to English, out loud. You need 8.',`data-a="go" data-v="exam" data-x="${v.n}"`,ico.mic)}
   ${link('Video of yourself',x.p2!=null?`Your score: ${x.p2} of 5. You need 4.`:`Speak to the camera for ${v.exam.sec} seconds, then watch it. You need 4 of 5.`,`data-a="go" data-v="video" data-x="${v.n}"`,ico.cam)}</div>
   ${o&&v.n!==S.course.from&&!(nextUp()&&nextUp().v.n===v.n)?`<div class="mt"><button class="btn" data-a="startAt" data-x="${v.n}">Continue the course from level ${v.n}</button></div>`:''}`},
-lesson(id){const l=LES[id],pl=lessonPlan(l),m=Math.round(pl.dur/60),k=Math.round(E.speakSec(pl.steps)/60),c='crs-'+id,tap=(cid,t,q)=>`<button class="say" data-a="say" data-x="${cid}"><span dir="ltr">${h(t)}${q?`<span class="ar" style="display:block;color:var(--soft);text-align:left" lang="ar" dir="rtl">${h(q)}</span>`:''}</span></button>`;
-  return `${back('Level '+l.lv,'level',l.lv)}<h1>${h(l.title)}</h1>${ar(l.ar)}<p class="mt">${m} minutes. You speak for ${k} of them.${S.course.done[id]?' You finished this one.':''}</p>
-  <button class="btn yes wide" style="min-height:64px;font-size:20px" data-a="lesson" data-x="${id}">${ico.play}Start the lesson</button>
+lesson(id){const l=LES[id],pl=lessonPlan(l),pc=place(l),m=Math.round(pl.dur/60),k=Math.round(E.speakSec(pl.steps)/60),c='crs-'+id,tap=(cid,t,q)=>`<button class="say" data-a="say" data-x="${cid}"><span dir="ltr">${h(t)}${q?`<span class="ar" style="display:block;color:var(--soft);text-align:left" lang="ar" dir="rtl">${h(q)}</span>`:''}</span></button>`;
+  return `${back('Level '+l.lv,'level',l.lv)}<h1>${h(l.title)}</h1>${ar(l.ar)}<p class="mt">${pc?`${m} minutes left. `:`${m} minutes. `}You speak for ${k} of them.${S.course.done[id]?' You finished this one.':''}</p>
+  <button class="btn yes wide" style="min-height:64px;font-size:20px" data-a="lesson" data-x="${id}">${ico.play}${pc?'Continue the lesson':'Start the lesson'}</button>${pc?`<button class="btn wide mt" data-a="over" data-x="${id}">Start again from the beginning</button>`:''}
+  <p class="soft small mt">You can stop at any moment. Your place is saved.</p>
   <button class="btn wide mt" data-a="go" data-v="fromar" data-x="${id}">${ico.mic}Say its sentences and get checked</button>
   <h2>Inside the lesson</h2><p class="soft small">Tap anything to hear it.</p>
   ${l.teach.map((t,n)=>`<div class="list mt">${tap(`${c}.p${n}`,t.p).replace('class="say"','class="say lead"')}${t.drills.map((d,j)=>tap(`${c}-d${n*3+j}.p`,d.en,d.ar)).join('')}</div>`).join('')}
@@ -418,6 +436,7 @@ settings(){const s=S.set,mb=Math.round(Object.values(DATA.audio).reduce((a,x)=>a
   <p class="soft small mt">Version ${h(DATA.v)}. Voices: Kokoro-82M, Apache 2.0. Typeface: Fira Sans, OFL.</p>`},
 help(){return `${back('Today','today')}<h1>How it works</h1>
   <h2>The course</h2><p>Each lesson has one job. Your teacher explains in Arabic, then gives you an Arabic sentence, and you say it in English before you hear it. Then a fast round, a conversation, and one free talk that you do twice. About half of the lesson is your voice.</p><p class="ar" lang="ar">المدرس بيشرح بالعربي، وبعدين يديك الجملة بالعربي وإنت تقولها بالإنجليزي قبل ما تسمعها. آخر كل ليفل امتحان كلام وفيديو ليك.</p>
+  <h2>Your time</h2><p>Choose from 5 to 45 minutes before you start. A long lesson is cut at a natural point, and next time the teacher reminds you of two sentences and goes on. Splitting a lesson over two or three days is good for memory, so do not feel bad about it.</p><p class="ar" lang="ar">اختار الوقت اللي عندك. الدرس بيقف عند نقطة طبيعية ويكمل المرة الجاية. ولو مالكش مزاج، دوس على الدقايق الخفيفة.</p>
   <h2>The accent program</h2><p>Each workout trains one thing your listeners notice. Match the voice records you and compares rhythm, tune and speed with the model on your phone. It cannot judge single sounds, so for P, V or TH use your ear and the two recordings.</p>
   <h2>The drive</h2><p>A situation plays. You say the phrase in the gap. Then you hear it and say it again. A new phrase returns after a minute or so, then after longer and longer gaps in the same drive, and again on later days. Trying to remember before you hear the answer is what builds recall.</p>
   <p class="ar" lang="ar">بتسمع موقف، تقول الجملة في السكتة، وبعدين تسمعها وترددها. الجملة الجديدة بترجع لك كذا مرة في نفس المشوار وبعدين في أيام تانية.</p>
@@ -748,7 +767,7 @@ function example(){ // three weeks of believable use, kept apart from the real d
   for(let i=20;i>=0;i--){const k=E.dayKey(E.addDays(Date.now(),-i));if(i%7===3)continue;const m=i===0?12:18+Math.round(rnd()*24);s.days[k]={min:m,say:m*7,rev:10+Math.round(rnd()*12),fresh:6}}
   bank.filter(i=>s.set.focus.includes(i.pack)).slice(0,86).forEach((i,n)=>{const l=n<14?6:n<38?4:n<60?3:n<74?2:1;s.items[i.id]={l,n:l+1,a:n%6===0?1:0,last:Date.now()-E.DAY,due:n%9===0?E.addDays(Date.now(),0):E.addDays(Date.now(),1+n%E.INT[l])}});
   s.acc={done:{},best:{}};ACC.slice(0,7).forEach((u,i)=>{s.acc.done[u.id]=Date.now();s.acc.best[u.id]=[58,66,71,63,74,69,77][i]});s.flu=[[20,2.1,3.4,22],[13,2.5,2.6,17],[2,2.9,1.7,12]].map(([d,rate,longest,ppm])=>({k:'test',t:Date.now()-d*E.DAY,rate,longest,ppm})).concat({k:'fast',t:Date.now()-18*E.DAY,start:3.1},{k:'fast',t:Date.now()-E.DAY,start:1.8});
-  s.course={done:{},exam:{},from:1};LV.slice(0,2).forEach((v,k)=>{v.lessons.slice(0,k?3:5).forEach(l=>{s.course.done[l.id]=Date.now()-E.DAY});if(!k)s.course.exam[v.n]={p1:9,p2:4,pass:Date.now()-5*E.DAY}});Object.values(s.days).forEach(d=>{d.spk=d.min*.5});
+  s.course={done:{},exam:{},from:1,at:{}};LV.slice(0,2).forEach((v,k)=>{v.lessons.slice(0,k?3:5).forEach(l=>{s.course.done[l.id]=Date.now()-E.DAY});if(!k)s.course.exam[v.n]={p1:9,p2:4,pass:Date.now()-5*E.DAY}});Object.values(s.days).forEach(d=>{d.spk=d.min*.5});
   s.check=bank.slice(78,84).map(i=>i.id);
   s.own=[{id:'own-example',p:"let's circle back on that",ar:'نرجع للموضوع ده بعدين',s:"Let's circle back on that after lunch.",cue:'You want to return to a topic later.'}];return s}
 
@@ -757,6 +776,7 @@ const act={
   go(d){go(d.v,d.x||null)},
   set(d){const v=['min','rate'].includes(d.k)?+d.v:d.v;S.set[d.k]=v;save();const y=scrollY;draw();scrollTo(0,y)},
   drive(){startDrive(curPlan||buildPlan())},seen(){S.seen=true;save();draw()},
+  light(){const l=light();S.light=l.j+1;save();startDrive(l.plan())},more(){const u=nextUp();if(!u||!u.les){go('today');return}startDrive(E.plan({mode:'course',min:5,les:u.les,from:place(u.les),gap:S.set.gap},clipSec))},over(d){delete S.course.at[d.x];save();startDrive(lessonPlan(LES[d.x],0))},
   workout(d){startDrive(unitPlan(unit(d.x)),{back:['unit',d.x]})},lesson(d){startDrive(lessonPlan(LES[d.x]),{back:null})},startAt(d){if(!confirm('Continue the course from level '+d.x+'?'))return;S.course.from=+d.x;save();draw()},async delVideo(d){if(!confirm('Delete this video for good?'))return;await VDB.del(d.x);go('videos',null,false)},
   dstop(){finish(false)},dtoggle:cmd.toggle,dagain:cmd.again,dnext:cmd.next,
   role(){role()},line(d){const D0=curD(),i=+d.i;hl(i);play(`dlg-${D0.id}.${i}`).then(()=>hl(-1))},allLines(){playLines('')},allCall(){playLines('t')},

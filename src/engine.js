@@ -25,7 +25,7 @@ function driveMark(m,asked,now=Date.now()){
 }
 const isDue=(m,now=Date.now())=>!!m&&m.l>0&&m.due<=dayStart(now);
 
-const NEWCAP=min=>min<=10?4:min<=20?8:min<=30?11:15;
+const NEWCAP=min=>min<=5?2:min<=10?4:min<=15?6:min<=20?8:min<=30?11:15;
 const GAPS={short:.95,normal:1.35,long:1.9};
 
 /* Session planner. dur(clipId)->seconds. Returns {steps,units}. */
@@ -36,6 +36,7 @@ function planner(dur,o){
   const P={part:'',
     get t(){return t},steps,units,
     unit(kind,item,label){u++;cell++;units.push({kind,item,label,t0:t,i:u,part:P.part})},
+    put(s,brk){if(brk)cell++;push(Object.assign({},s))}, // copy of a step from another plan
     clip(id,show){push({k:'clip',id,d:dur(id),show})},
     rest(d){push({k:'gap',d})},
     open(sec,show){push({k:'gap',turn:true,open:true,d:sec,show});cell++},
@@ -111,6 +112,20 @@ function lesson(P,L,shuf){
   U('teach');P.clip('tch.free2',A('قولها تاني أسرع'));P.open(L.free.sec,f);P.clip('tch.stop',A('تمام'));P.rest(.4);
   U('teach');L.end.forEach((t,i)=>{P.clip(c+'.e'+i,A(t));P.rest(.4)});P.rest(.4);P.part='';
 }
+/* A lesson cut to the time he has. It stops only where a new block starts, and next time goes on from there.
+   Returns {id,from,to,n,turns,left}: unit numbers inside the lesson, and the seconds still left in it. */
+function lessonPart(P,L,shuf,dur,gap,from,limit){
+  const Q=planner(dur,{gap});lesson(Q,L,shuf);const U=Q.units,n=U.length,stop=u=>u>=n||U[u].kind==='teach',at=u=>u>=n?Q.t:U[u].t0;
+  if(!(from>0&&from<n&&stop(from)))from=0;
+  const copy=(a,b,part)=>{for(let u=a;u<b;u++){P.part=part;P.unit(U[u].kind,U[u].item,U[u].label);if(part)P.units[P.units.length-1].lu=u;let c=null;for(const s of Q.steps)if(s.u===u){P.put(s,c!==null&&s.cell!==c);c=s.cell}}P.part=''};
+  if(from){P.unit('teach',null,L.title);P.clip('tch.cont',{big:'نكمل من مكان ما وقفنا',arb:1});P.rest(.5);
+    const back=[];for(let u=from-1;u>=0&&back.length<2;u--)if(U[u].kind==='drill'&&!back.some(b=>U[b].item===U[u].item))back.unshift(u);back.forEach(u=>copy(u,u+1,''))}
+  let to=n;const room=limit-P.t-6;
+  if(at(n)-at(from)>room+110){to=0;for(let u=from+1;u<n;u++)if(stop(u)&&(at(u)-at(from)<=room+25||!to))to=u}
+  copy(from,to,L.id);
+  if(to<n){P.unit('teach',null,L.title);P.clip('tch.pause',{big:'هنكمل من هنا المرة الجاية',arb:1});P.rest(.5)}
+  return {id:L.id,from,to,n,turns:Q.steps.filter(s=>s.turn).length,left:Q.t-at(to)};
+}
 /* One accent workout: physical cue in Arabic, words, sentences built from the end, then slow, normal and fast. */
 function accent(P,U){
   const c='acc-'+U.id,A=t=>({big:t,arb:1}),ar=(k,l)=>l.forEach((t,i)=>{P.clip(c+'.'+k+i,A(t));P.rest(.4)}),N=()=>P.unit('teach',null,U.title);
@@ -124,14 +139,19 @@ function accent(P,U){
 const speakSec=steps=>steps.reduce((a,s)=>a+(s.turn?s.d:0),0);
 /* graduated recall: a new phrase comes back after about 30 s, 2 min, 5 min, 10 min */
 const STAGES=[30,120,300,600];
-function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',les=null,acc=[],shuf=shuffle},dur){
+function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',les=null,from=0,fill='accent',hi=null,bye=null,acc=[],shuf=shuffle},dur){
   const P=planner(dur,{gap}),total=min*60;
   const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'||mode==='course'||mode==='accent'?null:'coach.start-recall';
-  if(mode==='course'){if(les){lesson(P,les,shuf);if(acc[0]&&min>=30)accent(P,acc[0]);if(review.length&&total-P.t>60){P.unit('teach',null,'Review');P.clip('tch.review',{big:'نراجع اللي فات',arb:1});P.rest(.6)}}
+  let part=null;
+  if(hi){P.unit('teach',null,'Light day');P.clip('tch.'+hi,{big:'النهارده خفيف',arb:1});P.rest(.6)}
+  if(mode==='course'){if(les){part=lessonPart(P,les,shuf,dur,gap,from,total||1e9);if(part.to<part.n)review=[];
+      // something different after the lesson each day
+      if(part.to===part.n&&total-P.t>200){if(fill==='accent'&&acc[0]&&total-P.t>270)accent(P,acc[0]);else if(fill==='talk'&&dialogues[0])dialogue(P,dialogues[0],call);else les.teach.forEach((t,k)=>{const j=(k*7)%3,id='crs-'+les.id+'-d'+(k*3+j),d=t.drills[j];shadow(P,{id,crs:les.id,s:d.en,c:[d.en],ar:''})})}
+      if(review.length&&total-P.t>60){P.unit('teach',null,'Review');P.clip('tch.review',{big:'نراجع اللي فات',arb:1});P.rest(.6)}}
     else{P.unit('teach',null,'Exam practice');P.clip('tch.prep',{big:'تجهيز للامتحان',arb:1});P.rest(.6)}}
   if(start){P.unit('coach',null,'Start');P.clip(start,{big:'Say it out loud in every gap'});P.rest(.8)}
   if(mode==='accent'){for(const u of acc){if(P.t>0&&P.t>total-150)break;accent(P,u)}}
-  else if(mode==='dialogue'){for(const d of dialogues){if(P.t>total-60&&P.t>30)break;dialogue(P,d,call)}}
+  else if(mode==='dialogue'){for(const d of dialogues){if(P.t>total-60&&P.t>30&&P.units.some(u=>u.kind==='talk'))break;dialogue(P,d,call)}}
   else if(mode==='shadow'){
     const all=review.concat(fresh);for(const it of all){if(P.t>total-20)break;shadow(P,it)}
   }else{
@@ -154,8 +174,9 @@ function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',
     if(talk){dialogue(P,talk,call);dl=1}
     while(used.length>2&&dialogues[dl]&&P.t<total-100)dialogue(P,dialogues[dl++],call);
   }
-  if(P.steps.length>2&&mode!=='course'&&mode!=='accent'){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
-  return {steps:P.steps,units:P.units,dur:P.t};
+  if(P.steps.length>2&&mode!=='course'&&mode!=='accent'&&!bye){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
+  if(bye){P.unit('teach',null,'Light day');P.clip('tch.'+bye,{big:'حلو أوي',arb:1});P.rest(.5)}
+  return {steps:P.steps,units:P.units,dur:P.t,part};
 }
 /* Join MP3 frames byte by byte. get(id)->Uint8Array. Works because every clip is CBR with no bit reservoir. */
 function stitch(steps,get,silence,rate=1){
