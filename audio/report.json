@@ -20514,10 +20514,10 @@
 "d": 2.06
 },
 "acc-a2.o7": {
-"t": "Facts, facts.",
-"h": "Vax Vax",
-"r": 0.25,
-"d": 1.14
+"t": "The facts, the facts.",
+"h": "The facts the facts",
+"r": 1.0,
+"d": 1.34
 },
 "acc-a2.m0": {
 "t": "She asked for the test results.",
@@ -20778,10 +20778,10 @@
 "d": 2.62
 },
 "acc-a15.o7": {
-"t": "Can we?, Can we?.",
+"t": "Can we? Can we?",
 "h": "Can we? Can we?",
 "r": 1.0,
-"d": 1.37
+"d": 1.42
 },
 "acc-a16.b02": {
 "t": "It isn't on Monday, it's on Tuesday.",
@@ -21750,10 +21750,10 @@
 "d": 2.65
 },
 "acc-a15.o5": {
-"t": "Is he?, Is he?.",
-"h": "As he is here.",
-"r": 0.778,
-"d": 1.33
+"t": "Is he? Is he?",
+"h": "As he is he.",
+"r": 0.875,
+"d": 1.25
 },
 "acc-a15.l0": {
 "t": "The report is on your desk.",
@@ -22194,10 +22194,10 @@
 "d": 1.79
 },
 "acc-a15.o6": {
-"t": "We can., We can..",
+"t": "We can. We can.",
 "h": "We can, we can.",
 "r": 1.0,
-"d": 1.57
+"d": 1.49
 },
 "acc-a15.m0": {
 "t": "The report is on your desk.",
@@ -22236,10 +22236,10 @@
 "d": 3.29
 },
 "acc-a17.o0": {
-"t": "Pump, pump.",
-"h": "Pompy Pompy",
-"r": 0.667,
-"d": 1.03
+"t": "The pump, the pump.",
+"h": "The pump the pump",
+"r": 1.0,
+"d": 1.33
 },
 "acc-a17.b10": {
 "t": "the big bag.",
@@ -22734,10 +22734,10 @@
 "d": 2.65
 },
 "acc-a17.o3": {
-"t": "Pipe, pipe.",
-"h": "Hype, type.",
-"r": 0.5,
-"d": 0.95
+"t": "The pipe, the pipe.",
+"h": "The pipe the pipe",
+"r": 1.0,
+"d": 1.14
 },
 "acc-a17.b20": {
 "t": "a backup plan.",
@@ -22908,10 +22908,10 @@
 "d": 2.0
 },
 "acc-a3.o0": {
-"t": "Fixed, fixed.",
-"h": "Vexxed Vexxed.",
-"r": 0.545,
-"d": 1.18
+"t": "Fixed it, fixed it.",
+"h": "Fixed it, fixed it.",
+"r": 1.0,
+"d": 1.39
 },
 "acc-a3.b10": {
 "t": "last night.",
@@ -23214,10 +23214,10 @@
 "d": 1.91
 },
 "acc-a20.o0": {
-"t": "Fix, fix.",
-"h": "Vicks Vicks.",
-"r": 0.25,
-"d": 1.12
+"t": "Fix it, fix it.",
+"h": "Fix it, fix it.",
+"r": 1.0,
+"d": 1.28
 },
 "acc-a20.b11": {
 "t": "fill in the clean sheet.",
@@ -24102,10 +24102,10 @@
 "d": 2.15
 },
 "acc-a15.o0": {
-"t": "It's done., It's done..",
+"t": "It's done. It's done.",
 "h": "It's done. It's done",
 "r": 1.0,
-"d": 1.58
+"d": 1.51
 },
 "acc-a15.b11": {
 "t": "received the samples.",
@@ -24594,10 +24594,10 @@
 "d": 1.96
 },
 "acc-a15.o1": {
-"t": "Is it?, Is it?.",
+"t": "Is it? Is it?",
 "h": "Is it? Is it?",
 "r": 1.0,
-"d": 1.22
+"d": 1.2
 },
 "acc-a15.b12": {
 "t": "Have you received the samples?",
@@ -25038,10 +25038,10 @@
 "d": 1.1
 },
 "acc-a15.o2": {
-"t": "They agreed., They agreed..",
+"t": "They agreed. They agreed.",
 "h": "They agreed they agreed",
 "r": 1.0,
-"d": 1.78
+"d": 1.76
 },
 "acc-a15.b20": {
 "t": "is locked.",
@@ -25134,10 +25134,10 @@
 "d": 2.92
 },
 "acc-a20.o4": {
-"t": "Leak, leak.",
-"h": "Leek Leek.",
-"r": 0.75,
-"d": 1.03
+"t": "A leak, a leak.",
+"h": "A leak, a leak.",
+"r": 1.0,
+"d": 1.25
 },
 "acc-a20.b22": {
 "t": "I think we need a quick meeting.",
@@ -25158,10 +25158,10 @@
 "d": 2.15
 },
 "acc-a21.o7": {
-"t": "Kit, kit.",
-"h": "Hit Kett.",
-"r": 0.615,
-"d": 0.91
+"t": "A kit, a kit.",
+"h": "A kit, a kit.",
+"r": 1.0,
+"d": 1.19
 },
 "acc-a22.b02": {
 "t": "They're having a meeting this morning.",
@@ -25248,10 +25248,10 @@
 "d": 1.43
 },
 "acc-a1.o1": {
-"t": "Script, script.",
-"h": "The script is gripped.",
-"r": 0.667,
-"d": 1.11
+"t": "New script, new script.",
+"h": "New script, new script.",
+"r": 1.0,
+"d": 1.51
 },
 "acc-a1.b11": {
 "t": "the standard spare parts.",
@@ -25272,10 +25272,10 @@
 "d": 1.83
 },
 "acc-a2.o3": {
-"t": "Tests, tests.",
-"h": "Tasks, Tasks.",
-"r": 0.5,
-"d": 1.21
+"t": "Two tests, two tests.",
+"h": "Two tests, two tests.",
+"r": 1.0,
+"d": 1.58
 },
 "acc-a2.b21": {
 "t": "passed the tests.",
@@ -25548,10 +25548,10 @@
 "d": 1.84
 },
 "acc-a15.o3": {
-"t": "Did they?, Did they?.",
+"t": "Did they? Did they?",
 "h": "Did they? Did they?",
 "r": 1.0,
-"d": 1.4
+"d": 1.37
 },
 "acc-a15.b21": {
 "t": "the main door is locked.",
@@ -25776,10 +25776,10 @@
 "d": 2.57
 },
 "acc-a2.o4": {
-"t": "Shifts, shifts.",
-"h": "and shift to shift.",
-"r": 0.741,
-"d": 1.19
+"t": "Night shifts, night shifts.",
+"h": "Night Shift, Night Shift.",
+"r": 0.952,
+"d": 1.67
 },
 "acc-a2.b22": {
 "t": "both products passed the tests.",
@@ -26034,10 +26034,10 @@
 "d": 3.19
 },
 "acc-a15.o4": {
-"t": "He's ready., He's ready..",
+"t": "He's ready. He's ready.",
 "h": "He's ready. He's ready",
 "r": 1.0,
-"d": 1.69
+"d": 1.62
 },
 "acc-a15.b22": {
 "t": "I'm sure the main door is locked.",
