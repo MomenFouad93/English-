@@ -231,6 +231,7 @@ function finish(done){
   const all={},did={};if(d.line)d.line.forEach((x,k)=>{const q=d.pl.units[x.u].part;if(q&&x.turn){all[q]=(all[q]||0)+1;if(d.said.has(k))did[q]=(did[q]||0)+1}});
   d.acc=Object.keys(all).filter(q=>q.startsWith('acc:')&&(did[q]||0)>=all[q]*.6).map(q=>q.slice(4));d.les=null;
   const lp=keepPlace(d,done);if(lp&&lp.u>=lp.n){delete S.course.at[lp.id];if(lp.said>=lp.turns*.6)d.les=lp.id;else toast('You skipped much of this lesson, so it starts again next time.')}
+  if(d.les)S.course.done[d.les]=S.course.done[d.les]||Date.now();
   d.acc.forEach(a=>S.acc.done[a]=S.acc.done[a]||Date.now());
   S.check=S.check.slice(-40);if(d.pl.units.some(u=>u.kind==='talk')&&done)S.dlg++;
   save();
