@@ -1,4 +1,4 @@
-3986 clips, 14 to record
+3986 clips, 0 to record
 total MB 60.149664 minutes 167.08239999999998
 suspicious 34
 (0.211, 'suppliers-its-over-our-budget.c2', 'by twenty percent.', 'by 20%')
