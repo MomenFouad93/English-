@@ -653,12 +653,6 @@
 "r": 1.0,
 "d": 1.27
 },
-"ear-ten.a": {
-"t": "The word is: ten.",
-"h": "The word is 10.",
-"r": 0.783,
-"d": 1.32
-},
 "ear-leaf.a": {
 "t": "The word is: leaf.",
 "h": "The word is LEAF.",
@@ -670,12 +664,6 @@
 "h": "The word is fine.",
 "r": 1.0,
 "d": 1.35
-},
-"ear-catch.a": {
-"t": "The word is: catch.",
-"h": "The word is, catch.",
-"r": 1.0,
-"d": 1.32
 },
 "ear-think.a": {
 "t": "The word is: think.",
@@ -1661,12 +1649,6 @@
 "r": 1.0,
 "d": 1.61
 },
-"ear-ten.b": {
-"t": "The word is: ten.",
-"h": "The word is 10.",
-"r": 0.783,
-"d": 1.65
-},
 "ear-leaf.b": {
 "t": "The word is: leaf.",
 "h": "The word is leaf.",
@@ -1678,12 +1660,6 @@
 "h": "The word is fine.",
 "r": 1.0,
 "d": 1.69
-},
-"ear-catch.b": {
-"t": "The word is: catch.",
-"h": "The word is, can't you?",
-"r": 0.774,
-"d": 1.74
 },
 "ear-think.b": {
 "t": "The word is: think.",
@@ -4649,12 +4625,6 @@
 "r": 0.929,
 "d": 1.24
 },
-"ear-tin.a": {
-"t": "The word is: tin.",
-"h": "The word is, 10.",
-"r": 0.783,
-"d": 1.3
-},
 "ear-leave.a": {
 "t": "The word is: leave.",
 "h": "The word is leave.",
@@ -4666,12 +4636,6 @@
 "h": "The word is vine.",
 "r": 1.0,
 "d": 1.35
-},
-"ear-cash.a": {
-"t": "The word is: cash.",
-"h": "The word is cash.",
-"r": 1.0,
-"d": 1.38
 },
 "ear-sink.a": {
 "t": "The word is: sink.",
@@ -5609,12 +5573,6 @@
 "r": 0.929,
 "d": 1.62
 },
-"ear-tin.b": {
-"t": "The word is: tin.",
-"h": "The word is 10.",
-"r": 0.783,
-"d": 1.6
-},
 "ear-leave.b": {
 "t": "The word is: leave.",
 "h": "The word is leave.",
@@ -5626,12 +5584,6 @@
 "h": "The word is vine.",
 "r": 1.0,
 "d": 1.67
-},
-"ear-cash.b": {
-"t": "The word is: cash.",
-"h": "The word is cash.",
-"r": 1.0,
-"d": 1.64
 },
 "ear-sink.b": {
 "t": "The word is: sink.",
@@ -12183,7 +12135,7 @@
 "t": "I see. And how long have you been with the company?",
 "h": "I see, and how long have you been with the company?",
 "r": 1.0,
-"d": 2.53
+"d": 2.27
 },
 "crs-l1-1.m3": {
 "t": "I'm in charge of maintenance, and I have a small team.",
@@ -13687,9 +13639,9 @@
 },
 "crs-l1-1.k2": {
 "t": "Nice! Are you from Cairo?",
-"h": "Nice show you from Kalehoo.",
-"r": 0.634,
-"d": 1.36
+"h": "Nice are you from Cairo?",
+"r": 1.0,
+"d": 1.54
 },
 "crs-l1-1.m1": {
 "t": "I'm originally from Tanta, but I live in Cairo now.",
@@ -15199,8 +15151,8 @@
 },
 "crs-l1-1.k6": {
 "t": "Only eight months, so I'm still learning. What do you do exactly?",
-"h": "Only 8 months, so I'm still learning. What do you do exactly?",
-"r": 0.939,
+"h": "Only eight months so I'm still learning. What do you do exactly?",
+"r": 1.0,
 "d": 3.31
 },
 "crs-l1-2.we": {
@@ -16695,7 +16647,7 @@
 "t": "That sounds like a busy job.",
 "h": "That sounds like a busy job.",
 "r": 1.0,
-"d": 1.71
+"d": 1.66
 },
 "crs-l1-2-d7.p": {
 "t": "It takes me ten minutes to get dressed.",
@@ -18199,9 +18151,9 @@
 },
 "crs-l1-1.k10": {
 "t": "Training, so we'll talk a lot this week. Shall we get a coffee?",
-"h": "Training, so we'll talk a lot this week. Shall we get a coffee?",
+"h": "Training so we'll talk a lot this week. Shall we get a coffee?",
 "r": 1.0,
-"d": 3.07
+"d": 3.1
 },
 "crs-l1-2-d1.p": {
 "t": "I usually have lunch at four.",
@@ -19717,9 +19669,9 @@
 },
 "crs-l1-1.k0": {
 "t": "Hi, I'm Sara. I don't think we've met.",
-"h": "Hi, I'm Sarah. I don't think we've met",
-"r": 0.982,
-"d": 2.02
+"h": "Hi, I'm Sara. I don't think we've met",
+"r": 1.0,
+"d": 2.01
 },
 "crs-l1-1.fe": {
 "t": "Can you introduce yourself to the team?",
@@ -20458,5 +20410,53 @@
 "h": "But I learned that a leader can't be the only person who solves problems.",
 "r": 1.0,
 "d": 4.3
+},
+"ear-mess.a": {
+"t": "The word is: mess.",
+"h": "The word is mess.",
+"r": 1.0,
+"d": 1.44
+},
+"ear-mess.b": {
+"t": "The word is: mess.",
+"h": "The word is mess.",
+"r": 1.0,
+"d": 1.73
+},
+"ear-miss.a": {
+"t": "The word is: miss.",
+"h": "The word is Miss.",
+"r": 1.0,
+"d": 1.41
+},
+"ear-miss.b": {
+"t": "The word is: miss.",
+"h": "The word is Miss.",
+"r": 1.0,
+"d": 1.69
+},
+"ear-chop.a": {
+"t": "The word is: chop.",
+"h": "The word is CHOP.",
+"r": 1.0,
+"d": 1.32
+},
+"ear-chop.b": {
+"t": "The word is: chop.",
+"h": "The word is CHOP.",
+"r": 1.0,
+"d": 1.59
+},
+"ear-shop.a": {
+"t": "The word is: shop.",
+"h": "The word is SHOP.",
+"r": 1.0,
+"d": 1.34
+},
+"ear-shop.b": {
+"t": "The word is: shop.",
+"h": "The word is shop.",
+"r": 1.0,
+"d": 1.63
 }
 }

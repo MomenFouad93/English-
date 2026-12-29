@@ -1,11 +1,10 @@
-3986 clips, 1670 to record
-total MB 60.148656 minutes 167.0796
-suspicious 40
+3986 clips, 14 to record
+total MB 60.149664 minutes 167.08239999999998
+suspicious 34
 (0.211, 'suppliers-its-over-our-budget.c2', 'by twenty percent.', 'by 20%')
 (0.486, 'numbers-how-did-you-get-that-number.c0', 'Eighty-five percent looks high;', '85% looks high.')
 (0.516, 'numbers-if-we-stay-on-this-track.c1', "we'll hit eighty percent", "We'll hit 80%.")
 (0.625, 'numbers-it-went-up-by-ten-percent.p', 'It went up by ten percent.', 'It went up by 10%.')
-(0.634, 'crs-l1-1.k2', 'Nice! Are you from Cairo?', 'Nice show you from Kalehoo.')
 (0.667, 'crs-l2-3.k6', "It's thirty pounds, so that's ten pounds more than yours.", "It's £30 so that's £10 more than yours.")
 (0.667, 'crs-l7-1.m2', 'The answer is twenty-two.', 'The answer is 22.')
 (0.711, 'crs-l1-2.k1', 'I usually wake up at five thirty.', 'I usually wake up at 5.30.')
@@ -21,15 +20,10 @@ suspicious 40
 (0.753, 'crs-l8-3.k3', 'What if we paid eighty thousand, half of it in advance?', 'What if we paid 80,000, half of it in advance?')
 (0.759, 'numbers-the-bulk-of-it-comes-from.c0', 'We lost forty hours,', 'We lost 40 hours.')
 (0.765, 'numbers-how-did-you-get-that-number.s', 'Eighty-five percent looks high; how did you get that number?', '85% looks high. How did you get that number?')
-(0.774, 'ear-catch.b', 'The word is: catch.', "The word is, can't you?")
 (0.776, 'crs-l7-3-d3.p', 'Production went up by twenty percent this year.', 'Production went up by 20% this year.')
 (0.78, 'crs-l4-4.p3', 'It can fill two hundred bottles a minute.', 'It can fill 200 bottles a minute.')
 (0.782, 'crs-l8-3.k0', 'So, our best price for the machine is ninety thousand euros.', 'So our best price for the machine is 90,000 euros.')
 (0.783, 'crs-l7-3.p1', 'Downtime fell by thirty percent in three months.', 'Down time fell by 30% in three months.')
-(0.783, 'ear-ten.a', 'The word is: ten.', 'The word is 10.')
-(0.783, 'ear-ten.b', 'The word is: ten.', 'The word is 10.')
-(0.783, 'ear-tin.a', 'The word is: tin.', 'The word is, 10.')
-(0.783, 'ear-tin.b', 'The word is: tin.', 'The word is 10.')
 (0.795, 'dlg-shutdown.8', "Let's meet every day at eight, for fifteen minutes.", "Let's meet every day at 8 for 15 minutes.")
 (0.812, 'dlg-kpi.1', 'Sure. It dropped from seventy two to sixty eight percent, mainly because of changeovers.', 'Sure, it dropped from 72 to 68 percent, mainly because of changeovers.')
 (0.815, 'crs-l7-3.k4', 'Thirty percent sounds nice. But what is that in real life?', '30% sounds nice, but what is that in real life?')
