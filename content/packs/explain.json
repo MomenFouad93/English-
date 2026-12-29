@@ -1,22 +1,136 @@
-{"id":"explain","title":"Explain how it works","ar":"تشرح حاجة فنية","items":[
-{"p":"here's how it works","ar":"هقولك بتشتغل إزاي","cue":"Visitors are standing at your machine. Start your explanation.","s":"Here's how it works: | the sensor sees the blister | and the arm picks it up.","n":"Not 'how does it works'. Here the order is: how it works."},
-{"p":"let me walk you through it","ar":"خليني أشرحهالك خطوة خطوة","cue":"Offer to explain the whole process, step by step.","s":"Let me walk you through it | from the loading station | to the final carton."},
-{"p":"in simple terms","ar":"ببساطة","cue":"The finance people look lost. Introduce an easy, non-technical version.","s":"In simple terms, | the valve opens when the pressure gets too high."},
-{"p":"that's what caused the stop","ar":"ده اللي وقف الماكينة","cue":"You found the reason the machine went down. Say so.","s":"A loose cable cut the signal, | and that's what caused the stop.","n":"Not 'that's what caused to stop'."},
-{"p":"the main difference is","ar":"الفرق الأساسي هو","cue":"Two machines look alike. Point out what sets them apart.","s":"The main difference is | how fast each machine | can change format.","n":"Difference between two things, not 'difference than'."},
-{"p":"it's made up of","ar":"بتتكون من","cue":"You are about to list the parts of the machine.","s":"It's made up of three stations: | forming, filling, and sealing.","n":"Not 'consists from'. Say 'made up of' or 'consists of'."},
-{"p":"once that's done","ar":"أول ما ده يخلص","cue":"One step is finished. Lead into the following step.","s":"Once that's done, | the operator closes the guard | and presses start.","n":"Use the present after once, not 'once it will be done'."},
-{"p":"are you with me so far","ar":"متابعني لحد دلوقتي؟","cue":"You are halfway through explaining. Check that they are still following.","s":"The PLC reads the sensor, | then starts the motor. | Are you with me so far?","n":"Softer than 'Did you understand?', which can sound rude."},
-{"p":"think of it as","ar":"اعتبرها زي","cue":"Introduce a familiar comparison to help a non-engineer.","s":"Think of it as | a traffic light | for the packaging line."},
-{"p":"as a result of that","ar":"ونتيجة لكده","cue":"You described a problem. Now connect it to its effect.","s":"The filter was blocked, | and as a result of that, | the airflow dropped."},
-{"p":"it's designed to","ar":"معمولة عشان","cue":"State the purpose of a machine part.","s":"It's designed to reject | any carton without a leaflet.","n":"Follow it with a plain verb: designed to reject."},
-{"p":"to put it another way","ar":"بمعنى تاني","cue":"They did not get your first explanation. Rephrase it.","s":"To put it another way, | no vacuum means no product | on the belt."},
-{"p":"it comes down to","ar":"الموضوع كله بيرجع لـ","cue":"There are many details, but one factor decides everything.","s":"It comes down to temperature: | too low, and the seal will not hold."},
-{"p":"the trade-off is","ar":"المقابل بتاع ده إن","cue":"An option has a benefit, but you lose something in return.","s":"This pump is cheaper, | but the trade-off is | more frequent maintenance."},
-{"p":"each one has its pros and cons","ar":"كل واحد له مميزاته وعيوبه","cue":"Both options have good and bad sides. Be fair.","s":"We compared both pumps, | and each one has its pros and cons."},
-{"p":"it works the same way","ar":"بتشتغل بنفس الطريقة","cue":"The new unit is identical in function to the old one.","s":"The new labeler is bigger, | but it works the same way | as the old one.","n":"Not 'it works with the same way'."},
-{"p":"it kicks in automatically","ar":"بتشتغل لوحدها","cue":"The backup starts by itself, without an operator.","s":"If the main pump fails, | the backup is ready, | and it kicks in automatically.","n":"Used for systems that start when needed."},
-{"p":"it has nothing to do with","ar":"مالوش أي علاقة بـ","cue":"People blame the software, but it is completely unrelated.","s":"It has nothing to do with the software; | the belt is simply worn."},
-{"p":"it feeds into the next stage","ar":"بيدخل على المرحلة اللي بعدها","cue":"The output of this machine goes directly to the following one.","s":"The blister comes out here, | and it feeds into the next stage."},
-{"p":"what happens behind the scenes","ar":"اللي بيحصل ورا الكواليس","cue":"The screen looks simple. You want to show the hidden part.","s":"Let me show you what happens behind the scenes | when you press start."}
-]}
+{
+ "id": "explain",
+ "title": "Explain how it works",
+ "ar": "تشرح حاجة فنية",
+ "items": [
+  {
+   "p": "here's how it works",
+   "ar": "هقولك بتشتغل إزاي",
+   "cue": "Visitors are standing at your machine. Start your explanation.",
+   "s": "Here's how it works: | the sensor sees the blister | and the arm picks it up.",
+   "n": "Not 'how does it works'. Here the order is: how it works."
+  },
+  {
+   "p": "let me walk you through it",
+   "ar": "خليني أشرحهالك خطوة خطوة",
+   "cue": "Offer to explain the whole process, step by step.",
+   "s": "Let me walk you through it | from the loading station | to the final carton."
+  },
+  {
+   "p": "in simple terms",
+   "ar": "ببساطة",
+   "cue": "The finance people look lost. Introduce an easy, non-technical version.",
+   "s": "In simple terms, | the valve opens when the pressure gets too high."
+  },
+  {
+   "p": "that's what caused the stop",
+   "ar": "ده اللي وقف الماكينة",
+   "cue": "You found the reason the machine went down. Say so.",
+   "s": "A loose cable cut the signal, | and that's what caused the stop.",
+   "n": "Not 'that's what caused to stop'."
+  },
+  {
+   "p": "the main difference is",
+   "ar": "الفرق الأساسي هو",
+   "cue": "Two machines look alike. Point out what sets them apart.",
+   "s": "The main difference is | how fast each machine | can change format.",
+   "n": "Difference between two things, not 'difference than'."
+  },
+  {
+   "p": "it's made up of",
+   "ar": "بتتكون من",
+   "cue": "You are about to list the parts of the machine.",
+   "s": "It's made up of three stations: | forming, filling, and sealing.",
+   "n": "Not 'consists from'. Say 'made up of' or 'consists of'."
+  },
+  {
+   "p": "once that's done",
+   "ar": "أول ما ده يخلص",
+   "cue": "One step is finished. Lead into the following step.",
+   "s": "Once that's done, | the operator closes the guard | and presses start.",
+   "n": "Use the present after once, not 'once it will be done'."
+  },
+  {
+   "p": "are you with me so far",
+   "ar": "متابعني لحد دلوقتي؟",
+   "cue": "You are halfway through explaining. Check that they are still following.",
+   "s": "The PLC reads the sensor, | then starts the motor. | Are you with me so far?",
+   "n": "Softer than 'Did you understand?', which can sound rude."
+  },
+  {
+   "p": "think of it as",
+   "ar": "اعتبرها زي",
+   "cue": "Introduce a familiar comparison to help a non-engineer.",
+   "s": "Think of it as | a traffic light | for the packaging line."
+  },
+  {
+   "p": "as a result of that",
+   "ar": "ونتيجة لكده",
+   "cue": "You described a problem. Now connect it to its effect.",
+   "s": "The filter was blocked, | and as a result of that, | the airflow dropped."
+  },
+  {
+   "p": "it's designed to",
+   "ar": "معمولة عشان",
+   "cue": "State the purpose of a machine part.",
+   "s": "It's designed to reject | any carton without a leaflet.",
+   "n": "Follow it with a plain verb: designed to reject."
+  },
+  {
+   "p": "to put it another way",
+   "ar": "بمعنى تاني",
+   "cue": "Start with 'to' and give the same idea in different words.",
+   "s": "To put it another way, | no vacuum means no product | on the belt."
+  },
+  {
+   "p": "it comes down to",
+   "ar": "الموضوع كله بيرجع لـ",
+   "cue": "There are many details, but one factor decides everything.",
+   "s": "It comes down to temperature: | too low, and the seal will not hold."
+  },
+  {
+   "p": "the trade-off is",
+   "ar": "المقابل بتاع ده إن",
+   "cue": "An option has a benefit, but you lose something in return.",
+   "s": "This pump is cheaper, | but the trade-off is | more frequent maintenance."
+  },
+  {
+   "p": "each one has its pros and cons",
+   "ar": "كل واحد له مميزاته وعيوبه",
+   "cue": "Both options have good and bad sides. Be fair.",
+   "s": "We compared both pumps, | and each one has its pros and cons."
+  },
+  {
+   "p": "it works the same way",
+   "ar": "بتشتغل بنفس الطريقة",
+   "cue": "The new unit is identical in function to the old one.",
+   "s": "The new labeler is bigger, | but it works the same way | as the old one.",
+   "n": "Not 'it works with the same way'."
+  },
+  {
+   "p": "it kicks in automatically",
+   "ar": "بتشتغل لوحدها",
+   "cue": "The backup starts by itself, without an operator.",
+   "s": "If the main pump fails, | the backup is ready, | and it kicks in automatically.",
+   "n": "Used for systems that start when needed."
+  },
+  {
+   "p": "it has nothing to do with",
+   "ar": "مالوش أي علاقة بـ",
+   "cue": "People blame the software, but it is completely unrelated.",
+   "s": "It has nothing to do with the software; | the belt is simply worn."
+  },
+  {
+   "p": "it feeds into the next stage",
+   "ar": "بيدخل على المرحلة اللي بعدها",
+   "cue": "The output of this machine goes directly to the following one.",
+   "s": "The blister comes out here, | and it feeds into the next stage."
+  },
+  {
+   "p": "what happens behind the scenes",
+   "ar": "اللي بيحصل ورا الكواليس",
+   "cue": "The screen looks simple. You want to show the hidden part.",
+   "s": "Let me show you what happens behind the scenes | when you press start."
+  }
+ ]
+}

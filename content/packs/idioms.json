@@ -1,22 +1,136 @@
-{"id":"idioms","title":"Meeting idioms","ar":"تعبيرات بتتقال في الاجتماعات","items":[
-{"p":"the bottom line is","ar":"الخلاصة إن","cue":"You want to say the most important point.","s":"The bottom line is | we can't release the batch without that test.","n":"Pause briefly after 'is', then say your main point."},
-{"p":"reinvent the wheel","ar":"نعيد اختراع حاجة موجودة","cue":"A solution already exists, so don't create it again.","s":"The other site has a good template, | so let's not reinvent the wheel.","n":"Usually negative: 'let's not reinvent the wheel'."},
-{"p":"keep me in the loop","ar":"خليني متابع معاكم","cue":"You want to receive all the updates.","s":"Please keep me in the loop | if anything changes with the delivery."},
-{"p":"at the end of the day","ar":"في الآخر المهم إن","cue":"After all the discussion, you say what really matters.","s":"At the end of the day, | patient safety comes first.","n":"Here it means 'finally, what matters', not the evening."},
-{"p":"the big picture","ar":"الصورة الكاملة","cue":"People are lost in small details and you want the overview.","s":"Let's step back for a minute | and look at the big picture."},
-{"p":"low-hanging fruit","ar":"المكاسب السهلة السريعة","cue":"You want to start with the easy improvements.","s":"Fixing the air leaks | is low-hanging fruit for saving energy.","n":"Always singular: 'fruit', not 'fruits'."},
-{"p":"get the ball rolling","ar":"نبدأ ونحرك الموضوع","cue":"You want to start the work now.","s":"Let's get the ball rolling | with a short kickoff meeting on Sunday."},
-{"p":"touch base next week","ar":"نتكلم سريعا الأسبوع الجاي","cue":"You suggest a short talk with a colleague in a few days.","s":"Let's touch base next week | and see where the project stands.","n":"No 'the': touch base, not 'touch the base'."},
-{"p":"up in the air","ar":"لسه مش محسوم","cue":"Nothing is decided yet.","s":"The shutdown dates are still up in the air, | so don't book anything."},
-{"p":"easier said than done","ar":"الكلام سهل بس التنفيذ صعب","cue":"The idea sounds simple, but in reality it is hard.","s":"Stopping the line every week | is easier said than done."},
-{"p":"a step in the right direction","ar":"خطوة كويسة لقدام","cue":"It's not perfect yet, but things are improving.","s":"Downtime is still high, | but this is a step in the right direction."},
-{"p":"back to square one","ar":"رجعنا لنقطة الصفر","cue":"The solution failed and you must start again.","s":"The new seal leaked too, | so we're back to square one.","n":"No 'the': not 'back to the square one'."},
-{"p":"cut corners","ar":"نكروت الشغل","cue":"Someone skips steps to save time or money.","s":"We're under pressure, | but we can't cut corners on cleaning validation.","n":"It is negative. Don't use it to mean 'find a faster way'."},
-{"p":"a win-win for everyone","ar":"مكسب لكل الأطراف","cue":"Both sides benefit from the idea.","s":"Training operators on basic maintenance | is a win-win for everyone."},
-{"p":"a game changer","ar":"حاجة هتفرق جدا","cue":"This new tool will completely transform how you work.","s":"For our maintenance team, | the vibration sensors are a game changer."},
-{"p":"the tip of the iceberg","ar":"ده الجزء الظاهر بس من المشكلة","cue":"The problem you see is only a small part.","s":"These three complaints | may be just the tip of the iceberg."},
-{"p":"the elephant in the room","ar":"المشكلة اللي الكل شايفها وساكت","cue":"Everybody avoids talking about one obvious problem.","s":"Let's talk about the elephant in the room, | which is the budget.","n":"Use it carefully. It can make people uncomfortable."},
-{"p":"in the same boat","ar":"كلنا في نفس الموقف","cue":"Other people have exactly your problem.","s":"Every site is waiting for parts, | so we're all in the same boat."},
-{"p":"play it by ear","ar":"نمشيها حسب الظروف","cue":"You don't fix a plan, you decide as things happen.","s":"We don't know how long the repair will take, | so let's play it by ear."},
-{"p":"a gray area","ar":"منطقة مش واضحة","cue":"The rule is not clear in this case.","s":"The procedure doesn't mention this situation, | so it's a gray area.","n":"Say 'gray area', not 'gray zone', in meetings."}
-]}
+{
+ "id": "idioms",
+ "title": "Meeting idioms",
+ "ar": "تعبيرات بتتقال في الاجتماعات",
+ "items": [
+  {
+   "p": "the bottom line is",
+   "ar": "الخلاصة إن",
+   "cue": "You want to say the most important point.",
+   "s": "The bottom line is | we can't release the batch without that test.",
+   "n": "Pause briefly after 'is', then say your main point."
+  },
+  {
+   "p": "reinvent the wheel",
+   "ar": "نعيد اختراع حاجة موجودة",
+   "cue": "A solution already exists, so don't create it again.",
+   "s": "The other site has a good template, | so let's not reinvent the wheel.",
+   "n": "Usually negative: 'let's not reinvent the wheel'."
+  },
+  {
+   "p": "keep me in the loop",
+   "ar": "خليني متابع معاكم",
+   "cue": "You want to receive all the updates.",
+   "s": "Please keep me in the loop | if anything changes with the delivery."
+  },
+  {
+   "p": "at the end of the day",
+   "ar": "في الآخر المهم إن",
+   "cue": "It sounds like evening, but it means when everything is considered.",
+   "s": "At the end of the day, | patient safety comes first.",
+   "n": "Here it means 'finally, what matters', not the evening."
+  },
+  {
+   "p": "the big picture",
+   "ar": "الصورة الكاملة",
+   "cue": "People are lost in small details and you want the overview.",
+   "s": "Let's step back for a minute | and look at the big picture."
+  },
+  {
+   "p": "low-hanging fruit",
+   "ar": "المكاسب السهلة السريعة",
+   "cue": "You want to start with the easy improvements.",
+   "s": "Fixing the air leaks | is low-hanging fruit for saving energy.",
+   "n": "Always singular: 'fruit', not 'fruits'."
+  },
+  {
+   "p": "get the ball rolling",
+   "ar": "نبدأ ونحرك الموضوع",
+   "cue": "You want to start the work now.",
+   "s": "Let's get the ball rolling | with a short kickoff meeting on Sunday."
+  },
+  {
+   "p": "touch base next week",
+   "ar": "نتكلم سريعا الأسبوع الجاي",
+   "cue": "You suggest a short talk with a colleague in a few days.",
+   "s": "Let's touch base next week | and see where the project stands.",
+   "n": "No 'the': touch base, not 'touch the base'."
+  },
+  {
+   "p": "up in the air",
+   "ar": "لسه مش محسوم",
+   "cue": "Nothing is decided yet.",
+   "s": "The shutdown dates are still up in the air, | so don't book anything."
+  },
+  {
+   "p": "easier said than done",
+   "ar": "الكلام سهل بس التنفيذ صعب",
+   "cue": "The idea sounds simple, but in reality it is hard.",
+   "s": "Stopping the line every week | is easier said than done."
+  },
+  {
+   "p": "a step in the right direction",
+   "ar": "خطوة كويسة لقدام",
+   "cue": "It's not perfect yet, but things are improving.",
+   "s": "Downtime is still high, | but this is a step in the right direction."
+  },
+  {
+   "p": "back to square one",
+   "ar": "رجعنا لنقطة الصفر",
+   "cue": "The solution failed and you must start again.",
+   "s": "The new seal leaked too, | so we're back to square one.",
+   "n": "No 'the': not 'back to the square one'."
+  },
+  {
+   "p": "cut corners",
+   "ar": "نكروت الشغل",
+   "cue": "Someone skips steps to save time or money.",
+   "s": "We're under pressure, | but we can't cut corners on cleaning validation.",
+   "n": "It is negative. Don't use it to mean 'find a faster way'."
+  },
+  {
+   "p": "a win-win for everyone",
+   "ar": "مكسب لكل الأطراف",
+   "cue": "Both sides benefit from the idea.",
+   "s": "Training operators on basic maintenance | is a win-win for everyone."
+  },
+  {
+   "p": "a game changer",
+   "ar": "حاجة هتفرق جدا",
+   "cue": "This new tool will completely transform how you work.",
+   "s": "For our maintenance team, | the vibration sensors are a game changer."
+  },
+  {
+   "p": "the tip of the iceberg",
+   "ar": "ده الجزء الظاهر بس من المشكلة",
+   "cue": "The problem you see is only a small part.",
+   "s": "These three complaints | may be just the tip of the iceberg."
+  },
+  {
+   "p": "the elephant in the room",
+   "ar": "المشكلة اللي الكل شايفها وساكت",
+   "cue": "Everybody avoids talking about one obvious problem.",
+   "s": "Let's talk about the elephant in the room, | which is the budget.",
+   "n": "Use it carefully. It can make people uncomfortable."
+  },
+  {
+   "p": "in the same boat",
+   "ar": "كلنا في نفس الموقف",
+   "cue": "Other people have exactly your problem.",
+   "s": "Every site is waiting for parts, | so we're all in the same boat."
+  },
+  {
+   "p": "play it by ear",
+   "ar": "نمشيها حسب الظروف",
+   "cue": "You don't fix a plan, you decide as things happen.",
+   "s": "We don't know how long the repair will take, | so let's play it by ear."
+  },
+  {
+   "p": "a gray area",
+   "ar": "منطقة مش واضحة",
+   "cue": "The rule is not clear in this case.",
+   "s": "The procedure doesn't mention this situation, | so it's a gray area.",
+   "n": "Say 'gray area', not 'gray zone', in meetings."
+  }
+ ]
+}

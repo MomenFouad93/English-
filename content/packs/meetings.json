@@ -1,22 +1,138 @@
-{"id":"meetings","title":"Run the meeting","ar":"إدارة الاجتماع","items":[
-{"p":"let's get started","ar":"يلا نبدأ","cue":"Everyone has joined, and you want to open the meeting.","s":"I think everyone is here, | so let's get started."},
-{"p":"can I jump in here","ar":"ممكن أدخل في الكلام هنا","cue":"You want to interrupt politely and add your point.","s":"Sorry, can I jump in here? | I have an update on the filling line.","n":"Friendly way to interrupt. Say it, then speak without waiting too long."},
-{"p":"let's move on to the next point","ar":"ننقل على النقطة اللي بعدها","cue":"This topic is finished, and you want to continue the agenda.","s":"If there are no more questions, | let's move on to the next point.","n":"Not 'move to the next point on'. Keep 'move on to' together."},
-{"p":"we're getting off topic","ar":"إحنا بنخرج عن الموضوع","cue":"People are discussing things that are not on the agenda.","s":"This is useful, but we're getting off topic. | Let's go back to the audit plan."},
-{"p":"let's take this offline","ar":"نكمل الموضوع ده بعد الاجتماع","cue":"Two people should discuss this detail later, outside the meeting.","s":"This needs more detail than we have time for, | so let's take this offline.","n":"It means discuss separately later, not disconnect the internet."},
-{"p":"who's going to own this","ar":"مين هيبقى مسؤول عن ده","cue":"A task needs one responsible person, and you ask for a name.","s":"We agreed to update the checklist. | Who's going to own this?"},
-{"p":"push the meeting back","ar":"نأجل الاجتماع لوقت بعد كده","cue":"You want to move your appointment to a later time.","s":"Can we push the meeting back | to Thursday afternoon?","n":"Push back means later. Bring forward means earlier."},
-{"p":"let's go around the table","ar":"كل واحد يقول اللي عنده بالدور","cue":"You want each person to speak, one after the other.","s":"Let's go around the table | and hear one update from each department.","n":"People also say this in online meetings."},
-{"p":"the purpose of today's meeting","ar":"الهدف من اجتماع النهارده","cue":"You explain why you called everyone together this morning.","s":"The purpose of today's meeting | is to agree on the shutdown plan."},
-{"p":"let me share my screen","ar":"هشارك الشاشة بتاعتي","cue":"On a call, you want everyone to see your slides.","s":"Let me share my screen | so you can see the latest OEE results."},
-{"p":"let's recap the action items","ar":"نراجع المهام المتفق عليها","cue":"Before closing, you want to review who will do what.","s":"Before we finish, let's recap the action items | and the due dates.","n":"Say 'recap', short for recapitulate. Nobody says the long form."},
-{"p":"let me finish my point","ar":"خليني أكمل فكرتي","cue":"Someone cuts you off, and you want to complete your idea.","s":"Just let me finish my point, | and then I'll take your question."},
-{"p":"we're running out of time","ar":"الوقت قرب يخلص","cue":"Only a few minutes are left, and the agenda is not finished.","s":"We're running out of time, | so let's focus on the two urgent issues.","n":"Not 'the time is finishing'."},
-{"p":"can everyone hear me","ar":"كلكم سامعيني","cue":"You join an online call and check your microphone.","s":"Good morning from the maintenance office. | Can everyone hear me?"},
-{"p":"let's park that for now","ar":"نركن الموضوع ده دلوقتي","cue":"A good idea comes up, but you want to leave it for later.","s":"Let's park that for now | and come back to it next week.","n":"Polite way to stop a topic without saying no."},
-{"p":"I'll send out the minutes","ar":"هبعت محضر الاجتماع","cue":"You promise to email the written notes after the discussion.","s":"I'll send out the minutes | by the end of the day.","n":"Minutes here are the written notes, not time."},
-{"p":"is there anything else to add","ar":"في حد عنده إضافة تانية","cue":"You give people a last chance to speak before closing.","s":"Is there anything else to add | before we close the safety review?"},
-{"p":"let's wrap it up","ar":"نقفل الاجتماع بقى","cue":"It is time to end the meeting.","s":"We've covered all the points, | so let's wrap it up here."},
-{"p":"I have a hard stop","ar":"لازم أمشي في معاد محدد","cue":"You must leave at a fixed time because of another commitment.","s":"Just so you know, I have a hard stop | at eleven for the production review.","n":"Say it at the start of the meeting, not at the end."},
-{"p":"thanks for making the time","ar":"شكرا إنكم فضيتوا نفسكم","cue":"You show appreciation to busy people who attended.","s":"Thanks for making the time today. | I know the plant is very busy.","n":"Not 'thanks for giving me from your time'."}
-]}
+{
+ "id": "meetings",
+ "title": "Run the meeting",
+ "ar": "إدارة الاجتماع",
+ "items": [
+  {
+   "p": "let's get started",
+   "ar": "يلا نبدأ",
+   "cue": "Everyone has joined, and you want to open the meeting.",
+   "s": "I think everyone is here, | so let's get started."
+  },
+  {
+   "p": "can I jump in here",
+   "ar": "ممكن أدخل في الكلام هنا",
+   "cue": "You want to interrupt politely and add your point.",
+   "s": "Sorry, can I jump in here? | I have an update on the filling line.",
+   "n": "Friendly way to interrupt. Say it, then speak without waiting too long."
+  },
+  {
+   "p": "let's move on to the next point",
+   "ar": "ننقل على النقطة اللي بعدها",
+   "cue": "This topic is finished, and you want to continue the agenda.",
+   "s": "If there are no more questions, | let's move on to the next point.",
+   "n": "Not 'move to the next point on'. Keep 'move on to' together."
+  },
+  {
+   "p": "we're getting off topic",
+   "ar": "إحنا بنخرج عن الموضوع",
+   "cue": "People are discussing things that are not on the agenda.",
+   "s": "This is useful, but we're getting off topic. | Let's go back to the audit plan."
+  },
+  {
+   "p": "let's take this offline",
+   "ar": "نكمل الموضوع ده بعد الاجتماع",
+   "cue": "Two people should discuss this detail later, outside the meeting.",
+   "s": "This needs more detail than we have time for, | so let's take this offline.",
+   "n": "It means discuss separately later, not disconnect the internet."
+  },
+  {
+   "p": "who's going to own this",
+   "ar": "مين هيبقى مسؤول عن ده",
+   "cue": "A task needs one responsible person, and you ask for a name.",
+   "s": "We agreed to update the checklist. | Who's going to own this?"
+  },
+  {
+   "p": "push the meeting back",
+   "ar": "نأجل الاجتماع لوقت بعد كده",
+   "cue": "You want to move your appointment to a later time.",
+   "s": "Can we push the meeting back | to Thursday afternoon?",
+   "n": "Push back means later. Bring forward means earlier."
+  },
+  {
+   "p": "let's go around the table",
+   "ar": "كل واحد يقول اللي عنده بالدور",
+   "cue": "You want each person to speak, one after the other.",
+   "s": "Let's go around the table | and hear one update from each department.",
+   "n": "People also say this in online meetings."
+  },
+  {
+   "p": "the purpose of today's meeting",
+   "ar": "الهدف من اجتماع النهارده",
+   "cue": "You explain why you called everyone together this morning.",
+   "s": "The purpose of today's meeting | is to agree on the shutdown plan."
+  },
+  {
+   "p": "let me share my screen",
+   "ar": "هشارك الشاشة بتاعتي",
+   "cue": "On a call, you want everyone to see your slides.",
+   "s": "Let me share my screen | so you can see the latest OEE results."
+  },
+  {
+   "p": "let's recap the action items",
+   "ar": "نراجع المهام المتفق عليها",
+   "cue": "Before closing, you want to review who will do what.",
+   "s": "Before we finish, let's recap the action items | and the due dates.",
+   "n": "'Recap' is short for 'recapitulate', which is rare in everyday speech."
+  },
+  {
+   "p": "let me finish my point",
+   "ar": "خليني أكمل فكرتي",
+   "cue": "Someone cuts you off, and you want to complete your idea.",
+   "s": "Just let me finish my point, | and then I'll take your question."
+  },
+  {
+   "p": "we're running out of time",
+   "ar": "الوقت قرب يخلص",
+   "cue": "Only a few minutes are left, and the agenda is not finished.",
+   "s": "We're running out of time, | so let's focus on the two urgent issues.",
+   "n": "Not 'the time is finishing'."
+  },
+  {
+   "p": "can everyone hear me",
+   "ar": "كلكم سامعيني",
+   "cue": "You join an online call and check your microphone.",
+   "s": "Good morning from the maintenance office. | Can everyone hear me?"
+  },
+  {
+   "p": "let's park that for now",
+   "ar": "نركن الموضوع ده دلوقتي",
+   "cue": "A good idea comes up, but you want to leave it for later.",
+   "s": "Let's park that for now | and come back to it next week.",
+   "n": "Polite way to stop a topic without saying no."
+  },
+  {
+   "p": "I'll send out the minutes",
+   "ar": "هبعت محضر الاجتماع",
+   "cue": "You promise to email the written notes after the discussion.",
+   "s": "I'll send out the minutes | by the end of the day.",
+   "n": "Minutes here are the written notes, not time."
+  },
+  {
+   "p": "is there anything else to add",
+   "ar": "في حد عنده إضافة تانية",
+   "cue": "You give people a last chance to speak before closing.",
+   "s": "Is there anything else to add | before we close the safety review?"
+  },
+  {
+   "p": "let's wrap it up",
+   "ar": "نقفل الاجتماع بقى",
+   "cue": "It is time to end the meeting.",
+   "s": "We've covered all the points, | so let's wrap it up here."
+  },
+  {
+   "p": "I have a hard stop",
+   "ar": "لازم أمشي في معاد محدد",
+   "cue": "You must leave at a fixed time because of another commitment.",
+   "s": "Just so you know, I have a hard stop | at eleven for the production review.",
+   "n": "Say it at the start of the meeting, not at the end."
+  },
+  {
+   "p": "thanks for making the time",
+   "ar": "شكرا إنكم فضيتوا نفسكم",
+   "cue": "You show appreciation to busy people who attended.",
+   "s": "Thanks for making the time today. | I know the plant is very busy.",
+   "n": "Not 'thanks for giving me from your time'."
+  }
+ ]
+}

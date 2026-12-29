@@ -1,22 +1,134 @@
-{"id":"numbers","title":"Present data and results","ar":"تعرض أرقام ونتايج","items":[
-{"p":"as you can see here","ar":"زي ما انتم شايفين هنا","cue":"Direct people's eyes to a point on your slide.","s":"As you can see here, | downtime dropped sharply | after the overhaul.","n":"Not 'as you see in here'."},
-{"p":"what stands out is","ar":"أكتر حاجة ملفتة هي","cue":"Highlight the most noticeable point in the chart.","s":"What stands out is | the spike in short stops | on night shift."},
-{"p":"compared to last year","ar":"مقارنة بالسنة اللي فاتت","cue":"Contrast these figures with the previous twelve months.","s":"Breakdowns are down by a third | compared to last year.","n":"Not 'comparing to last year'."},
-{"p":"it went up by ten percent","ar":"زادت عشرة في المية","cue":"Output grew by one tenth last month. State the increase.","s":"Output was flat last quarter, | but in May it went up by ten percent.","n":"Use 'by' for the change, 'to' for the final value."},
-{"p":"it's trending up","ar":"ماشي في الزيادة","cue":"The result gets higher every month. Describe the direction.","s":"OEE was flat until June, | and now it's trending up."},
-{"p":"we're ahead of target","ar":"إحنا سابقين الهدف","cue":"Your results are better than the goal. Announce it.","s":"We're ahead of target on OEE | for the third month in a row."},
-{"p":"we fell short of the goal","ar":"ما وصلناش للهدف","cue":"You did not reach the number you promised. Admit it.","s":"We fell short of the goal | because the filler was down for two days."},
-{"p":"over the past six months","ar":"خلال آخر ست شهور","cue":"Give the time period: half a year, up to today.","s":"Over the past six months, | we have cut waste by half.","n":"Use 'we have cut' with it, not 'we cut'."},
-{"p":"I don't have that number handy","ar":"الرقم ده مش معايا دلوقتي","cue":"Someone asks for a figure you did not bring. Be honest.","s":"I don't have that number handy, | but I'll send it this afternoon."},
-{"p":"break it down by line","ar":"نقسمها على كل خط","cue":"The total is too general. Ask for separate figures per area.","s":"Can you break it down by line, | so we see where we're losing time?"},
-{"p":"the bulk of it comes from","ar":"معظمه جاي من","cue":"Most of the losses have one source. Point to it.","s":"We lost forty hours, | and the bulk of it comes from changeovers."},
-{"p":"it paid for itself","ar":"جابت تمنها","cue":"The savings have already covered the cost of the machine.","s":"The new compressor was expensive, | but it paid for itself | in eight months.","n":"Paid for itself, not 'paid itself'."},
-{"p":"if we stay on this track","ar":"لو كملنا بنفس المعدل","cue":"Introduce a forecast based on the current pace.","s":"If we stay on this track, | we'll hit eighty percent | by December.","n":"Not 'if we will stay'. Use the present after if."},
-{"p":"it works out to about","ar":"بتطلع حوالي","cue":"You did the calculation. Introduce the approximate result.","s":"It works out to about | four hours of lost production | per week."},
-{"p":"a ballpark figure","ar":"رقم تقريبي","cue":"Your manager wants a rough estimate, not an exact amount.","s":"I can give you a ballpark figure today | and the exact cost on Monday."},
-{"p":"that's a one-off","ar":"دي حالة لمرة واحدة","cue":"A strange spike happened and will not repeat.","s":"Ignore the peak in March; | that's a one-off | caused by a power cut."},
-{"p":"how did you get that number","ar":"جبت الرقم ده منين","cue":"A figure looks strange. Ask about the calculation behind it.","s":"Eighty-five percent looks high; | how did you get that number?"},
-{"p":"it's leveled off","ar":"ثبت على كده","cue":"The curve was rising, but now it is flat.","s":"Energy use climbed all summer, | but now it's leveled off."},
-{"p":"take it with a grain of salt","ar":"ما تاخدهاش ثقة كاملة","cue":"The data is not very reliable. Warn people not to trust it.","s":"It's only one week of data, | so take it with a grain of salt.","n":"British speakers say 'a pinch of salt'."},
-{"p":"the numbers speak for themselves","ar":"الأرقام بتتكلم عن نفسها","cue":"The results are so clear they need no explanation.","s":"Zero rejects in two weeks; | the numbers speak for themselves."}
-]}
+{
+ "id": "numbers",
+ "title": "Present data and results",
+ "ar": "تعرض أرقام ونتايج",
+ "items": [
+  {
+   "p": "as you can see here",
+   "ar": "زي ما انتم شايفين هنا",
+   "cue": "Direct people's eyes to a point on your slide.",
+   "s": "As you can see here, | downtime dropped sharply | after the overhaul.",
+   "n": "Not 'as you see in here'."
+  },
+  {
+   "p": "what stands out is",
+   "ar": "أكتر حاجة ملفتة هي",
+   "cue": "Highlight the most noticeable point in the chart.",
+   "s": "What stands out is | the spike in short stops | on night shift."
+  },
+  {
+   "p": "compared to last year",
+   "ar": "مقارنة بالسنة اللي فاتت",
+   "cue": "Contrast these figures with the previous twelve months.",
+   "s": "Breakdowns are down by a third | compared to last year.",
+   "n": "Not 'comparing to last year'."
+  },
+  {
+   "p": "it went up by ten percent",
+   "ar": "زادت عشرة في المية",
+   "cue": "Output grew by one tenth last month. State the increase.",
+   "s": "Output was flat last quarter, | but in May it went up by ten percent.",
+   "n": "Use 'by' for the change, 'to' for the final value."
+  },
+  {
+   "p": "it's trending up",
+   "ar": "ماشي في الزيادة",
+   "cue": "The result gets higher every month. Describe the direction.",
+   "s": "OEE was flat until June, | and now it's trending up."
+  },
+  {
+   "p": "we're ahead of target",
+   "ar": "إحنا سابقين الهدف",
+   "cue": "Your results are better than the goal. Announce it.",
+   "s": "We're ahead of target on OEE | for the third month in a row."
+  },
+  {
+   "p": "we fell short of the goal",
+   "ar": "ما وصلناش للهدف",
+   "cue": "You did not reach the number you promised. Admit it.",
+   "s": "We fell short of the goal | because the filler was down for two days."
+  },
+  {
+   "p": "over the past six months",
+   "ar": "خلال آخر ست شهور",
+   "cue": "Give the time period: half a year, up to today.",
+   "s": "Over the past six months, | we have cut waste by half.",
+   "n": "Usually goes with the present perfect: 'we have cut'."
+  },
+  {
+   "p": "I don't have that number handy",
+   "ar": "الرقم ده مش معايا دلوقتي",
+   "cue": "Someone asks for a figure you did not bring. Be honest.",
+   "s": "I don't have that number handy, | but I'll send it this afternoon."
+  },
+  {
+   "p": "break it down by line",
+   "ar": "نقسمها على كل خط",
+   "cue": "The total is too general. Ask for separate figures per area.",
+   "s": "Can you break it down by line, | so we see where we're losing time?"
+  },
+  {
+   "p": "the bulk of it comes from",
+   "ar": "معظمه جاي من",
+   "cue": "Most of the losses have one source. Point to it.",
+   "s": "We lost forty hours, | and the bulk of it comes from changeovers."
+  },
+  {
+   "p": "it paid for itself",
+   "ar": "جابت تمنها",
+   "cue": "The savings have already covered the cost of the machine.",
+   "s": "The new compressor was expensive, | but it paid for itself | in eight months.",
+   "n": "Paid for itself, not 'paid itself'."
+  },
+  {
+   "p": "if we stay on this track",
+   "ar": "لو كملنا بنفس المعدل",
+   "cue": "Introduce a forecast based on the current pace.",
+   "s": "If we stay on this track, | we'll hit eighty percent | by December.",
+   "n": "Not 'if we will stay'. Use the present after if."
+  },
+  {
+   "p": "it works out to about",
+   "ar": "بتطلع حوالي",
+   "cue": "You did the calculation. Introduce the approximate result.",
+   "s": "It works out to about | four hours of lost production | per week."
+  },
+  {
+   "p": "a ballpark figure",
+   "ar": "رقم تقريبي",
+   "cue": "Your manager wants a rough estimate, not an exact amount.",
+   "s": "I can give you a ballpark figure today | and the exact cost on Monday."
+  },
+  {
+   "p": "that's a one-off",
+   "ar": "دي حالة لمرة واحدة",
+   "cue": "A strange spike happened and will not repeat.",
+   "s": "Ignore the peak in March; | that's a one-off | caused by a power cut."
+  },
+  {
+   "p": "how did you get that number",
+   "ar": "جبت الرقم ده منين",
+   "cue": "A figure looks strange. Ask about the calculation behind it.",
+   "s": "Eighty-five percent looks high; | how did you get that number?"
+  },
+  {
+   "p": "it's leveled off",
+   "ar": "ثبت على كده",
+   "cue": "The curve was rising, but now it is flat.",
+   "s": "Energy use climbed all summer, | but now it's leveled off."
+  },
+  {
+   "p": "take it with a grain of salt",
+   "ar": "خدها بحذر، مش مضمونة أوي",
+   "cue": "The data is not very reliable. Warn people not to trust it.",
+   "s": "It's only one week of data, | so take it with a grain of salt.",
+   "n": "British speakers say 'a pinch of salt'."
+  },
+  {
+   "p": "the numbers speak for themselves",
+   "ar": "الأرقام بتتكلم عن نفسها",
+   "cue": "The results are so clear they need no explanation.",
+   "s": "Zero rejects in two weeks; | the numbers speak for themselves."
+  }
+ ]
+}

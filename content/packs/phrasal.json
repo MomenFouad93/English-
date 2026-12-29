@@ -1,22 +1,136 @@
-{"id":"phrasal","title":"Phrasal verbs you hear daily","ar":"أفعال مركبة بتسمعها كل يوم","items":[
-{"p":"follow up on that","ar":"أتابع الموضوع ده","cue":"You promise to check this topic again later.","s":"I'll follow up on that | with the supplier this afternoon.","n":"Keep 'on': not 'follow up that'."},
-{"p":"look into it","ar":"أبحث في الموضوع وأشوف السبب","cue":"You don't know the cause yet, but you will investigate.","s":"The alarm came back last night, | so we'll look into it now.","n":"'Look into' means investigate. 'Look at' only means see."},
-{"p":"sort it out","ar":"أحلها وأظبطها","cue":"There is a problem and you promise to solve it.","s":"Don't worry about the access card, | I'll sort it out today.","n":"'It' goes in the middle: not 'sort out it'."},
-{"p":"figure out what happened","ar":"نفهم إيه اللي حصل","cue":"You need to understand the reason for the failure.","s":"Give us an hour | to figure out what happened to the pump.","n":"Not 'figure out what did happen'."},
-{"p":"set up a quick call","ar":"نرتب مكالمة سريعة","cue":"You want to arrange a short phone conversation.","s":"Let's set up a quick call | with the vendor tomorrow morning."},
-{"p":"fill me in","ar":"تحكيلي اللي فاتني","cue":"You missed the meeting and want the details.","s":"I was on the line this morning, | so can you fill me in?","n":"Fill me in on the details, not 'fill me the details'."},
-{"p":"go over the report","ar":"نراجع التقرير سوا","cue":"You want to review the document together.","s":"Can we go over the report | before I send it to quality?"},
-{"p":"deal with it myself","ar":"أتصرف فيها بنفسي","cue":"You will handle the problem personally, without help.","s":"The team is busy with the audit, | so I'll deal with it myself.","n":"Deal with it, not 'deal it' or 'deal by it'."},
-{"p":"come up with a solution","ar":"نوصل لحل","cue":"The team must find an answer to the problem.","s":"We have until Thursday | to come up with a solution for the leak."},
-{"p":"fill out the form","ar":"نملا الاستمارة","cue":"You must complete a paper with your information.","s":"Please fill out the form | before you enter the clean area."},
-{"p":"point out one thing","ar":"ألفت النظر لحاجة واحدة","cue":"You want to draw attention to a single detail.","s":"I'd like to point out one thing | before we close this topic."},
-{"p":"carry out the inspection","ar":"ينفذوا الفحص","cue":"Your team will do the check on the equipment.","s":"Two technicians will carry out the inspection | before the next batch."},
-{"p":"take over from me","ar":"يستلم الشغل مكاني","cue":"A colleague will continue your work when you leave.","s":"I'm on leave next week, | so my colleague will take over from me."},
-{"p":"call off the training","ar":"نلغي التدريب","cue":"You cancel the course completely.","s":"Half the team is sick today, | so we have to call off the training.","n":"'Call off' means cancel. 'Put off' means delay."},
-{"p":"turn it back on","ar":"نشغلها تاني","cue":"The repair is finished, so the machine can run again.","s":"We've replaced the fuse, | so you can turn it back on now.","n":"Not 'open the machine'. We turn machines on and off."},
-{"p":"speed things up","ar":"نسرع الشغل شوية","cue":"The process is too slow and you want it faster.","s":"What can we do | to speed things up on the packaging line?"},
-{"p":"cut down on waste","ar":"نقلل الهدر","cue":"You want to throw away less material.","s":"The new machine settings should help us | cut down on waste.","n":"Don't forget 'on': cut down on waste."},
-{"p":"try it out first","ar":"نجربه الأول","cue":"You want to test the new tool before you buy it.","s":"Before we order ten of them, | let's try it out first."},
-{"p":"keep up with demand","ar":"نلاحق على الطلب","cue":"The line must produce as fast as customers order.","s":"With only one line running, | we can't keep up with demand."},
-{"p":"turn it down","ar":"نرفض العرض","cue":"You received an offer and you say no.","s":"The quote was far too high, | so we had to turn it down."}
-]}
+{
+ "id": "phrasal",
+ "title": "Phrasal verbs you hear daily",
+ "ar": "أفعال مركبة بتسمعها كل يوم",
+ "items": [
+  {
+   "p": "follow up on that",
+   "ar": "أتابع الموضوع ده",
+   "cue": "You promise to check this topic again later.",
+   "s": "I'll follow up on that | with the supplier this afternoon.",
+   "n": "Keep 'on': not 'follow up that'."
+  },
+  {
+   "p": "look into it",
+   "ar": "أبحث في الموضوع وأشوف السبب",
+   "cue": "You don't know the cause yet, but you will investigate.",
+   "s": "The alarm came back last night, | so we'll look into it now.",
+   "n": "'Look into' means investigate the cause. It is deeper than 'look at'."
+  },
+  {
+   "p": "sort it out",
+   "ar": "أحلها وأظبطها",
+   "cue": "There is a problem and you promise to solve it.",
+   "s": "Don't worry about the access card, | I'll sort it out today.",
+   "n": "'It' goes in the middle: not 'sort out it'."
+  },
+  {
+   "p": "figure out what happened",
+   "ar": "نفهم إيه اللي حصل",
+   "cue": "Something strange occurred, and you need an hour to understand it.",
+   "s": "Give us an hour | to figure out what happened to the pump.",
+   "n": "Not 'figure out what did happen'."
+  },
+  {
+   "p": "set up a quick call",
+   "ar": "نرتب مكالمة سريعة",
+   "cue": "You want to arrange a short phone conversation.",
+   "s": "Let's set up a quick call | with the vendor tomorrow morning."
+  },
+  {
+   "p": "fill me in",
+   "ar": "تحكيلي اللي فاتني",
+   "cue": "You missed the meeting and want the details.",
+   "s": "I was on the line this morning, | so can you fill me in?",
+   "n": "Fill me in on the details, not 'fill me the details'."
+  },
+  {
+   "p": "go over the report",
+   "ar": "نراجع التقرير سوا",
+   "cue": "You want to review the document together.",
+   "s": "Can we go over the report | before I send it to quality?"
+  },
+  {
+   "p": "deal with it myself",
+   "ar": "أتصرف فيها بنفسي",
+   "cue": "You will handle the problem personally, without help.",
+   "s": "The team is busy with the audit, | so I'll deal with it myself.",
+   "n": "Deal with it, not 'deal it' or 'deal by it'."
+  },
+  {
+   "p": "come up with a solution",
+   "ar": "نوصل لحل",
+   "cue": "The team must find an answer to the problem.",
+   "s": "We have until Thursday | to come up with a solution for the leak."
+  },
+  {
+   "p": "fill out the form",
+   "ar": "نملا الاستمارة",
+   "cue": "You must complete a paper with your information.",
+   "s": "Please fill out the form | before you enter the clean area."
+  },
+  {
+   "p": "point out one thing",
+   "ar": "ألفت النظر لحاجة واحدة",
+   "cue": "You want to draw attention to a single detail.",
+   "s": "I'd like to point out one thing | before we close this topic."
+  },
+  {
+   "p": "carry out the inspection",
+   "ar": "ينفذوا الفحص",
+   "cue": "Your team will do the check on the equipment.",
+   "s": "Two technicians will carry out the inspection | before the next batch."
+  },
+  {
+   "p": "take over from me",
+   "ar": "يستلم الشغل مكاني",
+   "cue": "A colleague will continue your work when you leave.",
+   "s": "I'm on leave next week, | so my colleague will take over from me."
+  },
+  {
+   "p": "call off the training",
+   "ar": "نلغي التدريب",
+   "cue": "You cancel the course completely.",
+   "s": "Half the team is sick today, | so we have to call off the training.",
+   "n": "'Call off' means cancel. 'Put off' means delay."
+  },
+  {
+   "p": "turn it back on",
+   "ar": "نشغلها تاني",
+   "cue": "The repair is finished, so the machine can run again.",
+   "s": "We've replaced the fuse, | so you can turn it back on now.",
+   "n": "Not 'open the machine'. We turn machines on and off."
+  },
+  {
+   "p": "speed things up",
+   "ar": "نسرع الشغل شوية",
+   "cue": "The process is too slow and you want it faster.",
+   "s": "What can we do | to speed things up on the packaging line?"
+  },
+  {
+   "p": "cut down on waste",
+   "ar": "نقلل الهدر",
+   "cue": "You want to throw away less material.",
+   "s": "The new machine settings should help us | cut down on waste.",
+   "n": "Don't forget 'on': cut down on waste."
+  },
+  {
+   "p": "try it out first",
+   "ar": "نجربه الأول",
+   "cue": "You want to test the new tool before you buy it.",
+   "s": "Before we order ten of them, | let's try it out first."
+  },
+  {
+   "p": "keep up with demand",
+   "ar": "نلاحق على الطلب",
+   "cue": "The line must produce as fast as customers order.",
+   "s": "With only one line running, | we can't keep up with demand."
+  },
+  {
+   "p": "turn it down",
+   "ar": "نرفض العرض",
+   "cue": "You received an offer and you say no.",
+   "s": "The quote was far too high, | so we had to turn it down."
+  }
+ ]
+}

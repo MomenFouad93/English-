@@ -1,22 +1,134 @@
-{"id":"suppliers","title":"Suppliers and negotiation","ar":"الموردين والتفاوض","items":[
-{"p":"how soon can you deliver","ar":"تقدر تورد امتى بأسرع وقت","cue":"Ask the supplier for the earliest date your parts can arrive.","s":"How soon can you deliver | if we place the order this week?","n":"Not 'how soon you can deliver'."},
-{"p":"send us a revised quote","ar":"ابعت لنا عرض سعر معدل","cue":"The scope changed, so you need an updated price offer.","s":"Please send us a revised quote | without the installation work."},
-{"p":"where does our order stand","ar":"طلبنا وصل لفين","cue":"You have heard nothing from the supplier. Ask for a status update.","s":"Good morning, | where does our order stand | after the customs delay?"},
-{"p":"we need a firm date","ar":"محتاجين تاريخ مؤكد","cue":"The supplier keeps saying soon. Insist on an exact day.","s":"Soon is not enough for us; | we need a firm date for delivery."},
-{"p":"what's included in the price","ar":"السعر شامل إيه","cue":"You see one total figure. Ask what it covers.","s":"What's included in the price, | and what do we pay for separately?"},
-{"p":"is that your best price","ar":"ده آخر سعر عندك؟","cue":"You think they can still go lower. Ask directly.","s":"Before I take this to finance, | is that your best price?","n":"Not 'last price'. Say 'best price'."},
-{"p":"it's over our budget","ar":"ده أعلى من ميزانيتنا","cue":"The offer costs more than you are allowed to spend.","s":"We like the machine, | but it's over our budget | by twenty percent."},
-{"p":"that's out of scope","ar":"ده بره نطاق الشغل","cue":"The extra job was never part of the contract.","s":"We can move the pipes, | but that's out of scope | and will cost extra."},
-{"p":"it's two weeks overdue","ar":"متأخر أسبوعين","cue":"The parts should have arrived fourteen days ago. Complain.","s":"The gearbox was promised for May, | and it's two weeks overdue.","n":"Not 'it's late two weeks'."},
-{"p":"put that in writing","ar":"اكتب لي الكلام ده رسمي","cue":"The supplier made a verbal promise. You want it by email.","s":"Thanks for the offer; | could you put that in writing today?"},
-{"p":"meet us halfway","ar":"نتقابل في النص","cue":"You disagree on price. Ask the supplier to compromise.","s":"If you can meet us halfway on price, | we'll sign today."},
-{"p":"this can't slip any further","ar":"مينفعش يتأخر أكتر من كده","cue":"The deadline already moved twice. Refuse another delay firmly.","s":"Production starts in June, | so this can't slip any further.","n":"Firm but polite: you push the date, not the person."},
-{"p":"we can't accept it as is","ar":"مش هنقدر نستلمها بحالتها دي","cue":"The machine still has defects at site handover. Refuse politely.","s":"The site acceptance test failed, | so we can't accept it as is."},
-{"p":"hold off on payment","ar":"نأجل الدفع","cue":"The work is incomplete. Delay sending the money.","s":"We'll hold off on payment | until the punch list is closed.","n":"Follow it with a noun or an ing verb."},
-{"p":"we're looking at other options","ar":"بنشوف بدايل تانية","cue":"Hint politely that a competitor may win the deal.","s":"To be fair with you, | we're looking at other options as well.","n":"A polite way to add pressure without a threat."},
-{"p":"who covers the shipping","ar":"الشحن على حساب مين","cue":"Ask which side pays for transport.","s":"Who covers the shipping | if the part goes back under warranty?","n":"Not 'who does cover'."},
-{"p":"throw in the spare parts","ar":"تدينا قطع الغيار فوق البيعة","cue":"Ask for some extra components for free with the machine.","s":"If we order two machines, | can you throw in the spare parts?"},
-{"p":"compare apples to apples","ar":"نقارن على نفس الأساس","cue":"Two offers have different content. You want to judge them fairly.","s":"Use the same template | so we can compare apples to apples."},
-{"p":"escalate this to your manager","ar":"أصعد الموضوع لمديرك","cue":"The sales contact does not respond. Warn him you'll contact his boss.","s":"If nothing moves by Thursday, | I'll have to escalate this to your manager."},
-{"p":"that's a deal breaker","ar":"ده شرط يلغي الاتفاق","cue":"One condition is so bad that you would refuse the contract.","s":"No local service support? | I'm afraid that's a deal breaker for us."}
-]}
+{
+ "id": "suppliers",
+ "title": "Suppliers and negotiation",
+ "ar": "الموردين والتفاوض",
+ "items": [
+  {
+   "p": "how soon can you deliver",
+   "ar": "تقدر تورد امتى بأسرع وقت",
+   "cue": "Ask the supplier for the earliest date your parts can arrive.",
+   "s": "How soon can you deliver | if we place the order this week?",
+   "n": "Not 'how soon you can deliver'."
+  },
+  {
+   "p": "send us a revised quote",
+   "ar": "ابعت لنا عرض سعر معدل",
+   "cue": "The scope changed, so you need an updated price offer.",
+   "s": "Please send us a revised quote | without the installation work."
+  },
+  {
+   "p": "where does our order stand",
+   "ar": "طلبنا وصل لفين",
+   "cue": "You have heard nothing from the supplier. Ask for a status update.",
+   "s": "Good morning, | where does our order stand | after the customs delay?"
+  },
+  {
+   "p": "we need a firm date",
+   "ar": "محتاجين تاريخ مؤكد",
+   "cue": "The supplier keeps saying soon. Insist on an exact day.",
+   "s": "Soon is not enough for us; | we need a firm date for delivery."
+  },
+  {
+   "p": "what's included in the price",
+   "ar": "السعر شامل إيه",
+   "cue": "You see one total figure. Ask what it covers.",
+   "s": "What's included in the price, | and what do we pay for separately?"
+  },
+  {
+   "p": "is that your best price",
+   "ar": "ده آخر سعر عندك؟",
+   "cue": "You think they can still go lower. Ask directly.",
+   "s": "Before I take this to finance, | is that your best price?",
+   "n": "Not 'last price'. Say 'best price'."
+  },
+  {
+   "p": "it's over our budget",
+   "ar": "ده أعلى من ميزانيتنا",
+   "cue": "The offer costs more than you are allowed to spend.",
+   "s": "We like the machine, | but it's over our budget | by twenty percent."
+  },
+  {
+   "p": "that's out of scope",
+   "ar": "ده بره نطاق الشغل",
+   "cue": "The extra job was never part of the contract.",
+   "s": "We can move the pipes, | but that's out of scope | and will cost extra."
+  },
+  {
+   "p": "it's two weeks overdue",
+   "ar": "متأخر أسبوعين",
+   "cue": "The parts should have arrived fourteen days ago. Complain.",
+   "s": "The gearbox was promised for May, | and it's two weeks overdue.",
+   "n": "Not 'it's late two weeks'."
+  },
+  {
+   "p": "put that in writing",
+   "ar": "اكتب لي الكلام ده رسمي",
+   "cue": "The supplier made a verbal promise. You want it by email.",
+   "s": "Thanks for the offer; | could you put that in writing today?"
+  },
+  {
+   "p": "meet us halfway",
+   "ar": "قابلنا في نص السكة",
+   "cue": "You disagree on price. Ask the supplier to compromise.",
+   "s": "If you can meet us halfway on price, | we'll sign today."
+  },
+  {
+   "p": "this can't slip any further",
+   "ar": "مينفعش يتأخر أكتر من كده",
+   "cue": "The deadline already moved twice. Refuse another delay firmly.",
+   "s": "Production starts in June, | so this can't slip any further.",
+   "n": "Firm but polite: you push the date, not the person."
+  },
+  {
+   "p": "we can't accept it as is",
+   "ar": "مش هنقدر نستلمها بحالتها دي",
+   "cue": "The machine still has defects at site handover. Refuse politely.",
+   "s": "The site acceptance test failed, | so we can't accept it as is."
+  },
+  {
+   "p": "hold off on payment",
+   "ar": "نأجل الدفع",
+   "cue": "The work is incomplete. Delay sending the money.",
+   "s": "We'll hold off on payment | until the punch list is closed.",
+   "n": "Follow it with a noun or an ing verb."
+  },
+  {
+   "p": "we're looking at other options",
+   "ar": "بنشوف بدايل تانية",
+   "cue": "Hint politely that a competitor may win the deal.",
+   "s": "To be fair with you, | we're looking at other options as well.",
+   "n": "A polite way to add pressure without a threat."
+  },
+  {
+   "p": "who covers the shipping",
+   "ar": "الشحن على حساب مين",
+   "cue": "Ask which side pays for transport.",
+   "s": "Who covers the shipping | if the part goes back under warranty?",
+   "n": "Not 'who does cover'."
+  },
+  {
+   "p": "throw in the spare parts",
+   "ar": "تدينا قطع الغيار فوق البيعة",
+   "cue": "Ask for some extra components for free with the machine.",
+   "s": "If we order two machines, | can you throw in the spare parts?"
+  },
+  {
+   "p": "compare apples to apples",
+   "ar": "نقارن على نفس الأساس",
+   "cue": "Two offers have different content. You want to judge them fairly.",
+   "s": "Use the same template | so we can compare apples to apples."
+  },
+  {
+   "p": "escalate this to your manager",
+   "ar": "أصعد الموضوع لمديرك",
+   "cue": "The sales contact does not respond. Warn him you'll contact his boss.",
+   "s": "If nothing moves by Thursday, | I'll have to escalate this to your manager."
+  },
+  {
+   "p": "that's a deal breaker",
+   "ar": "ده شرط يلغي الاتفاق",
+   "cue": "One condition is so bad that you would refuse the contract.",
+   "s": "No local service support? | I'm afraid that's a deal breaker for us."
+  }
+ ]
+}

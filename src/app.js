@@ -60,6 +60,8 @@ if('speechSynthesis' in window){pickVoice();try{speechSynthesis.addEventListener
 function speak(text,rate=1){return new Promise(res=>{if(!('speechSynthesis' in window))return res(false);
   let done=false;const fin=v=>{if(!done){done=true;clearTimeout(tm);res(v)}},tm=setTimeout(()=>fin(false),3000+text.length*130/rate);
   try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='en-US';if(voice)u.voice=voice;u.rate=rate*.95;u.onend=()=>fin(true);u.onerror=()=>fin(false);speechSynthesis.speak(u)}catch(e){fin(false)}})}
+// iPhone: the player must first be started inside a tap, before any download
+document.addEventListener('click',()=>{if(!D&&player.paused){setSrc([silent(4)]);player.play().catch(()=>{})}},{capture:true,once:true});
 let playSeq=0;
 async function play(id,rate=1){ // plays one clip, resolves when finished
   if(D)return false;const q=++playSeq;endClip(false);
@@ -144,10 +146,12 @@ function follow(){ // runs with the screen locked too, because it hangs on timeu
   const t=D.P.time(),i=E.at(D.line,t),now=Date.now();
   if(D.P.playing()){if(D.wall){const w=Math.min(5,(now-D.wall)/1000);day().min+=w/60;D.tick+=w;if(D.tick>15){D.tick=0;save()}}D.wall=now}else D.wall=0;
   if(i===D.i)return;
-  const prev=D.line[D.i];
-  if(prev&&i===D.i+1&&prev.turn&&!D.said.has(D.i)){D.said.add(D.i);day().say++}
-  D.i=i;const s=D.line[i],u=D.pl.units[s.u];
-  if(prev&&D.pl.units[prev.u].item&&s.u!==prev.u&&s.u===prev.u+1){const pu=D.pl.units[prev.u];D.heard[pu.item]=(D.heard[pu.item]||0)+1}
+  // a seek sets D.i to -1, so everything between the last index and this one was really heard, even when a locked phone reports time rarely
+  if(D.i>=0&&i>D.i){
+    for(let k=D.i;k<i;k++)if(D.line[k].turn&&!D.said.has(k)){D.said.add(k);day().say++}
+    for(let u=D.line[D.i].u;u<D.line[i].u;u++){const it=D.pl.units[u].item;if(it)D.heard[it]=(D.heard[it]||0)+1}
+  }
+  D.i=i;const s=D.line[i];
   meta(s);paint();
 }
 function drawDrive(msg){

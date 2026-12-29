@@ -1,22 +1,136 @@
-{"id":"planning","title":"Plans, deadlines, priorities","ar":"الخطط والمواعيد والأولويات","items":[
-{"p":"when do you need it by","ar":"محتاجه لحد إمتى بالكتير","cue":"You ask a colleague what the latest acceptable day is.","s":"I can prepare the full report, | but when do you need it by?","n":"Keep 'by' at the end. It asks for the deadline."},
-{"p":"stick to the plan","ar":"نلتزم بالخطة","cue":"Someone wants changes, but you prefer what was agreed.","s":"We only have two days left, | so let's stick to the plan."},
-{"p":"my top priority","ar":"أهم حاجة عندي","cue":"This matters more to you than anything else.","s":"Getting line two back up | is my top priority today."},
-{"p":"make up for lost time","ar":"نعوض الوقت اللي ضاع","cue":"You are late, so you work faster to recover.","s":"The parts came late, | so we're adding a shift to make up for lost time.","n":"Don't forget 'for': make up for lost time."},
-{"p":"by the end of the week","ar":"قبل ما الأسبوع يخلص","cue":"The report will be ready on Friday at the latest.","s":"I'll send you the final report | by the end of the week.","n":"'By' means at the latest. 'Until' means continuing up to then."},
-{"p":"commit to that date","ar":"ألتزم بالميعاد ده","cue":"You are asked to promise a specific day.","s":"I can't commit to that date | until the supplier confirms delivery.","n":"Commit to a date, not 'commit with' or 'commit by'."},
-{"p":"a realistic timeline","ar":"جدول زمني منطقي","cue":"You want a schedule that the team can actually achieve.","s":"Before we promise anything, | let's agree on a realistic timeline."},
-{"p":"have a backup plan","ar":"يبقى عندنا خطة بديلة","cue":"You want another option in case the first one fails.","s":"If the supplier is late again, | we need to have a backup plan."},
-{"p":"we're short on people","ar":"عندنا نقص في الناس","cue":"Your team does not have enough staff.","s":"This week we're short on people, | so some routine jobs may slip.","n":"You can also say 'short on time' or 'short on parts'."},
-{"p":"a tight deadline","ar":"ميعاد تسليم ضيق","cue":"You have very little time to finish.","s":"I know it's a tight deadline, | but the audit is next Monday."},
-{"p":"build in some buffer","ar":"نسيب وقت احتياطي في الخطة","cue":"You want extra time in the plan for surprises.","s":"Let's build in some buffer | in case the validation takes longer."},
-{"p":"what should we tackle first","ar":"نبدأ بإيه الأول","cue":"There are many jobs, and you ask where to begin.","s":"We have six open issues, | so what should we tackle first?"},
-{"p":"bring it forward","ar":"نقدم الميعاد","cue":"You want to do the job earlier than planned.","s":"The line is free on Tuesday, | so can we bring it forward?","n":"This is the opposite of 'push it back'."},
-{"p":"during the planned shutdown","ar":"في وقت التوقف المخطط","cue":"The job will happen when the plant is stopped on purpose.","s":"We'll replace the main valve | during the planned shutdown in August."},
-{"p":"it can wait until tomorrow","ar":"ممكن يستنى لبكرة","cue":"This job is not urgent, so you leave it for one day.","s":"The corridor light is a small job, | it can wait until tomorrow.","n":"Not 'it can wait to tomorrow'."},
-{"p":"what could go wrong","ar":"إيه المشاكل اللي ممكن تحصل","cue":"Before the job, you ask the team about possible problems.","s":"Before we start the changeover, | let's list what could go wrong."},
-{"p":"we don't have the resources","ar":"معندناش الإمكانيات","cue":"There is not enough money or staff for this project.","s":"It's a great idea, | but we don't have the resources right now.","n":"Usually plural at work: 'resources'."},
-{"p":"free up some time","ar":"تفضي شوية وقت","cue":"You ask a colleague to make space in his calendar.","s":"Can you free up some time | to review the shutdown plan with me?"},
-{"p":"break it down into phases","ar":"نقسمه على مراحل","cue":"The project is too big, so you do it step by step.","s":"The upgrade is too big for one shutdown, | so let's break it down into phases."},
-{"p":"the worst-case scenario","ar":"أسوأ احتمال ممكن يحصل","cue":"You describe the most serious thing that could happen.","s":"In the worst-case scenario, | we lose two days of production.","n":"Say 'worst' with a clear T, not 'worse'."}
-]}
+{
+ "id": "planning",
+ "title": "Plans, deadlines, priorities",
+ "ar": "الخطط والمواعيد والأولويات",
+ "items": [
+  {
+   "p": "when do you need it by",
+   "ar": "محتاجه لحد إمتى بالكتير",
+   "cue": "You ask a colleague what the latest acceptable day is.",
+   "s": "I can prepare the full report, | but when do you need it by?",
+   "n": "Keep 'by' at the end. It asks for the deadline."
+  },
+  {
+   "p": "stick to the plan",
+   "ar": "نلتزم بالخطة",
+   "cue": "Someone wants changes, but you prefer what was agreed.",
+   "s": "We only have two days left, | so let's stick to the plan."
+  },
+  {
+   "p": "my top priority",
+   "ar": "أهم حاجة عندي",
+   "cue": "This matters more to you than anything else.",
+   "s": "Getting line two back up | is my top priority today."
+  },
+  {
+   "p": "make up for lost time",
+   "ar": "نعوض الوقت اللي ضاع",
+   "cue": "You add a shift to recover the hours that the delay cost you.",
+   "s": "The parts came late, | so we're adding a shift to make up for lost time.",
+   "n": "Don't forget 'for': make up for lost time."
+  },
+  {
+   "p": "by the end of the week",
+   "ar": "قبل ما الأسبوع يخلص",
+   "cue": "The report will be ready on Friday at the latest.",
+   "s": "I'll send you the final report | by the end of the week.",
+   "n": "'By' means at the latest. 'Until' means continuing up to then."
+  },
+  {
+   "p": "commit to that date",
+   "ar": "ألتزم بالميعاد ده",
+   "cue": "You are asked to promise a specific day.",
+   "s": "I can't commit to that date | until the supplier confirms delivery.",
+   "n": "Commit to a date, not 'commit with' or 'commit by'."
+  },
+  {
+   "p": "a realistic timeline",
+   "ar": "جدول زمني منطقي",
+   "cue": "You want a schedule that the team can actually achieve.",
+   "s": "Before we promise anything, | let's agree on a realistic timeline."
+  },
+  {
+   "p": "have a backup plan",
+   "ar": "يبقى عندنا خطة بديلة",
+   "cue": "You want another option in case the first one fails.",
+   "s": "If the supplier is late again, | we need to have a backup plan."
+  },
+  {
+   "p": "we're short on people",
+   "ar": "عندنا نقص في الناس",
+   "cue": "Your team does not have enough staff.",
+   "s": "This week we're short on people, | so some routine jobs may slip.",
+   "n": "You can also say 'short on time' or 'short on parts'."
+  },
+  {
+   "p": "a tight deadline",
+   "ar": "ميعاد تسليم ضيق",
+   "cue": "You have very little time to finish.",
+   "s": "I know it's a tight deadline, | but the audit is next Monday."
+  },
+  {
+   "p": "build in some buffer",
+   "ar": "نسيب وقت احتياطي في الخطة",
+   "cue": "You want extra time in the plan for surprises.",
+   "s": "Let's build in some buffer | in case the validation takes longer."
+  },
+  {
+   "p": "what should we tackle first",
+   "ar": "نبدأ بإيه الأول",
+   "cue": "There are many jobs, and you ask where to begin.",
+   "s": "We have six open issues, | so what should we tackle first?"
+  },
+  {
+   "p": "bring it forward",
+   "ar": "نقدم الميعاد",
+   "cue": "You want to do the job earlier than planned.",
+   "s": "The line is free on Tuesday, | so can we bring it forward?",
+   "n": "This is the opposite of 'push it back'."
+  },
+  {
+   "p": "during the planned shutdown",
+   "ar": "في وقت التوقف المخطط",
+   "cue": "The job will happen when the plant is stopped on purpose.",
+   "s": "We'll replace the main valve | during the planned shutdown in August."
+  },
+  {
+   "p": "it can wait until tomorrow",
+   "ar": "ممكن يستنى لبكرة",
+   "cue": "This job is not urgent, so you leave it for one day.",
+   "s": "The corridor light is a small job, | it can wait until tomorrow.",
+   "n": "Not 'it can wait to tomorrow'."
+  },
+  {
+   "p": "what could go wrong",
+   "ar": "إيه المشاكل اللي ممكن تحصل",
+   "cue": "Before the job, you ask the team about possible problems.",
+   "s": "Before we start the changeover, | let's list what could go wrong."
+  },
+  {
+   "p": "we don't have the resources",
+   "ar": "معندناش الإمكانيات",
+   "cue": "There is not enough money or staff for this project.",
+   "s": "It's a great idea, | but we don't have the resources right now.",
+   "n": "Usually plural at work: 'resources'."
+  },
+  {
+   "p": "free up some time",
+   "ar": "تفضي شوية وقت",
+   "cue": "You ask a colleague to make space in his calendar.",
+   "s": "Can you free up some time | to review the shutdown plan with me?"
+  },
+  {
+   "p": "break it down into phases",
+   "ar": "نقسمه على مراحل",
+   "cue": "The project is too big, so you do it step by step.",
+   "s": "The upgrade is too big for one shutdown, | so let's break it down into phases."
+  },
+  {
+   "p": "the worst-case scenario",
+   "ar": "أسوأ احتمال ممكن يحصل",
+   "cue": "You describe the most serious thing that could happen.",
+   "s": "In the worst-case scenario, | we lose two days of production.",
+   "n": "Written 'worst', but the T is often dropped before 'case'."
+  }
+ ]
+}
