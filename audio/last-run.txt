@@ -1,5 +1,5 @@
-6926 clips, 18 to record
-total MB 126.661104 minutes 351.8364
+6930 clips, 4 to record
+total MB 126.76248 minutes 352.11800000000005
 suspicious 92
 (0.0, 'acc-a24.o0', 'Thirteen, thirteen.', '13 13')
 (0.0, 'acc-a24.o1', 'Thirty, thirty.', '30, 30.')
