@@ -12,13 +12,20 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 - 8 levels x 5 lessons in `content/course/l1..l8.json` (format in `SPEC.md` there, checker `tools/course_check.py`). Engine: `lesson()` in `src/engine.js`. Learner speaks about half of the time (he asked to speak a lot).
 - Exam: part one, 10 sentences from Arabic (8 needed, best kept); part two, a video of himself marked with 5 points (4 needed). Both open the next level. Videos live in IndexedDB `sa-video` on the phone only.
 - Lesson sentences are items `crs-<lesson>-d<0..11>` in the memory system, with an Arabic cue.
-- OPEN: the Arabic teacher has no recorded voice. Clips with voice `teacher` are skipped by `tools/tts.py`, and the app reads them with the phone's Arabic voice, so lessons need the screen on. When recordings with those clip ids are in `audio/`, `build.py` picks them up and lessons play locked without any app change. Candidate: oddadmix/tiny-voca-neural-egyptian-code-switching (Apache-2.0, synthetic voices). Fetching it needs Momen's approval; do not do it without.
+- The Arabic teacher is recorded by `tools/teacher.py` with oddadmix/tiny-voca-neural-egyptian-code-switching (Apache-2.0, synthetic voice, Momen approved on 2026-12-29). The package was read before use and is pinned by `tools/teacher-voice.sha256`; its job has read access only. Lessons play with the phone locked.
+- All 40 lessons were reviewed by two instructor reviewers (2026-12-29).
+
+## Accent and speed
+- `content/accent.json`: 24 workouts for Egyptian speakers (spec `content/ACCENT-SPEC.md`, checker `tools/accent_check.py`). Rhythm and stress first, then sounds.
+- `src/voice.js` (VX) measures on the phone: speed, silences, time to start, and rhythm and tune against the model (DTW on mel bands). It does not judge single sounds; never claim it does. Calibrated 2026-12-29 on two voices saying the same sentences: same sentence loudness match 0.86, other sentence 0.48.
+- `S.flu` holds the history: `test` (45 s), `video`, `fast` (time to start).
+- Trimming must keep quiet first sounds (F, TH, S, P): threshold 0.3% in `tools/audio_io.py`. A higher one made "fix" sound like "vix".
 
 ## Update steps
 1. Content change: edit `content/`, run `python3 tools/clips.py`, push main. GitHub Actions records only new clips and commits `audio/`.
 2. Read `audio/report.json` (speech-to-text check) for clips with low `r`.
-3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`.
+3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`.
 4. `tools/publish.sh "message"` (pushes `dist/` to `gh-pages`). Installed copies compare `version.json` when opened and reload by themselves.
 
 ## Not verified on a real iPhone
-Locked-screen playback, steering-wheel buttons, speech recognition, microphone recording.
+Locked-screen playback, steering-wheel buttons, speech recognition, microphone recording and its measurements, video.
