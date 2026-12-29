@@ -1,93 +1,24 @@
-23 clips, 23 to record
-Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
-/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/modules/rnn.py:1012: UserWarning: dropout option adds dropout after all but last recurrent layer, so non-zero dropout expects num_layers greater than 1, but got dropout=0.2 and num_layers=1
-  super().__init__("LSTM", *args, **kwargs)
-/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/torch/nn/utils/weight_norm.py:145: FutureWarning: `torch.nn.utils.weight_norm` is deprecated in favor of `torch.nn.utils.parametrizations.weight_norm`.
-  WeightNorm.apply(module, name, dim)
-Collecting en-core-web-sm==3.8.0
-  Downloading en_core_web_sm-3.8.0-py3-none-any.whl (12.8 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 138.0 MB/s  0:00:00
-Installing collected packages: en-core-web-sm
-Successfully installed en-core-web-sm-3.8.0
-[38;5;2m✔ Download and installation successful[0m
-You can now load the package via spacy.load('en_core_web_sm')
-Traceback (most recent call last):
-  File "/home/runner/work/English-/English-/tools/tts.py", line 48, in <module>
-    pipes = {"a": KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")}
-                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/kokoro/pipeline.py", line 113, in __init__
-    self.g2p = en.G2P(trf=trf, british=lang_code=='b', fallback=fallback, unk='')
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/misaki/en.py", line 503, in __init__
-    self.nlp = spacy.load(name, enable=components)
-               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/__init__.py", line 81, in load
-    return util.load_model(
-           ^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 524, in load_model
-    return load_model_from_package(name, **kwargs)  # type: ignore[arg-type]
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 560, in load_model_from_package
-    return cls.load(
-           ^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/en_core_web_sm/__init__.py", line 10, in load
-    return load_model_from_init_py(__file__, **overrides)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 743, in load_model_from_init_py
-    return load_model_from_path(
-           ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 600, in load_model_from_path
-    nlp = load_model_from_config(
-          ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/util.py", line 648, in load_model_from_config
-    nlp = lang_cls.from_config(
-          ^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/language.py", line 1861, in from_config
-    nlp = lang_cls(
-          ^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy/language.py", line 192, in __init__
-    util.registry._entry_point_factories.get_all()
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/catalogue/__init__.py", line 110, in get_all
-    result.update(self.get_entry_points())
-                  ^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/catalogue/__init__.py", line 125, in get_entry_points
-    result[entry_point.name] = entry_point.load()
-                               ^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/metadata/__init__.py", line 202, in load
-    module = import_module(match.group('module'))
-             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/importlib/__init__.py", line 126, in import_module
-    return _bootstrap._gcd_import(name[level:], package, level)
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1126, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "<frozen importlib._bootstrap>", line 1204, in _gcd_import
-  File "<frozen importlib._bootstrap>", line 1176, in _find_and_load
-  File "<frozen importlib._bootstrap>", line 1147, in _find_and_load_unlocked
-  File "<frozen importlib._bootstrap>", line 690, in _load_unlocked
-  File "<frozen importlib._bootstrap_external>", line 940, in exec_module
-  File "<frozen importlib._bootstrap>", line 241, in _call_with_frames_removed
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/pipeline/__init__.py", line 1, in <module>
-    from .transformer import CuratedTransformer
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/pipeline/transformer.py", line 24, in <module>
-    from ..models.listeners import ListenerStateUtils
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/models/__init__.py", line 1, in <module>
-    from .architectures import (
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/spacy_curated_transformers/models/architectures.py", line 6, in <module>
-    from curated_transformers.models.albert import AlbertConfig, AlbertEncoder
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/__init__.py", line 3, in <module>
-    from .albert.encoder import AlbertEncoder
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/albert/__init__.py", line 1, in <module>
-    from .config import AlbertConfig, AlbertLayerConfig
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/albert/config.py", line 3, in <module>
-    from ..bert import BertConfig, BertAttentionConfig, BertEmbeddingConfig
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/bert/__init__.py", line 8, in <module>
-    from .encoder import BertEncoder
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/bert/encoder.py", line 11, in <module>
-    from ..output import PyTorchTransformerOutput
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/curated_transformers/models/output.py", line 9, in <module>
-    @torch.jit.script
-     ^^^^^^^^^^^^^^^^
-AttributeError: module 'torch.jit' has no attribute 'script'. Did you mean: '_script'?
+2316 clips, 2316 to record
+total MB 31.938192 minutes 88.7172
+suspicious 21
+(0.211, 'suppliers-its-over-our-budget.c2', 'by twenty percent.', 'by 20%')
+(0.486, 'numbers-how-did-you-get-that-number.c0', 'Eighty-five percent looks high;', '85% looks high.')
+(0.516, 'numbers-if-we-stay-on-this-track.c1', "we'll hit eighty percent", "We'll hit 80%.")
+(0.625, 'numbers-it-went-up-by-ten-percent.p', 'It went up by ten percent.', 'It went up by 10%.')
+(0.737, 'explain-to-put-it-another-way.c2', 'on the belt.', 'On the build.')
+(0.75, 'numbers-it-went-up-by-ten-percent.c1', 'but in May it went up by ten percent.', 'But in May, it went up by 10%.')
+(0.759, 'numbers-the-bulk-of-it-comes-from.c0', 'We lost forty hours,', 'We lost 40 hours.')
+(0.765, 'numbers-how-did-you-get-that-number.s', 'Eighty-five percent looks high; how did you get that number?', '85% looks high. How did you get that number?')
+(0.774, 'ear-catch.b', 'The word is: catch.', "The word is, can't you?")
+(0.783, 'ear-ten.a', 'The word is: ten.', 'The word is 10.')
+(0.783, 'ear-ten.b', 'The word is: ten.', 'The word is 10.')
+(0.783, 'ear-tin.a', 'The word is: tin.', 'The word is, 10.')
+(0.783, 'ear-tin.b', 'The word is: tin.', 'The word is 10.')
+(0.795, 'dlg-shutdown.8', "Let's meet every day at eight, for fifteen minutes.", "Let's meet every day at 8 for 15 minutes.")
+(0.812, 'dlg-kpi.1', 'Sure. It dropped from seventy two to sixty eight percent, mainly because of changeovers.', 'Sure, it dropped from 72 to 68 percent, mainly because of changeovers.')
+(0.821, 'career-we-reduced-downtime-by-half.q', 'The machines now stop fifty percent less than before.', 'The machines now stop 50% less than before.')
+(0.828, 'quality-stop-the-line.c2', 'on the cartoner.', 'Bonne the Cartiner')
+(0.831, 'numbers-if-we-stay-on-this-track.s', "If we stay on this track, we'll hit eighty percent by December.", "If we stay on this track, we'll hit 80% by December.")
+(0.835, 'suppliers-its-over-our-budget.s', "We like the machine, but it's over our budget by twenty percent.", "We like the machine, but it's over our budget by 20%.")
+(0.837, 'career-looking-for-a-new-challenge.p', 'Looking for a new challenge.', 'Looking for a new talent.')
+(0.842, 'idioms-back-to-square-one.c0', 'The new seal leaked too,', 'The new seal legged two.')
