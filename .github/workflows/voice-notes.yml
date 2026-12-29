@@ -1,0 +1,29 @@
+name: Read voice package notes
+# Momen approved downloading this open voice package (2026-12-29). This job only downloads it and copies its text files
+# to the branch voice-notes so they can be reviewed. Nothing from the package is executed here.
+on: { workflow_dispatch: {}, push: { branches: [main], paths: [".github/workflows/voice-notes.yml"] } }
+permissions: {}
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    permissions: { contents: read }
+    steps:
+      - run: pip install -q huggingface_hub && hf download oddadmix/tiny-voca-neural-egyptian-code-switching --local-dir m
+      - run: |
+          mkdir out; (cd m; find . -type f -not -path './.cache/*' -exec sha256sum {} +) > out/files.txt
+          tar tzf m/espeak-ng-arz.tar.gz | head -80 > out/tar.txt
+          cd m; find . -type f -size -300k \( -name '*.md' -o -name '*.json' -o -name '*.py' -o -name '*.txt' -o -name '*.toml' -o -name '*.sh' -o -name LICENSE \) -not -path './.cache/*' -exec cp --parents {} ../out/ \;
+      - uses: actions/upload-artifact@v4
+        with: { name: notes, path: out, retention-days: 3 }
+  save:
+    needs: fetch
+    runs-on: ubuntu-latest
+    permissions: { contents: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: notes, path: /tmp/out }
+      - run: |
+          git config user.name audio-builder; git config user.email actions@users.noreply.github.com
+          git checkout --orphan voice-notes; git rm -rfq --cached . ; rm -rf ./* .github; mkdir notes; cp -r /tmp/out/. notes/
+          git add notes; git commit -qm "Voice package notes for review"; git push -f origin voice-notes
