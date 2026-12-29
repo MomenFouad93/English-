@@ -30,7 +30,7 @@
      {"ar": "خليني أبدأ بمشكلة كلنا عارفينها.", "en": "Let me start with a problem we all know."},
      {"ar": "خليني أبدأ بقصة قصيرة من المصنع.", "en": "Let me start with a short story from the factory."}
    ]},
-  {"p": "Every minute we stop, we lose money.",
+  {"p": "Every minute this line is down, we lose money.",
    "ex": [
      "الجملة دي بتخلي المشكلة تتحس، نصها الأول وقت، ونصها التاني خسارة.",
      "إحنا بنحب نحط كلمة تربط النصين ببعض، وهنا مش محتاجها، وقفة صغيرة في النص وخلاص.",
@@ -38,7 +38,7 @@
    ],
    "drills": [
      {"ar": "كل يوم بنستنى فيه، التكلفة بتزيد.", "en": "Every day we wait, the cost goes up."},
-     {"ar": "كل مرة المكنة بتقف فيها، بنخسر نص ساعة.", "en": "Every time the machine stops, we lose half an hour."},
+     {"ar": "كل مرة الماكينة بتقف فيها، بنخسر نص ساعة.", "en": "Every time the machine stops, we lose half an hour."},
      {"ar": "كل أسبوع بنأجل فيه القرار ده، بنخسر عميل.", "en": "Every week we delay this decision, we lose a customer."}
    ]},
   {"p": "By the end, you'll know exactly how it works.",
@@ -70,9 +70,9 @@
     ["T", "You look nervous. When is your presentation?"],
     ["Y", "قولها بعد عشر دقايق، وإنك مش عارف تبدأ إزاي.", "In ten minutes, and I don't know how to start."],
     ["T", "Well, don't start with the agenda. Everybody does that. What's your topic?"],
-    ["Y", "قولها عن وقفات الخط، وإنك قضيت شهرين بتدرسها.", "It's about line stops. I've spent two months studying them."],
+    ["Y", "قولها عن الخط وليه كل شوية بيقف، وإنك قضيت شهرين بتدرس الموضوع.", "It's about why our line keeps stopping. I've spent two months studying it."],
     ["T", "Good. So why should people care?"],
-    ["Y", "قولها عشان كل ساعة الخط بيقفها، بنخسر ألف علبة.", "Because every hour the line stops, we lose a thousand packs."],
+    ["Y", "قولها عشان كل ساعة الخط بيبقى واقف فيها، بنخسر ألف علبة.", "Because every hour the line is down, we lose a thousand packs."],
     ["T", "Wow. That's strong. And what will they learn from you?"],
     ["Y", "قولها على آخر الكلام، هيبقوا عارفين بالظبط إزاي نحلها.", "By the end, they'll know exactly how to fix it."],
     ["T", "Perfect. Now pretend I'm the audience. Go."],
@@ -211,8 +211,8 @@
   {"p": "Downtime fell by thirty percent in three months.",
    "ex": [
      "فيه كلمة صغيرة قبل الرقم بتقول إن ده مقدار التغيير نفسه.",
-     "لو نسيتها أو بدلتها بكلمة إلى، ممكن اللي قدامك يفهم إننا وصلنا لتلاتين، ودي مصيبة في اجتماع.",
-     "خليها تلزق في الفعل: نزل بمقدار، زاد بمقدار."
+     "لو بدلتها بكلمة إلى، اللي قدامك هيفهم إننا وصلنا لتلاتين، ودي مصيبة في اجتماع.",
+     "وإحنا كمان بنحط مكانها كلمة مع، ودي غلط. خليها تلزق في الفعل: نزل بمقدار، زاد بمقدار."
    ],
    "drills": [
      {"ar": "الإنتاج زاد بنسبة عشرين في المية السنة دي.", "en": "Production went up by twenty percent this year."},
@@ -238,7 +238,7 @@
    ],
    "drills": [
      {"ar": "ده معناه إيه؟ معناه إننا محتاجين ناس أكتر.", "en": "What does this mean? It means we need more people."},
-     {"ar": "ده معناه إيه؟ معناه إن المشكلة مش في المكنة.", "en": "What does this mean? It means the problem isn't the machine."},
+     {"ar": "ده معناه إيه؟ معناه إن المشكلة مش في الماكينة.", "en": "What does this mean? It means the problem isn't the machine."},
      {"ar": "ده معناه إيه؟ معناه إننا نقدر نوفر مليون جنيه.", "en": "What does this mean? It means we can save a million pounds."}
    ]}
 ],
@@ -293,7 +293,7 @@
      "ادخل في المشهد على طول، وخليه في المضارع كأنه بيحصل دلوقتي."
    ],
    "drills": [
-     {"ar": "تخيل إنك المشغل الجديد على المكنة دي.", "en": "Imagine you're the new operator on this machine."},
+     {"ar": "تخيل إنك المشغل الجديد على الماكينة دي.", "en": "Imagine you're the new operator on this machine."},
      {"ar": "تخيل إنك بتفتح إيميلك ومفيش ولا شكوى.", "en": "Imagine you open your email and there are no complaints."},
      {"ar": "تخيل إن تليفونك بيرن الساعة تلاتة الصبح.", "en": "Imagine your phone rings at three in the morning."}
    ]},
@@ -317,7 +317,7 @@
    "drills": [
      {"ar": "بالتغيير ده، هتروح بيتك في ميعادك.", "en": "With this change, you'll go home on time."},
      {"ar": "بالخطة دي، التيم بتاعك مش هيضطر يقعد لمتأخر.", "en": "With this plan, your team won't have to stay late."},
-     {"ar": "بالنظام ده، هتشوف المشكلة قبل ما المكنة تقف.", "en": "With this system, you'll see the problem before the machine stops."}
+     {"ar": "بالنظام ده، هتشوف المشكلة قبل ما الماكينة تقف.", "en": "With this system, you'll see the problem before the machine stops."}
    ]},
   {"p": "The sooner we start, the more we save.",
    "ex": [
@@ -343,7 +343,7 @@
     ["T", "I like it, but can't it wait until next year?"],
     ["Y", "قوله ممكن، بس كل ما نستنى أكتر، كل ما ندفع أكتر.", "It can, but the longer we wait, the more we pay."],
     ["T", "Fair enough. What do you need to get started?"],
-    ["Y", "قوله محتاج بس مكنة واحدة وتلات شهور عشان تثبت له.", "I just need one machine and three months to prove it."],
+    ["Y", "قوله محتاج بس ماكينة واحدة وتلات شهور عشان تثبت له.", "I just need one machine and three months to prove it."],
     ["T", "One machine, three months. You've got it."]
   ]},
 "free": {
@@ -420,8 +420,8 @@
      {"ar": "اللي أقدر أقوله لك إننا هنعرف أكتر الأسبوع الجاي.", "en": "What I can tell you is that we'll know more next week."}
    ]}
 ],
-"talk": {"who": "Elena, a director from Spain", "sex": "f",
-  "set": ["خلصت البرزنتيشن، وإيلينا، مديرة من إسبانيا، بدأت تسأل أسئلة صعبة.", "مش عارف كل الإجابات، وعايز تفضل هادي وصادق."],
+"talk": {"who": "Carmen, a director from Spain", "sex": "f",
+  "set": ["خلصت البرزنتيشن، وكارمن، مديرة من إسبانيا، بدأت تسأل أسئلة صعبة.", "مش عارف كل الإجابات، وعايز تفضل هادي وصادق."],
   "lines": [
     ["T", "Nice presentation. But how many batches did we lose last year?"],
     ["Y", "قولها سؤال مهم، ومش معاك الرقم بالظبط.", "That's an important question. I don't have the exact number with me."],
@@ -458,8 +458,8 @@
 "exam": {
   "ar": [
     "صور نفسك واقف، كأنك قدام ناس فعلا، وقدم برزنتيشن قصيرة عن فكرة عايز تنفذها في شغلك.",
-    "افتتح بقوة، وامشي في أجزاء واضحة، وقول رقم ومعناه، واختم بفايدة.",
-    "من غير ورقة في إيدك، ولو وقفت، كمل، ماتعيدش من الأول."
+    "افتتح بقوة، وقول عدد الأجزاء، وقول رقم ومعناه، واحكي موقف حصل، واختم بالفايدة.",
+    "معاك دقيقة وتلات أرباع، من غير ورقة في إيدك، ولو وقفت كمل، ماتعيدش من الأول."
   ],
   "q": "Present one idea that would improve your work. Get our attention, guide us through it, and convince us to say yes.",
   "sec": 105,

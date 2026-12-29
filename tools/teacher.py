@@ -23,7 +23,7 @@ norm = lambda t: re.sub(r"[^\u0621-\u064a]", "", re.sub("[إأآ]", "ا", t).rep
 if todo:
     from faster_whisper import WhisperModel
     m = WhisperModel("small", device="cpu", compute_type="int8", cpu_threads=4)
-    step = max(1, len(todo) // 240)  # a sample is enough to judge the voice
+    step = max(1, len(todo) // 110)  # a sample is enough to judge the voice
     for c in todo[::step]:
         x = np.concatenate([np.zeros(7200), wav[c["id"]], np.zeros(7200)]); y = np.interp(np.arange(0, len(x), 1.5), np.arange(len(x)), x).astype("float32")
         h = " ".join(s.text for s in m.transcribe(y, language="ar", beam_size=3, condition_on_previous_text=False)[0]).strip()

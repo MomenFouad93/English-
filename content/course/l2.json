@@ -59,11 +59,11 @@
   ["T","Good for you. I stopped drinking coffee after lunch, and now I sleep like a baby."],
   ["Y","اسألها بتعمل رياضة ولا لأ.","Do you do any exercise?"],
   ["T","I just walk for half an hour in the evening. It really helps."],
-  ["Y","قولها إنك إنت كمان بتحس إنك أحسن بكتير لما بتمشي.","I feel much better when I walk too."],
+  ["Y","قولها وإنت كمان، وإنك بتحس إنك أحسن بكتير لما بتمشي.","Me too. I feel much better when I walk."],
   ["T","Then let's walk at lunch today. No phones, no coffee."],
   ["Y","قولها فكرة حلوة، وإنك محتاج ده فعلا.","Good idea. I really need that."]]},
 "free":{"ar":["احكي عن نومك وطاقتك الأيام دي: إيه اللي تاعبك، وبتحاول تغير إيه.","وقول إمتى بتحس إنك أحسن."],
- "en":"How are your sleep and energy these days?","sec":40,
+ "en":"How are you sleeping these days, and how's your energy?","sec":40,
  "use":["I didn't get enough","I'm trying to cut down on","I feel much better when"],
  "model":["To be honest, I'm a bit tired these days.","Last night I didn't get enough sleep because I was on my phone.","I'm trying to cut down on coffee, but it's hard at work.","I feel much better when I walk in the evening.","So my plan is simple: walk three times a week, and go to bed before twelve."]},
 "end":["قبل ما تقول تعبان، اختار: عيان ولا مرهق؟ نص ثانية تفكير هتوفر عليك سوء فهم.",
@@ -168,12 +168,12 @@
    {"ar":"اشتريت الموبايل ده من يومين، بس مش بيشحن.","en":"I bought this phone two days ago, but it doesn't charge."}]},
  {"p":"I'd like to exchange it for a bigger size.",
   "ex":["عايز أبدله بمقاس أكبر. قول طلبك بنفسك، ما تستناش البياع يقترح.",
-   "أول الجملة هي عايز المهذبة، وبتنفع في المحل والبنك والفندق.",
+   "أول الجملة هي عايز المهذبة. وبنفس البداية تقدر ترجع الحاجة وتطلب فلوسك.",
    "وفي بدل كذا بكذا، الحرف اللي في النص ثابت. احفظه مع الفعل."],
   "drills":[
    {"ar":"عايز أبدله بلون تاني.","en":"I'd like to exchange it for another color."},
    {"ar":"عايز أبدله بواحد جديد.","en":"I'd like to exchange it for a new one."},
-   {"ar":"عايز أبدل القميص ده بمقاس أصغر.","en":"I'd like to exchange this shirt for a smaller size."}]}],
+   {"ar":"عايز أرجعه وآخد فلوسي.","en":"I'd like to return it and get my money back."}]}],
 "talk":{"who":"Nina, a shop assistant in London","sex":"f",
  "set":["إنت في محل موبايلات في لندن، ومعاك شاحن اشتريته امبارح وطلع مش شغال.","نينا بتشتغل في المحل، وإنت عايز تبدله وتمشي مرتاح."],
  "lines":[
@@ -215,9 +215,9 @@
    {"ar":"أنا محبوس في الزحمة، فابدأوا من غيري لو سمحتوا.","en":"I'm stuck in traffic, so please start without me."},
    {"ar":"السواق محبوس في الزحمة، فهيتأخر ساعة.","en":"The driver is stuck in traffic, so he'll be an hour late."}]},
  {"p":"Turn right at the second traffic light.",
-  "ex":["خش يمين عند تاني إشارة. في وصف الطريق، الأمر عادي جدا ومش قلة ذوق.",
-   "قول الاتجاه الأول، وبعده العلامة: إشارة، كوبري، بنزينة.",
-   "وما تحكيش الشارع كله. خطوة، وسكتة، وخطوة."],
+  "ex":["خش يمين عند تاني إشارة. الأمر هنا عادي جدا، ومش قلة ذوق.",
+   "ما تترجمش خش كأنها ادخل. الفعل هنا معناه لف.",
+   "قول الاتجاه الأول، وبعده العلامة، إشارة أو كوبري. خطوة، وسكتة، وخطوة."],
   "drills":[
    {"ar":"خش شمال عند أول إشارة.","en":"Turn left at the first traffic light."},
    {"ar":"خش يمين بعد البنزينة.","en":"Turn right after the gas station."},
@@ -299,7 +299,7 @@
   "drills":[
    {"ar":"ممكن ننقله ليوم الأربع؟","en":"Can we move it to Wednesday?"},
    {"ar":"ممكن ننقل الاجتماع للساعة اتنين؟","en":"Can we move the meeting to two o'clock?"},
-   {"ar":"ممكن ننقل العشا للأسبوع الجاي؟ أنا عيان شوية.","en":"Can we move dinner to next week? I'm a little sick."}]}],
+   {"ar":"ممكن ننقل العشا للأسبوع الجاي؟ حاسس إني مش كويس.","en":"Can we move dinner to next week? I'm not feeling well."}]}],
 "talk":{"who":"Anna, a colleague from Poland","sex":"f",
  "set":["آنا زميلتك من بولندا، ونازلة القاهرة أسبوع شغل لأول مرة.","عايز تعزمها على العشا معاك إنت ومراتك، وتتفقوا على ميعاد يناسبكم."],
  "lines":[
@@ -325,12 +325,12 @@
 }],
 "exam":{
  "ar":["تخيل إن صاحبك الأجنبي جاي القاهرة، وابعتله فيديو دقيقة ونص.",
-  "قوله عامل إيه الأيام دي، واعزمه على مطعم بتحبه، واوصفله الطريق، واقترح ميعاد.",
+  "قوله عامل إيه الأيام دي وليه، واعزمه على مطعم بتحبه، واوصفله الطريق، واقترح ميعاد.",
   "لو كلمة طارت منك، لف حواليها بكلام أسهل وكمل."],
  "q":"A friend from abroad is visiting Cairo. Tell him how you are, invite him to a restaurant you like, explain how to get there, and suggest a day and time.",
  "sec":90,
  "points":["بدأت أتكلم في أول ثانيتين","قلت عامل إيه الأيام دي وقلت السبب","عزمته بسؤال فيه ذوق، مش بأمر","وصفت الطريق بخطوتين على الأقل، وقلت يوم وساعة","استخدمت تلات جمل على الأقل من الليفل"],
  "follow":["What should I order at this restaurant?","How is the traffic at that time?","I'm afraid I can't make it that day. Can we move it?"],
- "model":["Hi, my friend! I'm so happy you're coming to Cairo.","I'm fine, just a bit tired, because I didn't get enough sleep this week.","Would you like to join us for dinner on Thursday?","There's a small fish restaurant near my home, and what I like about it is the fresh food.","It's faster if you take the metro, because the traffic is terrible on Thursdays.","From the station, go straight, and then turn right at the second traffic light.","Let's meet at eight, and if you can't make it, we can move it to Friday.","See you soon, and please come hungry!"]
+ "model":["Hi! I'm so happy you're coming to Cairo.","I'm fine, just a bit tired, because I didn't get enough sleep this week.","Would you like to join us for dinner on Thursday?","There's a small fish restaurant near my home, and what I like about it is the fresh food.","It's faster if you take the metro, because the traffic is terrible on Thursdays.","From the station, go straight, and then turn right at the second traffic light.","Let's meet at eight, and if you can't make it, we can move it to Friday.","See you soon, and please come hungry!"]
 }
 }

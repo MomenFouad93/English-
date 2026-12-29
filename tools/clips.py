@@ -86,6 +86,17 @@ def build():
         add(c + ".q", pk, x["q"], "bf_emma")
         for i, t in enumerate(x["follow"]): add(f"{c}.f{i}", pk, t, "bf_emma")
         for i, t in enumerate(x["model"]): add(f"{c}.m{i}", pk, t, ME)
+    data["accent"] = load("accent.json", [])
+    for u in data["accent"]:
+        c, pk = "acc-" + u["id"], "acc-" + u["id"]; M, F = "am_michael", "af_heart"
+        for k in ("why", "how", "tip"):
+            for i, t in enumerate(u[k]): ar(f"{c}.{k[0]}{i}", pk, t)
+        for i, t in enumerate(u["words"]): add(f"{c}.o{i}", pk, t[0].upper() + t[1:] + ".", (M, F)[i % 2], 0.95)
+        for i, b in enumerate(u["build"]):
+            for j, t in enumerate(b): add(f"{c}.b{i}{j}", pk, t if j == len(b) - 1 and t[-1] in ".?!" else t + ".", M)
+        for i, l in enumerate(u["lines"] + [u["test"]]):
+            n = "z" if i == 6 else str(i)
+            add(f"{c}.l{n}", pk, l["t"], M); add(f"{c}.m{n}", pk, l["t"], F); add(f"{c}.s{n}", pk, l["t"], M, 0.75); add(f"{c}.f{n}", pk, l["t"], M, 1.25)
     seen, out = set(), []
     for c in clips:
         if c["id"] in seen: continue

@@ -28,7 +28,7 @@ if SHARD: todo = todo[SHARD[0]::SHARD[1]]
 print(len(clips), "clips,", len(todo), "to record", flush=True)
 new, wav = {}, {}
 if MERGE:
-    for f in sorted(pathlib.Path("shards").rglob("*.pkl")):
+    for f in sorted(q for q in pathlib.Path("shards").rglob("*.pkl") if "teacher" not in str(q)):
         a, b = pickle.loads(f.read_bytes()); new.update(a); rep.update(b)
     tj = next(iter(pathlib.Path("shards").rglob("teacher.json")), None)
     if tj:

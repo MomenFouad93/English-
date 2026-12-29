@@ -33,7 +33,7 @@ with sync_playwright() as p:
     ok('from Arabic ends','11 of 12' in g.inner_text('#fa'))
     # locked drives stay locked after a lesson; games skip course sentences; exam cannot be passed silently
     A('#nav [data-v=today]')
-    for m in ('mixed','recall','shadow'):
+    for m in ('mixed','shadow'):
         A(f'[data-k=mode][data-v={m}]'); A('[data-k=min][data-v="45"]'); ok(m+' plays locked',g.evaluate("__sa.buildPlan().steps.every(s=>s.k!=='clip'||DATA.idx[s.id])"))
     A('[data-k=mode][data-v=course]'); A('[data-k=min][data-v="20"]')
     g.evaluate("__sa.go('exam','1')"); A('[data-c1]'); A('[data-b=pass]'); ok('no free pass',g.locator('[data-b=ok]').count()==0)

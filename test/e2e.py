@@ -23,7 +23,7 @@ with sync_playwright() as p:
     g.goto(URL); g.wait_for_selector('.sign'); shot('today',True)
     ok('today shows the lesson','Start the lesson' in g.inner_text('#app'))
     # every mode and length builds
-    for m in ['recall','shadow','dialogue','mixed']:
+    for m in ['shadow','dialogue','mixed']:
         for n in ['10','45','20']:
             A(f'[data-k=min][data-v="{n}"]'); A(f'[data-k=mode][data-v={m}]')
             d=g.evaluate('__sa.buildPlan().dur/60'); ok(f'plan {m} {n}',abs(d-int(n))<int(n)*.25+1.5,d)

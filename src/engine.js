@@ -111,16 +111,27 @@ function lesson(P,L,shuf){
   U('teach');P.clip('tch.free2',A('قولها تاني أسرع'));P.open(L.free.sec,f);P.clip('tch.stop',A('تمام'));P.rest(.4);
   U('teach');P.units[P.units.length-1].les=L.id;L.end.forEach((t,i)=>{P.clip(c+'.e'+i,A(t));P.rest(.4)});P.rest(.4);
 }
+/* One accent workout: physical cue in Arabic, words, sentences built from the end, then slow, normal and fast. */
+function accent(P,U){
+  const c='acc-'+U.id,A=t=>({big:t,arb:1}),ar=(k,l)=>l.forEach((t,i)=>{P.clip(c+'.'+k+i,A(t));P.rest(.4)}),N=()=>P.unit('teach',null,U.title);
+  N();P.clip('tch.acc',A('تمرين أكسنت'));P.rest(.3);ar('w',U.why);ar('h',U.how);
+  N();P.clip('tch.accwords',A('كلمات'));P.rest(.4);U.words.forEach((w,i)=>{const x={big:U.mark[i]};for(let r=0;r<2;r++){P.clip(c+'.o'+i,x);P.turn(c+'.o'+i,x)}});
+  U.build.forEach((b,i)=>{N();if(!i){P.clip('tch.accbuild',A('من الآخر للأول'));P.rest(.4)}b.forEach((t,j)=>{const x={big:t};P.clip(c+'.b'+i+j,x);P.turn(c+'.b'+i+j,x)})});
+  U.lines.forEach((l,i)=>{N();if(!i){P.clip('tch.acclines',A('بالراحة، عادي، سريع'));P.rest(.4)}const x={big:l.m};for(const k of ['s','l','f']){P.clip(c+'.'+k+i,x);P.turn(c+'.'+k+i,x)}});
+  N();P.clip('tch.acctest',A('قولها مع الصوت'));P.rest(.4);const x={big:U.test.m};P.clip(c+'.lz',x);P.turn(c+'.lz',x);for(const k of ['s','l','f']){P.clip(c+'.'+k+'z',{big:U.test.m,with:1});P.rest(.9)}
+  N();P.units[P.units.length-1].acc=U.id;ar('t',U.tip);
+}
 const speakSec=steps=>steps.reduce((a,s)=>a+(s.turn?s.d:0),0);
 /* graduated recall: a new phrase comes back after about 30 s, 2 min, 5 min, 10 min */
 const STAGES=[30,120,300,600];
-function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',les=null,shuf=shuffle},dur){
+function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',les=null,acc=[],shuf=shuffle},dur){
   const P=planner(dur,{gap}),total=min*60;
-  const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'||mode==='course'?null:'coach.start-recall';
-  if(mode==='course'){if(les){lesson(P,les,shuf);if(review.length&&total-P.t>60){P.unit('teach',null,'Review');P.clip('tch.review',{big:'نراجع اللي فات',arb:1});P.rest(.6)}}
+  const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'||mode==='course'||mode==='accent'?null:'coach.start-recall';
+  if(mode==='course'){if(les){lesson(P,les,shuf);if(acc[0]&&min>=30)accent(P,acc[0]);if(review.length&&total-P.t>60){P.unit('teach',null,'Review');P.clip('tch.review',{big:'نراجع اللي فات',arb:1});P.rest(.6)}}
     else{P.unit('teach',null,'Exam practice');P.clip('tch.prep',{big:'تجهيز للامتحان',arb:1});P.rest(.6)}}
   if(start){P.unit('coach',null,'Start');P.clip(start,{big:'Say it out loud in every gap'});P.rest(.8)}
-  if(mode==='dialogue'){for(const d of dialogues){if(P.t>total-60&&P.t>30)break;dialogue(P,d,call)}}
+  if(mode==='accent'){for(const u of acc){if(P.t>0&&P.t>total-150)break;accent(P,u)}}
+  else if(mode==='dialogue'){for(const d of dialogues){if(P.t>total-60&&P.t>30)break;dialogue(P,d,call)}}
   else if(mode==='shadow'){
     const all=review.concat(fresh);for(const it of all){if(P.t>total-20)break;shadow(P,it)}
   }else{
@@ -143,7 +154,7 @@ function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',
     if(talk){dialogue(P,talk,call);dl=1}
     while(used.length>2&&dialogues[dl]&&P.t<total-100)dialogue(P,dialogues[dl++],call);
   }
-  if(P.steps.length>2&&mode!=='course'){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
+  if(P.steps.length>2&&mode!=='course'&&mode!=='accent'){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
   return {steps:P.steps,units:P.units,dur:P.t};
 }
 /* Join MP3 frames byte by byte. get(id)->Uint8Array. Works because every clip is CBR with no bit reservoir. */

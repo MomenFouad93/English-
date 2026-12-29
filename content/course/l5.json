@@ -60,7 +60,7 @@
      "drills": [
       {"ar": "ابني كل شوية يسألني نفس السؤال.", "en": "My son keeps asking me the same question."},
       {"ar": "الباب كل شوية يفتح لوحده.", "en": "The door keeps opening by itself."},
-      {"ar": "الحساس كل شوية يدينا قراية غلط.", "en": "The sensor keeps giving us a wrong reading."}
+      {"ar": "الحساس كل شوية يدينا قرايات غلط.", "en": "The sensor keeps giving us wrong readings."}
      ]
     },
     {
@@ -558,10 +558,10 @@
  "exam": {
   "ar": [
    "افتح الكاميرا، وتخيل إن مديرك الأجنبي على الخط، وفي مشكلة حصلت عندك النهارده.",
-   "بلّغه بالمشكلة، والسبب، ووصلتوا لفين، وهتخلصوا إمتى، واطلب منه مساعدة واحدة محددة.",
+   "بلّغه بالمشكلة، وبقالها قد إيه، والسبب، ووصلتوا لفين، وهتخلصوا إمتى، واطلب منه مساعدة واحدة محددة.",
    "معاك دقيقة ونص. لو غلطت كمّل، وما تعيدش التسجيل من الأول."
   ],
-  "q": "There was a problem at work today, and your manager abroad is on the phone. Tell him what happened, why, where you are now, and what you need.",
+  "q": "There was a problem at work today, and your manager abroad is on the phone. Tell him what happened and why, when it will be fixed, and what you need from him.",
   "sec": 90,
   "points": [
    "قلت المشكلة في أول جملة، من غير مقدمة طويلة",
@@ -582,7 +582,7 @@
    "Honestly, we should have changed it last month.",
    "We've finished the inspection, and now we're waiting for a new sensor.",
    "The machine should be ready by six o'clock, so we'll be half a day behind schedule.",
-   "Could you help me with the supplier? They answer you faster than me.",
+   "Could you help me with the supplier? They always answer you faster.",
    "I'll call you back in two hours with an update."
   ]
  }

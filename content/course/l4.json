@@ -14,12 +14,12 @@
 "ركّز على الفايدة: إيه اللي ماشي صح في المكان عشان إنت موجود فيه."],
 "warm":{"ar":"تخيّل إن اللي بيسألك طفل عنده عشر سنين. اشرح له بأبسط كلام عندك.","en":"What do you do at work all day?","sec":20},
 "teach":[
-{"p":"I work as an engineer in a pharmaceutical plant.",
-"ex":["قول الوظيفة وكمّل بالمكان، عشان السامع يرسم صورة في دماغه.","فيه أداة صغيرة قبل الوظيفة بتقع مننا، لأن العربي مفيهوش حاجة زيها.","اسمعها في الجملة، وخلّيها لازقة في اسم الوظيفة."],
+{"p":"I'm the one they call when a machine stops.",
+"ex":["أنا اللي بيكلموه لما ماكينة تقف. دي بتفضل في الدماغ أكتر من المسمى الوظيفي.","بالعربي بنقول بيكلموه، فبنزوّد كلمة في الآخر معناها هو أو أنا. الإنجليزي مش محتاجها.","يعني بعد فعل الاتصال، ادخل على كلمة لما على طول."],
 "drills":[
-{"ar":"أخويا شغال محاسب في بنك","en":"My brother works as an accountant in a bank."},
-{"ar":"مراته شغالة مدرّسة في مدرسة خاصة","en":"His wife works as a teacher in a private school."},
-{"ar":"أنا شغال مهندس صيانة في مصنع كبير","en":"I work as a maintenance engineer in a big factory."}]},
+{"ar":"أنا اللي بيكلموه لما النور يقطع","en":"I'm the one they call when the power goes out."},
+{"ar":"هي اللي بنسألها لما نحتاج الأرقام","en":"She's the one we ask when we need the numbers."},
+{"ar":"هو اللي بيكلموه لما محدش عارف يصلّح المشكلة","en":"He's the one they call when nobody can fix the problem."}]},
 {"p":"I make sure the machines don't stop.",
 "ex":["دي أهم جملة في الدرس، لأنها بتقول النتيجة مش قايمة المهام.","إحنا بنحب نعدّد: بصلّح، وبعمل تقارير، وبحضر ميتنجات. والسامع بيتوه.","قول إيه اللي إنت ضامنه، وهو هيفهم الباقي لوحده."],
 "drills":[
@@ -50,13 +50,13 @@
 ["T","And do you do all of that alone?"],
 ["Y","قولها لأ، إنت مسؤول عن فريق من تلات فنيين","No, I'm responsible for a team of three technicians."],
 ["T","That sounds like a lot of pressure."],
-["Y","قولها ساعات، بس إنت بتحب إن شغلك بيساعد المرضى","Sometimes, but I like that my work helps patients."],
+["Y","قولها ساعات، وإنك إنت اللي بيكلموه بالليل، بس شغلك بيساعد المرضى","Sometimes. I'm the one they call at night, but my work helps patients."],
 ["T","That's really nice. My job in the bank sounds boring now!"],
 ["Y","قولها إنك متأكد إنه مش ممل، واطلب منها تحكي لك عنه","I'm sure it's not boring. Tell me about it."]]},
 "free":{"ar":["اشرح شغلك لحد مش مهندس خالص، زي جارك أو خالتك. ممنوع أي كلمة فنية."],
 "en":"What do you do, and why does it matter?","sec":45,
-"use":["I work as","I make sure","I'm responsible for"],
-"model":["I work as an engineer in a factory that makes medicine.","Basically, I'm like a doctor, but for machines.","I'm responsible for a small team, and we look after all the packaging lines.","I make sure the machines run safely every day.","If one machine stops, thousands of boxes don't leave the factory.","So when you find your medicine at the pharmacy, a small part of that is my work."]},
+"use":["I'm the one they call","I make sure","I'm responsible for"],
+"model":["I work as an engineer in a factory that makes medicine.","Basically, I'm like a doctor, but for machines.","I'm responsible for a small team, and we look after all the packaging lines.","I make sure the machines run safely every day.","I'm the one they call when a machine stops, even at night.","So when you find your medicine at the pharmacy, a small part of that is my work."]},
 "end":["المسمى الوظيفي بيتنسي، لكن الفايدة والتشبيه بيفضلوا في الدماغ.","اختار جملة واحدة تقول إنت بتتأكد من إيه في شغلك، وقولها النهارده خمس مرات بصوت عالي.","دي هتبقى جملتك الجاهزة في أول ميتنج تقدّم فيه نفسك."]},
 
 {"id":"l4-2","title":"Who does what","ar":"مين بيعمل إيه",
@@ -73,12 +73,12 @@
 {"ar":"فريق المشتريات بيشتري قطع الغيار","en":"The purchasing team buys the spare parts."},
 {"ar":"فريق المخزن بيستلم كل المواد الخام","en":"The warehouse team receives all the raw materials."},
 {"ar":"فريق السلامة بيدرّب كل موظف جديد","en":"The safety team trains every new employee."}]},
-{"p":"Ahmed is in charge of the night shift.",
-"ex":["دي أقرب حاجة لكلمة ماسك بتاعتنا: أحمد ماسك الشيفت.","قريبة من مسؤول عن اللي خدناها، بس دي معناها إن القيادة في إيده.","بتنفع أوي لما حد يسألك أكلّم مين لو حصلت حاجة دلوقتي."],
+{"p":"I report to the plant manager.",
+"ex":["أنا بتبع مدير المصنع، يعني هو مديري المباشر. دي بترسم للي قدامك مين فوق مين.","الكلمة شبه كلمة تقرير، بس هنا مفيش ورق. معناها إنت تبع مين.","والحرف اللي بعدها ثابت، احفظه معاها. وبعده الشخص أو المكتب على طول."],
 "drills":[
-{"ar":"منى ماسكة المشروع الجديد","en":"Mona is in charge of the new project."},
-{"ar":"مين اللي ماسك المخزن النهارده؟","en":"Who's in charge of the warehouse today?"},
-{"ar":"أنا ماسك الفريق لحد ما المدير يرجع","en":"I'm in charge of the team until the manager comes back."}]},
+{"ar":"أنا بتبع مدير الصيانة","en":"I report to the maintenance manager."},
+{"ar":"فريق المخزن بيتبع المالية","en":"The warehouse team reports to finance."},
+{"ar":"الفنيين التلاتة بيتبعوني أنا، مش الإنتاج","en":"The three technicians report to me, not to production."}]},
 {"p":"The best person to ask is Sara from quality.",
 "ex":["بدل ما تقول معرفش وتسكت، وصّل السائل للشخص الصح.","قول الاسم والقسم مع بعض، عشان يعرف يدوّر عليه.","كده إنت ساعدت، حتى لو الموضوع مش بتاعك أصلا."],
 "drills":[
@@ -95,7 +95,7 @@
 "set":["صوفي من المكتب الرئيسي بتكلّمك على تيمز، ولسه مستلمة مشروع في المصنع بتاعكم.","محتاجة تعرف منك مين بيعمل إيه."],
 "lines":[
 ["T","Hi! I'm new to this project. Can you tell me who does what at your site?"],
-["Y","قولها طبعا، ورحّب بيها، وقولها إنك إنت اللي ماسك الصيانة","Of course, and welcome! I'm in charge of maintenance."],
+["Y","رحّب بيها، وقولها إنك ماسك الصيانة، وبتتبع مدير المصنع","Of course, and welcome! I'm in charge of maintenance, and I report to the plant manager."],
 ["T","Great. And who checks the product before it leaves?"],
 ["Y","قولها إن فريق الجودة بيفحص كل تشغيلة","The quality team checks every batch."],
 ["T","Okay. I also have a question about the price of spare parts."],
@@ -106,11 +106,11 @@
 ["Y","قولها إن أحمد ماسك الشيفت بالليل، وإنك هتبعت لها رقمه","Ahmed is in charge of the night shift. I'll send you his number."],
 ["T","You just saved me a whole week. Thank you!"],
 ["Y","قولها العفو، وتكلّمك في أي وقت","You're welcome. Call me anytime."]]},
-"free":{"ar":["زميل أجنبي أول يوم ليه عندكم. قوله الأقسام المهمة بتعمل إيه، ومين ماسك إيه، ويسأل مين لو احتاج حاجة."],
+"free":{"ar":["زميل أجنبي أول يوم ليه عندكم. قوله الأقسام المهمة بتعمل إيه، وإنت بتتبع مين، ويسأل مين لو احتاج حاجة."],
 "en":"It's my first day here. Can you tell me who does what?","sec":45,
-"use":["in charge of","work closely with","The best person to ask"],
-"model":["Sure, let me give you the quick version.","The production team runs the lines, and the quality team checks every batch.","I'm in charge of maintenance, so you'll see me everywhere.","We work closely with the warehouse, because they keep our spare parts.","The best person to ask about your laptop is Youssef from IT.","And if you get lost, just call me."]},
-"end":["التركيبة سهلة: القسم بيعمل إيه، مين ماسكه، وأحسن حد تسأله.","النهارده وإنت ماشي في الشغل، كل ما تعدّي على مكتب، قول لنفسك القسم ده بيعمل إيه.","خمس مكاتب بس، وهتلاقي حرف السين بدأ ييجي لوحده."]},
+"use":["report to","work closely with","The best person to ask"],
+"model":["Sure, let me give you the quick version.","The production team runs the lines, and the quality team checks every batch.","I'm in charge of maintenance, and I report to the plant manager.","We work closely with the warehouse, because they keep our spare parts.","The best person to ask about your laptop is Youssef from IT.","And if you get lost, just call me."]},
+"end":["التركيبة سهلة: القسم بيعمل إيه، بيتبع مين، وأحسن حد تسأله.","النهارده وإنت ماشي في الشغل، كل ما تعدّي على مكتب، قول لنفسك القسم ده بيعمل إيه.","خمس مكاتب بس، وهتلاقي حرف السين بدأ ييجي لوحده."]},
 
 {"id":"l4-3","title":"Describe a process step by step","ar":"اشرح عملية خطوة خطوة",
 "intro":[
@@ -137,7 +137,7 @@
 "drills":[
 {"ar":"قبل ما نفتح الماكينة، بنفصل الهوا","en":"Before we open the machine, we turn off the air."},
 {"ar":"قبل ما ندخل المنطقة دي، بنغيّر جزمنا","en":"Before we enter this area, we change our shoes."},
-{"ar":"قبل ما نشحن أي حاجة، الجودة بتراجع الورق","en":"Before we ship anything, quality checks the papers."}]},
+{"ar":"قبل ما نشحن أي حاجة، الجودة بتراجع الورق","en":"Before we ship anything, quality checks the paperwork."}]},
 {"p":"We keep mixing until the powder is ready.",
 "ex":["فيه خطوات ملهاش وقت ثابت، ليها علامة: بنفضل نعمل كذا لحد ما يحصل كذا.","الفعل اللي بييجي بعد بنفضل دايما في صيغة الاستمرار.","الجملة دي بتبيّن إنك فاهم إمتى الخطوة تخلص، مش حافظ وخلاص."],
 "drills":[
@@ -235,9 +235,9 @@
 {"p":"I have a lot on my plate right now.",
 "ex":["معناها طبقي مليان، يعني ورايا شغل كتير. مسموعة جدا في المكاتب.","بتقول إنك مزنوق، من غير ما تقول لأ ومن غير ما تبان بتشتكي.","قولها بهدوء، وبعدها قدّم حل أو ميعاد."],
 "drills":[
-{"ar":"طبقي مليان الأسبوع ده","en":"I have a lot on my plate this week."},
-{"ar":"طبقي مليان، بس ممكن أساعد بكرة","en":"I have a lot on my plate, but I can help tomorrow."},
-{"ar":"هي طبقها مليان، فاتصل بيا أنا","en":"She has a lot on her plate, so call me."}]},
+{"ar":"ورايا شغل كتير وطبقي مليان الأسبوع ده","en":"I have a lot on my plate this week."},
+{"ar":"ورايا شغل كتير وطبقي مليان، بس ممكن أساعد بكرة","en":"I have a lot on my plate, but I can help tomorrow."},
+{"ar":"هي وراها شغل كتير وطبقها مليان، فاتصل بيا أنا","en":"She has a lot on her plate, so call me."}]},
 {"p":"My top priority is the audit on Monday.",
 "ex":["لما تقول أولويتك بنفسك، محدش هيختارها بدالك.","قول واحدة بس. لو كل حاجة أولوية، يبقى مفيش أولوية.","ومتنساش الفعل الصغير اللي في النص، ده أكتر حتة بتطير مننا وإحنا مستعجلين."],
 "drills":[

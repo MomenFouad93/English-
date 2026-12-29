@@ -128,7 +128,7 @@
      ],
      [
       "Y",
-      "قوله خالص، الطريقة اللي صلح بيها المكنة امبارح كانت ممتازة.",
+      "قوله خالص، الطريقة اللي صلح بيها الماكينة امبارح كانت ممتازة.",
       "Not at all. The way you fixed the machine yesterday was excellent."
      ],
      [
@@ -239,7 +239,7 @@
      ]
     },
     {
-     "p": "When you came late, the team had to wait.",
+     "p": "When you came in late, the team had to wait.",
      "ex": [
       "نصين بس: عملت إيه، وده عمل فينا إيه، والاتنين في الماضي.",
       "كده إنت بتتكلم عن موقف واحد حصل، مش عن شخصيته.",
@@ -255,7 +255,7 @@
        "en": "When you interrupted Sara, she stopped talking."
       },
       {
-       "ar": "لما سبت المكنة من غير ما تقول لحد، الخط وقف.",
+       "ar": "لما سبت الماكينة من غير ما تقول لحد، الخط وقف.",
        "en": "When you left the machine without telling anyone, the line stopped."
       }
      ]
@@ -287,7 +287,7 @@
      "ex": [
       "معناها أفضل إنك، وهي أنعم من لازم وأوضح من ياريت.",
       "الغريب فيها إن الفعل اللي بعد الشخص بييجي ماضي، مع إننا بنتكلم على اللي جاي.",
-      "الماضي هنا مش وقت، ده أدب، فخد الجملة على بعضها لحد ما ودنك تتعود."
+      "مالوش علاقة بوقت فات، ده شكل الجملة وخلاص، فخدها على بعضها لحد ما ودنك تتعود."
      ],
      "drills": [
       {
@@ -329,7 +329,7 @@
      [
       "Y",
       "قولها أيوه، لما التقرير وصل متأخر، العميل اضطر يستنى يومين.",
-      "Yes. When the report came late, the customer had to wait two days."
+      "Yes. When the report came in late, the customer had to wait two days."
      ],
      [
       "T",
@@ -442,7 +442,7 @@
        "en": "If you deliver early, we can pay faster."
       },
       {
-       "ar": "لو ضفتوا التدريب، نقدر نطلب مكنتين.",
+       "ar": "لو ضفتوا التدريب، نقدر نطلب ماكينتين.",
        "en": "If you add the training, we can order two machines."
       },
       {
@@ -456,11 +456,11 @@
      "ex": [
       "لما القعدة تقف، دي اللي بتفتح شباك.",
       "إنت مابتوعدش بحاجة، إنت بتجرب فكرة على الترابيزة، ولو ماعجبتش محدش خسر.",
-      "وعشان كده الفعل بييجي ماضي، كأننا بنتخيل، مع إن الكلام على بكرة."
+      "في ليفل الاجتماعات قلناها بالمضارع. الاتنين صح، بس الماضي أنعم، كأننا بنتخيل مش بنوعد."
      ],
      "drills": [
       {
-       "ar": "إيه رأيك لو بدأنا بمكنة واحدة بس؟",
+       "ar": "إيه رأيك لو بدأنا بماكينة واحدة بس؟",
        "en": "What if we started with only one machine?"
       },
       {
@@ -500,7 +500,7 @@
     "who": "Thomas, a supplier from Switzerland",
     "sex": "m",
     "set": [
-     "توماس، مورد من سويسرا، قاعد قدامك وعارض عليك مكنة بتسعين ألف يورو.",
+     "توماس، مورد من سويسرا، قاعد قدامك وعارض عليك ماكينة بتسعين ألف يورو.",
      "عايز سعر أقل، وتدريب للتيم، وتسليم في أول مارس."
     ],
     "lines": [
@@ -560,7 +560,7 @@
      "عايز تشتري عربية مستعملة، والبايع طالب رقم أعلى من ميزانيتك.",
      "كلمه كأنه قدامك: رد على السعر، واعرض حاجة قصاد حاجة."
     ],
-    "en": "I want a high price for my used car. What do you say to me?",
+    "en": "This is my price for the car, and it's in great condition. What do you say?",
     "sec": 60,
     "use": [
      "That's higher than",
@@ -668,8 +668,8 @@
      "p": "One thing I'm still working on is delegating.",
      "ex": [
       "سؤال نقطة ضعفك إيه مش كمين، هما عايزين يشوفوا إنت عارف نفسك ولا لأ.",
-      "وبلاش عيبي إني بحب الشغل زيادة، سمعوها ألف مرة.",
-      "قول حاجة حقيقية وصغيرة، وكلمة لسه بشتغل عليها بتقول إنك ماسك الموضوع."
+      "بلاش عيبي إني بحب الشغل زيادة، سمعوها ألف مرة. قول حاجة حقيقية وصغيرة، وإنك لسه بتشتغل عليها.",
+      "وخد بالك من آخر الجملة، الفعل بييجي في صورة الاستمرار، مش الفعل العادي."
      ],
      "drills": [
       {
@@ -688,10 +688,10 @@
     }
    ],
    "talk": {
-    "who": "Rachel, an interviewer from Ireland",
+    "who": "Nora, an interviewer from Ireland",
     "sex": "f",
     "set": [
-     "إنت في إنترفيو أونلاين لوظيفة قيادية، وراشيل، من أيرلندا، هي اللي بتسأل.",
+     "إنت في إنترفيو أونلاين لوظيفة قيادية، ونورا، من أيرلندا، هي اللي بتسأل.",
      "عايزها تفتكرك بعد ما تقفل المكالمة."
     ],
     "lines": [
@@ -710,8 +710,8 @@
      ],
      [
       "Y",
-      "قولها خط مهم كان بيقف كل يوم، وإنت اللي لقيت السبب.",
-      "An important line stopped every day, and I was the one who found the cause."
+      "قولها خط من خطوطكم الأساسية كان كل شوية يقف، وإنت اللي لقيت السبب.",
+      "One of our main lines kept stopping, and I was the one who found the cause."
      ],
      [
       "T",
@@ -724,7 +724,7 @@
      ],
      [
       "T",
-      "Impressive. Now be honest with me. What's your weak point?"
+      "Impressive. Now be honest with me. What's your biggest weakness?"
      ],
      [
       "Y",
@@ -879,10 +879,10 @@
     }
    ],
    "talk": {
-    "who": "Martin, your manager, from Denmark",
+    "who": "Henrik, your manager, from Denmark",
     "sex": "m",
     "set": [
-     "طلبت ميعاد مع مارتن، مديرك من الدنمارك، وقعدتوا لوحدكم.",
+     "طلبت ميعاد مع هنريك، مديرك من الدنمارك، وقعدتوا لوحدكم.",
      "النهارده هتتكلم عن الترقية، بهدوء ومن غير لف."
     ],
     "lines": [
@@ -968,8 +968,8 @@
  "exam": {
   "ar": [
    "تخيل إنك في آخر إنترفيو لوظيفة قيادية كبيرة، واللي قدامك بيقرر النهارده.",
-   "احكي قصتك باختصار، ونتيجة إنت سببها، وبتقود الناس إزاي، وشايف التيم فين بعد سنتين.",
-   "صور مرة واحدة من غير ورق، واتكلم كأنك أخدت الوظيفة فعلا."
+   "احكي قصتك باختصار، ونتيجة إنت سببها، وموقف واحد مع حد في التيم، وشايف التيم فين بعد سنتين.",
+   "معاك دقيقتين. صور مرة واحدة من غير ورق، واتكلم كأنك أخدت الوظيفة فعلا."
   ],
   "q": "You're in the final interview for a leadership role. Tell us your story, how you lead people, and where you would take this team.",
   "sec": 120,
@@ -987,7 +987,7 @@
   ],
   "model": [
    "I started as an engineer on the night shift, and now I lead a team that runs three lines.",
-   "The moment I'm most proud of was a machine that failed every week for a year.",
+   "The result I'm most proud of is fixing a machine that failed every week for a year.",
    "I was the one who found the cause, and as a result, we cut downtime by half.",
    "But I learned that a leader can't be the only person who solves problems.",
    "So last year, I asked our quietest technician to lead a project, and I told him, I trust you to make the right decisions.",

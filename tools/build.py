@@ -22,7 +22,7 @@ for p in sorted({v[0] for v in data["idx"].values()}):
     data["audio"][p] = dict(v=hashlib.sha1(b).hexdigest()[:10], n=len(b))
 data["sil"] = base64.b64encode((A / "silence.bin").read_bytes()).decode()
 R = lambda n: (ROOT / "src" / n).read_text("utf-8")
-js = R("engine.js") + "\n" + R("app.js"); css = R("style.css"); tpl = R("template.html")
+js = R("engine.js") + "\n" + R("voice.js") + "\n" + R("app.js"); css = R("style.css"); tpl = R("template.html")
 h = hashlib.sha1((json.dumps(data, sort_keys=True) + js + css + tpl).encode()).hexdigest()[:7]
 data["v"] = datetime.date.today().isoformat() + "-" + h
 dj = "window.DATA=" + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + ";"

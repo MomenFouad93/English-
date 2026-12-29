@@ -121,7 +121,7 @@
 "warm":{"ar":"ضيفك ماسك المنيو ومحتار، وسألك السؤال ده. ساعده بأي كلام ييجي في بالك.","en":"Everything here is new to me. What should I order?","sec":15},
 "teach":[
 {"p":"It's made with rice, lentils and pasta.",
-"ex":["بيها تشرح أي أكلة مصرية، حتى لو ملهاش اسم بالإنجليزي.","أوعى تسكت عشان مش لاقي ترجمة ملوخية أو فتة.","قول الاسم بالعربي عادي، وبعدها على طول قول معمولة من إيه."],
+"ex":["بيها تشرح أي أكلة مصرية، حتى لو ملهاش اسم بالإنجليزي.","أوعى تسكت عشان مش لاقي ترجمة ملوخية. قول الاسم بالعربي، وبعده معمولة من إيه.","وبلاش تترجم كلمة من بالحرف. مع مكونات الأكل، الأطبع الحرف اللي هتسمعه في الجملة."],
 "drills":[
 {"ar":"معمول من فول وتوابل","en":"It's made with beans and spices."},
 {"ar":"معمولة من عيش ورز ولحمة","en":"It's made with bread, rice and meat."},
@@ -179,13 +179,13 @@
 {"ar":"مش هتصدق إيه اللي حصل لي النهارده الصبح","en":"You won't believe what happened to me this morning."},
 {"ar":"مش هتصدق مين اللي اتصل بيا امبارح","en":"You won't believe who called me yesterday."},
 {"ar":"مش هتصدق لقيت إيه في العربية","en":"You won't believe what I found in the car."}]},
-{"p":"I was driving home when my phone rang.",
-"ex":["هنا بترسم الصورة: كنت في نص حاجة، وحاجة تانية قطعت عليك.","الحاجة الطويلة في صيغة الاستمرار، والحاجة اللي قطعتها في الماضي العادي.","لو قلت الاتنين ماضي عادي، هيبان إنهم حصلوا ورا بعض، والصورة تضيع."],
+{"p":"I was about to leave when my phone rang.",
+"ex":["هنا بترسم الصورة: كنت لسه هتعمل حاجة، وفي آخر ثانية حاجة تانية قطعت عليك.","إحنا بنترجم كنت لسه كلمة كلمة، والجملة بتتوه. احفظ البداية دي حتة واحدة.","وبعدها الفعل في أصله، والحاجة اللي قطعت عليك في الماضي العادي."],
 "drills":[
-{"ar":"كنت باكل لما الباب خبّط","en":"I was eating when someone knocked on the door."},
-{"ar":"كنت مستني الأسانسير لما المدير بتاعي شافني","en":"I was waiting for the elevator when my manager saw me."},
-{"ar":"كنا سايقين على الدائري لما العربية وقفت","en":"We were driving on the ring road when the car stopped."}]},
-{"p":"All of a sudden, all the lights went off.",
+{"ar":"كنت لسه هنام لما جرس الباب رن","en":"I was about to go to sleep when the doorbell rang."},
+{"ar":"كنت لسه همشي من المكتب لما المدير بتاعي كلّمني","en":"I was about to leave the office when my manager called me."},
+{"ar":"كنا لسه هنبدأ الميتنج لما النور قطع","en":"We were about to start the meeting when the power went out."}]},
+{"p":"All of a sudden, the lights went out.",
 "ex":["دي الطبلة اللي قبل الحركة في الفيلم. قولها، وخد نفس، وبعدين فجّر المفاجأة.","ممكن تعرف كلمة واحدة بمعنى فجأة، ودي صح برضو.","بس الجملة دي أطول، فبتشوّق أكتر. مرة واحدة في الحكاية كفاية."],
 "drills":[
 {"ar":"وفجأة، العربية اللي قدامي وقفت","en":"All of a sudden, the car in front of me stopped."},
@@ -203,7 +203,7 @@
 ["T","Good morning! You look like you had a rough start. Is everything okay?"],
 ["Y","شد انتباهها: قولها إنها مش هتصدق إيه اللي حصل لك النهارده الصبح","You won't believe what happened to me this morning."],
 ["T","Oh no. Tell me everything."],
-["Y","قولها إنك كنت سايق للشغل لما العربية وقفت","I was driving to work when the car stopped."],
+["Y","قولها إنك كنت لسه هتعدّي الكوبري لما العربية وقفت","I was about to cross the bridge when my car stopped."],
 ["T","In the middle of the road? That's scary!"],
 ["Y","قولها أيوه، وفجأة راجل خبّط على الشباك","Yes! And all of a sudden, a man knocked on my window."],
 ["T","A stranger? What did he want?"],
@@ -215,7 +215,7 @@
 "free":{"ar":["احكي موقف حصل لك بجد، في الطريق أو في الشغل أو مع العيلة. امشي على الأربع محطات بالترتيب."],
 "en":"Tell me about something strange or funny that happened to you.","sec":45,
 "use":["You won't believe","All of a sudden","It turned out that"],
-"model":["You won't believe what happened to me last week.","I was sitting in a big meeting when my phone rang.","It wasn't my normal ringtone. It was a children's song!","All of a sudden, everyone stopped talking and looked at me.","It turned out that my nephew had changed it the night before.","Now I always check my phone before a meeting."]},
+"model":["You won't believe what happened to me last week.","I was about to speak in a big meeting when my phone rang.","It wasn't my normal ringtone. It was a children's song!","All of a sudden, everyone stopped talking and looked at me.","It turned out that my nephew had changed it the night before.","Now I always check my phone before a meeting."]},
 "end":["الحكاية الحلوة مش محتاجة كلام صعب، محتاجة ثانية سكوت في المكان الصح.","النهارده احكي نفس الموقف مرتين بصوت عالي. المرة التانية هتطلع أقصر وأحلى.","وخلّيه جاهز عندك، ده هينفعك في أي غدا أو سفرية جاية."]},
 
 {"id":"l3-5","title":"Give your opinion","ar":"قول رأيك",
@@ -274,7 +274,7 @@
 "exam":{
 "ar":["صوّر نفسك فيديو كأنك على الغدا مع زميل أجنبي لسه واصل مصر.","رحّب بيه واسأله سؤال، احكي له موقف حصل لك في سفر أو في الطريق، وقول رأيك في موضوع واحد.","متكتبش كلام وتقراه. اكتب أربع كلمات يفكّروك، وبص للكاميرا."],
 "q":"You're having lunch with a visitor who has just arrived in Egypt. Welcome him, tell him a short story about a trip, and give your opinion on one everyday topic.",
-"sec":80,
+"sec":90,
 "points":["بدأت من غير ما أسكت أكتر من ثانيتين","سألت الضيف سؤال واحد على الأقل","حكايتي كان فيها بداية ومفاجأة ونهاية","قلت رأيي ومعاه سبب أو مثال","استخدمت تلات جمل على الأقل من الليفل"],
 "follow":["What should a visitor see first in Cairo?","Do you prefer to travel for work or for fun, and why?","What's it like traveling with your family?"],
 "model":["Welcome to Cairo! Is this your first time in Egypt?","You should try the koshari here. It's made with rice, lentils and pasta.","By the way, you won't believe what happened to me on my last trip.","I was waiting for my bag at the airport when a man picked it up and left.","I ran after him, and all of a sudden, he started laughing.","It turned out that we had the same bag, and mine was still inside.","If you ask me, traveling teaches you more than any course.","How about you? What's it like traveling for work every month?"]}
