@@ -7,17 +7,28 @@ D = ROOT / "dist"
 if D.exists(): shutil.rmtree(D)
 (D / "audio").mkdir(parents=True)
 data, clips = build()
-clips = [c for c in clips if c["voice"] != "teacher" or c["id"] in json.loads((A / "index.json").read_text())]
+clips = [c for c in clips if not c["voice"].startswith("teacher") or c["id"] in json.loads((A / "index.json").read_text())]
 idx = {k: v for k, v in json.loads((A / "index.json").read_text()).items() if v[2]}
 man = json.loads((A / "manifest.json").read_text())
 stale = [c["id"] for c in clips if man.get(c["id"]) != c["hash"]]
 if stale:
     print("WARNING", len(stale), "clips have no matching recording:", stale[:6])
     for i in stale: idx.pop(i, None)
-data["idx"] = {c["id"]: idx[c["id"]] for c in clips if c["id"] in idx}
+data["idx"] = {c["id"]: idx[c["id"]] for c in clips if c["id"] in idx and "@" not in c["id"]}
+# the other voices: only the length of each clip in frames, in the same order as the default voice of that pack
+alt, base = {}, {}
+for c in clips:
+    if c["id"] in idx: (alt if "@" in c["id"] else base).setdefault(c["pack"], []).append((c["id"].split("@")[0], idx[c["id"]]))
+data["alt"] = {}
+for p, l in alt.items():
+    b, k = p.rsplit(".", 1); d = base.get(b + (".tf" if k[0] == "t" else ".am"), [])
+    if [x[0] for x in l] != [x[0] for x in d]: print("WARNING voice", k, "is not complete in", b); continue
+    o = 0
+    for _, v in l: assert v[1] == o and v[2] % 144 == 0; o += v[2]
+    data["alt"].setdefault(k, {})[b] = [v[2] // 144 for _, v in l]
 data["txt"] = {k: v for k, v in data["txt"].items() if k not in data["idx"]}
 data["audio"] = {}
-for p in sorted({v[0] for v in data["idx"].values()}):
+for p in sorted({v[0] for v in data["idx"].values()} | {f"{b}.{k}" for k, m in data["alt"].items() for b in m}):
     b = (A / f"{p}.bin").read_bytes(); shutil.copy(A / f"{p}.bin", D / "audio")
     data["audio"][p] = dict(v=hashlib.sha1(b).hexdigest()[:10], n=len(b))
 data["sil"] = base64.b64encode((A / "silence.bin").read_bytes()).decode()

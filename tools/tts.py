@@ -13,7 +13,7 @@ def jl(n, d):
     f = A / n
     return json.loads(f.read_text()) if f.exists() else d
 _, clips = build()
-if "--merge" not in sys.argv: clips = [c for c in clips if c["voice"] != "teacher"]  # the Arabic teacher is recorded by teacher.py
+if "--merge" not in sys.argv: clips = [c for c in clips if not c["voice"].startswith("teacher")]  # the Arabic teacher is recorded by teacher.py
 idx, man, rep = jl("index.json", {}), jl("manifest.json", {}), jl("report.json", {})
 bins = {p.stem: p.read_bytes() for p in A.glob("*.bin")}
 old = {}
@@ -23,7 +23,8 @@ for cid, (pk, o, l) in idx.items():
 import pickle
 MERGE = "--merge" in sys.argv; SHARD = None
 if "--shard" in sys.argv: k = sys.argv.index("--shard"); SHARD = (int(sys.argv[k + 1]), int(sys.argv[k + 2]))
-todo = [c for c in clips if not (c["id"] in old and old[c["id"]][0] == c["hash"])]
+have = {h: b for h, b in old.values()}  # same words in the same voice are recorded once, whatever the clip is called
+todo = list({c["hash"]: c for c in reversed(clips) if c["hash"] not in have}.values())[::-1]
 if SHARD: todo = todo[SHARD[0]::SHARD[1]]
 print(len(clips), "clips,", len(todo), "to record", flush=True)
 new, wav = {}, {}
@@ -37,7 +38,9 @@ if MERGE:
             assert want.get(k) == h and l % 144 == 0 and b[o] == 0xFF, k
             new[k] = b[o:o + l]
         rep.update(t["report"])
-    miss = [c["id"] for c in todo if c["id"] not in new]; assert not miss, miss[:5]
+    for c in clips:
+        if c["id"] in new: have[c["hash"]] = new[c["id"]]
+    miss = [c["id"] for c in todo if c["hash"] not in have]; assert not miss, miss[:5]
 elif todo:
     from kokoro import KPipeline
     pipes = {"a": KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")}
@@ -71,7 +74,7 @@ if SHARD:
 index, manifest = {}, {}
 buf = {}
 for c in clips:
-    b = new.get(c["id"]) or old[c["id"]][1]
+    b = have[c["hash"]] if MERGE or c["hash"] in have else new[c["id"]]
     s = buf.setdefault(c["pack"], bytearray())
     index[c["id"]] = [c["pack"], len(s), len(b)]; manifest[c["id"]] = c["hash"]; s += b
 for p in A.glob("*.bin"): p.unlink()

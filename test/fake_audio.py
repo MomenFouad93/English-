@@ -8,7 +8,7 @@ def mp3(x): return subprocess.run("ffmpeg -loglevel error -f f32le -ar 24000 -ac
 tone = {}
 buf, idx, man = {}, {}, {}
 for c in build()[1]:
-    if c["voice"] == "teacher" and "--teacher" not in sys.argv: continue
+    if c["voice"].startswith("teacher") and "--teacher" not in sys.argv: continue
     d = round(max(.5, len(c["text"]) * .06 / c["speed"]), 1)
     if d not in tone: tone[d] = mp3(.1 * np.sin(np.arange(int(24000 * d)) * .1))
     b = buf.setdefault(c["pack"], bytearray()); idx[c["id"]] = [c["pack"], len(b), len(tone[d])]; man[c["id"]] = c["hash"]; b += tone[d]
