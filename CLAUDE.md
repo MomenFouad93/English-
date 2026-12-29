@@ -8,6 +8,8 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 - Clips are CBR 48k mono 24 kHz MP3 with no bit reservoir and no Xing header. Do not change this: stitching joins frames byte by byte.
 - Own phrases use the phone voice (screen on). To give them recorded voices, add them to a pack in `content/packs`.
 
+- Security (2026-12-29): `tools/build.py` writes a policy with the hashes of the two scripts, so nothing else can run in the page. Keep it. A restored backup may hold free text only in `own` (`plain()` in `src/app.js`).
+
 ## The course
 - 8 levels x 5 lessons in `content/course/l1..l8.json` (format in `SPEC.md` there, checker `tools/course_check.py`). Engine: `lesson()` in `src/engine.js`. Learner speaks about half of the time (he asked to speak a lot).
 - Exam: part one, 10 sentences from Arabic (8 needed, best kept); part two, a video of himself marked with 5 points (4 needed). Both open the next level. Videos live in IndexedDB `sa-video` on the phone only.
