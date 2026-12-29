@@ -136,12 +136,17 @@ function accent(P,U){
   N();P.clip('tch.acctest',A('قولها مع الصوت'));P.rest(.4);const x={big:U.test.m};P.clip(c+'.lz',x);P.turn(c+'.lz',x);for(const k of ['s','l','f']){P.clip(c+'.'+k+'z',{big:U.test.m,with:1});P.rest(.9)}
   N();ar('t',U.tip);P.part='';
 }
+/* A story, a conversation or a text. say: a gap after every sentence, to repeat it. */
+function read(P,R,say){
+  R.lines.forEach((l,n)=>{const id='rd-'+R.id+'.'+n,x={big:l[1]};if(l[0]!=='N')x.who=l[0];if(l[2]||!n){if(n)P.rest(l[0]==='N'&&R.lines[n-1][0]==='N'?.55:.35);P.unit('read',null,R.t)}
+    P.clip(id,x);if(say)P.turn(id,x);else P.rest(.22)});P.rest(1);
+}
 const speakSec=steps=>steps.reduce((a,s)=>a+(s.turn?s.d:0),0);
 /* graduated recall: a new phrase comes back after about 30 s, 2 min, 5 min, 10 min */
 const STAGES=[30,120,300,600];
-function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',les=null,from=0,fill='accent',hi=null,bye=null,acc=[],shuf=shuffle},dur){
+function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',les=null,from=0,fill='accent',reads=[],say=false,hi=null,bye=null,acc=[],shuf=shuffle},dur){
   const P=planner(dur,{gap}),total=min*60;
-  const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'||mode==='course'||mode==='accent'?null:'coach.start-recall';
+  const start=mode==='shadow'?'coach.start-shadow':mode==='dialogue'||mode==='course'||mode==='accent'||mode==='reads'?null:'coach.start-recall';
   let part=null,dl=0;
   if(hi){P.unit('teach',null,'Light day');P.clip('tch.'+hi,{big:'النهارده خفيف',arb:1});P.rest(.6)}
   if(mode==='course'){if(les){part=lessonPart(P,les,shuf,dur,gap,from,total||1e9);if(part.to<part.n)review=[];
@@ -150,7 +155,8 @@ function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',
       if(review.length&&total-P.t>60){P.unit('teach',null,'Review');P.clip('tch.review',{big:'نراجع اللي فات',arb:1});P.rest(.6)}}
     else{P.unit('teach',null,'Exam practice');P.clip('tch.prep',{big:'تجهيز للامتحان',arb:1});P.rest(.6)}}
   if(start){P.unit('coach',null,'Start');P.clip(start,{big:'Say it out loud in every gap'});P.rest(.8)}
-  if(mode==='accent'){for(const u of acc){if(P.t>0&&P.t>total-150)break;accent(P,u)}}
+  if(mode==='reads')reads.forEach(r=>read(P,r,say));
+  else if(mode==='accent'){for(const u of acc){if(P.t>0&&P.t>total-150)break;accent(P,u)}}
   else if(mode==='dialogue'){for(const d of dialogues){if(P.t>total-60&&P.t>30&&P.units.some(u=>u.kind==='talk'))break;dialogue(P,d,call)}}
   else if(mode==='shadow'){
     const all=review.concat(fresh);for(const it of all){if(P.t>total-20)break;shadow(P,it)}
@@ -174,7 +180,7 @@ function plan({mode,min,fresh=[],review=[],dialogues=[],call=false,gap='normal',
     if(talk){dialogue(P,talk,call);dl=1}
     while(used.length>2&&dialogues[dl]&&P.t<total-100)dialogue(P,dialogues[dl++],call);
   }
-  if(P.steps.length>2&&mode!=='course'&&mode!=='accent'&&!bye){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
+  if(P.steps.length>2&&mode!=='course'&&mode!=='accent'&&mode!=='reads'&&!bye){P.unit('coach',null,'End');P.clip('coach.end',{big:'Well done'});P.rest(.6)}
   if(bye){P.unit('teach',null,'Light day');P.clip('tch.'+bye,{big:'حلو أوي',arb:1});P.rest(.5)}
   return {steps:P.steps,units:P.units,dur:P.t,part};
 }

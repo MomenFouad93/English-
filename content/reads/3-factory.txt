@@ -1,0 +1,99 @@
+@ fac | Engineering and factories | الهندسة والمصانع | Breakdowns, maintenance, safety, and handovers on the shop floor.
+
+# fac-1 | words | How a machine talks to you | المكنة بتكلمك إزاي | 1 | كلمات الصيانة: عطل، صيانة وقائية، MTBF وMTTR.
+N: Many machines do not fail without a warning. First there is a small noise, a little heat, or a drop of oil. Later there is a breakdown.
+N: If you wait for the breakdown, that is corrective maintenance. It is sometimes the right choice, for example for a cheap lamp.
+N: If you change parts on a fixed date, that is preventive maintenance. It is simple, but you may throw away good parts.
+N: If you measure the condition and act when it changes, that is predictive maintenance. A vibration sensor on a pump is a good example.
+N: Two numbers tell you a lot. MTBF is the average time between failures. You want it to go up. MTTR is the average time to repair. You want it to go down.
+N: But numbers come second. The operator who hears the machine every day usually knows first. So ask her.
++ without a warning = من غير إنذار
++ a drop of oil = نقطة زيت
++ corrective maintenance = صيانة تصحيحية بعد العطل
++ preventive maintenance = صيانة وقائية
++ the average time to repair = متوسط وقت الإصلاح
+? Which one should go up? | MTBF | MTTR | The oil temperature
+? Changing parts on a fixed date is | preventive maintenance | predictive maintenance | corrective maintenance
+> Explain preventive and predictive maintenance to someone new, with one example each.
+
+# fac-2 | talk | The night shift handover | تسليم وردية الليل | 2 | تسليم واضح: إيه اللي حصل، وإيه اللي فاضل، وإيه الخطر.
+David: Morning. How was the night?
+You: Busy. Line two stopped three times. The third stop took forty minutes.
+David: Was it the same fault every time?
+You: Yes, the carton feeder. The sensor loses the signal when it gets dusty.
+David: Did you replace it?
+You: No, we don't have a spare. I cleaned it, and I moved the cable away from the motor. It has been running well since four.
+David: So it is a temporary fix.
+You: Exactly. Please keep an eye on it. If it stops again, don't just reset it. Call me.
+David: Got it. Is there anything open from a safety point of view?
+You: One thing. The guard on the feeder is back in place, but one screw is missing. I raised a work order.
+David: Good catch. Anything else I should know?
+You: The new sensor should arrive at noon. The part number is on the board.
++ it has been running well since four = شغالة كويس من الساعة أربعة
++ a temporary fix = حل مؤقت
++ keep an eye on it = خلّي عينك عليها
++ I raised a work order = عملت أمر شغل
++ good catch = ملاحظة ممتازة
+? Why did the line stop? | The sensor lost the signal | The motor burned out | There were no cartons
+? What is missing on the guard? | One screw | The cable | The label
+> Hand over your shift. Say what happened, what is still open, and what to watch.
+
+# fac-3 | story | The five-pound part | القطعة أم خمسة جنيه | 2 | عطل كبير سببه حاجة صغيرة، وسؤال "ليه" لحد السبب الحقيقي.
+N: The compressor stopped at ten past two on a Thursday. Everybody remembers, because the whole factory went quiet.
+N: By three o'clock the plant manager was standing next to Mona, looking at his watch.
+Sam: How long?
+Mona: The motor has burned out. We have a spare, so four hours. But I want to know why it burned out.
+Sam: Later. Just get us running.
+N: She changed the motor, and the plant started again at seven. The next morning she went back with her notebook.
+N: Why did the motor burn out? Because it was overloaded. Why was it overloaded? Because the bearing was stiff. Why was it stiff? Because it had no grease.
+Mona: Ali, who greases this bearing?
+Ali: It greases itself. There's an automatic pump.
+N: They opened the pump. It was full of grease, and a small filter was completely blocked. The filter cost five pounds.
+Mona: When did we last change this filter?
+Ali: I didn't know there was a filter.
+N: Nobody knew. It was on page eighty-one of the manual, and it was not in the maintenance plan.
+N: She didn't write the technician's name in the report. She wrote one line instead. The plan did not include the filter. Then she checked the other eleven pumps. Four of them were blocked.
+Sam: So we were lucky.
+Mona: We were. I'd rather be organized.
++ just get us running = المهم شغّلنا
++ it was overloaded = كان عليه حمل زيادة
++ completely blocked = مسدود خالص
++ it was not in the maintenance plan = ماكانش في خطة الصيانة
++ I'd rather be organized = أفضّل نبقى منظمين
+? What was the real cause? | A blocked filter that was not in the plan | A lazy technician | An old motor
+? What did she do after the report? | She checked the other pumps | She changed her job | She bought a new compressor
+> Explain a breakdown you know. Say what stopped, why, and what you changed so it does not happen again.
+
+# fac-4 | web | The sugar that exploded | السكر اللي انفجر | 3 | انفجار غبار السكر في مصنع أمريكي سنة 2008. من تقرير هيئة السلامة الكيميائية. | Facts from the U.S. Chemical Safety Board report on Imperial Sugar, 2009. Retold in our own words. | https://www.csb.gov/imperial-sugar-company-dust-explosion-and-fire/
+N: Sugar is not dangerous on your table. As fine dust in the air, it can explode.
+N: On February seventh, 2008, that happened at a sugar refinery in Port Wentworth, in the American state of Georgia. Fourteen workers died, and dozens were injured.
+N: Investigators found that the first explosion probably started in a conveyor under the storage silos. The company had recently covered that conveyor with steel panels. The cover made a closed space with no ventilation, so the dust could build up inside.
+N: Something hot, probably a bearing, lit it.
+N: But the first explosion was not the worst part. It shook the building, and years of old dust fell from beams and machines. That dust exploded too, in one room after another.
+N: The report said the dust problem was known. The industry had known about it since at least 1925. Cleaning was poor, and there had been no evacuation drills.
+N: There are two lessons for any factory. First, a small change can create a new risk, so review it before you do it. Second, housekeeping is not about looking good for visitors. Sometimes it is what keeps people alive.
++ as fine dust in the air = كغبار ناعم في الهوا
++ the dust could build up = الغبار يتراكم
++ one room after another = أوضة ورا أوضة
++ evacuation drills = تدريبات إخلاء
++ review it before you do it = راجعه قبل ما تعمله
+? What change came before the accident? | The conveyor was covered with steel panels | The silos were painted | The company hired new workers
+? Why were the later explosions so big? | Old dust fell and exploded | The sugar was wet | The doors were open
+> Explain to a new operator why cleaning dust is a safety job.
+
+# fac-5 | web | Danger or hazard? | Danger ولا Hazard؟ | 2 | الفرق بين الكلمتين، وده سؤال مهم في السلامة. من موقع صوت أمريكا. | "Danger vs. Hazard" by Faith Pirlo, VOA Learning English, November 24, 2023. Public domain, shortened. | https://learningenglish.voanews.com/a/danger-vs-hazard/7366221.html
+N: Both "danger" and "hazard" are nouns that can mean a dangerous or life-threatening situation.
+N: "Danger" has a few meanings. It can be used as a substitute for risk, for example. The danger of wrecking a car is greater when it begins to rain because the water spreads the oil on the roads before it washes it away.
+N: A "danger" is something or someone that can hurt you. Dangers usually involve immediacy.
+N: Let's look more closely at "hazard" now. A "hazard" is a source of danger or harm to a person or environment. Radiation exposure is a hazard to our health.
+N: "Hazard" is a known threat. Yet, there is an unpredictable element to a "hazard."
+N: As a plural noun, "hazards" are special lights on cars that flash on and off to warn other drivers. They are used when a vehicle is either not working properly or if the road or weather conditions are hazardous.
+N: Drivers often turn on their hazards when there is thick fog to make it easier for other drivers to see them.
++ something or someone that can hurt you = حاجة أو حد ممكن يأذيك
++ a source of danger = مصدر خطر
++ a known threat = تهديد معروف
++ not working properly = مش شغال كويس
++ turn on their hazards = يشغّلوا إشارة الانتظار
+? A hazard is | a source of harm | always an accident | a kind of oil
+? When do drivers use their hazards? | When there is thick fog | When they are happy | When they park at home
+> Name three hazards in your workplace and say what you do about each one.

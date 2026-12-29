@@ -1,0 +1,108 @@
+@ bex | Business excellence | التميز التشغيلي | Lean, five S, OEE, root causes, and changes that stay.
+
+# bex-1 | words | Lean without the posters | Lean من غير شعارات | 1 | الهدر، 5S، Kaizen، OEE بكلام بسيط.
+N: Lean is one simple idea. Do more of what the customer pays for, and less of everything else.
+N: Everything else is called waste. Waiting is waste. Walking to find a tool is waste. Making it twice because the first one was wrong is a very expensive waste.
+N: Five S means a place for everything, and everything in its place. When a tool is missing, you see it at once.
+N: Kaizen means small improvements, all the time, by the people who do the work. It is not a big event with a cake.
+N: OEE puts three things into one number. Was the machine running when we needed it? Was it running at the right speed? And was the product good?
+N: A number alone fixes nothing. The magic question is, what stopped us yesterday, and what will we try today?
++ what the customer pays for = اللي العميل بيدفع فيه
++ a place for everything = لكل حاجة مكان
++ small improvements, all the time = تحسينات صغيرة على طول
++ at the right speed = بالسرعة الصح
++ what stopped us yesterday = إيه اللي وقّفنا امبارح
+? What does OEE include? | Running time, speed, and quality | Cost, people, and sales | Heat, noise, and light
+? Who makes the small improvements? | The people who do the work | Only consultants | The customers
+> Explain one kind of waste you see every day, and one small idea to reduce it.
+
+# bex-2 | talk | At the board, seven thirty | عند البورد الساعة سبعة ونص | 2 | الاجتماع اليومي عند اللوحة، قصير وبأرقام.
+Helen: Good morning, everyone. Ten minutes. Safety first.
+You: No accidents. One near miss. Someone tripped over a pallet in front of the fire exit, but nobody was hurt.
+Helen: Is it clear now?
+You: Yes, and we painted the floor so it doesn't happen again.
+Helen: Good. Numbers?
+You: Yesterday we were at sixty-one percent. The target is seventy.
+Helen: What was the biggest loss?
+You: Changeover. It took ninety minutes instead of fifty.
+Helen: Why?
+You: The parts for the next product were not ready. The team spent half an hour looking for them.
+Helen: What do you suggest?
+You: A trolley with everything on it, prepared one hour before the change. We can try it this afternoon.
+Helen: Do it. Who owns it, and when do we look at the result?
+You: I own it. We will compare the times here tomorrow.
+Helen: Perfect. That was eight minutes. Have a good day, everyone.
++ one near miss = حادثة كانت هتحصل
++ so it doesn't happen again = عشان ماتتكررش
++ what was the biggest loss = إيه أكبر حاجة خسّرتنا؟
++ the parts for the next product were not ready = القطع ماكانتش جاهزة
++ we can try it this afternoon = نقدر نجرّبها العصر
+? What was the biggest loss? | The changeover | An accident | A power cut
+? What is the idea? | A prepared trolley | A new machine | More people
+> Run a two-minute daily meeting. Safety, yesterday's number, the biggest loss, and one action.
+
+# bex-3 | story | The tape on the floor | الشريط اللي على الأرض | 2 | مشروع 5S فشل أول مرة، ونجح لما سألوا الفنيين.
+N: The consultant came in January. He put yellow tape everywhere, took photos, and left. By March the tape was dirty and the tools were lost again.
+N: In April they asked Rania to try once more. The technicians looked at her with folded arms.
+Hany: More tape?
+Rania: No tape. I have one question. What makes you angry every day?
+N: Nobody had asked them that before.
+Hany: The ten-millimeter wrench. There's one wrench for four people. I waste twenty minutes a day looking for it.
+Rania: What else?
+Hany: The light in the corner. We work there with a phone in our mouth.
+N: On Monday there were four new wrenches, and each one had a name on it. On Tuesday there was a light in the corner. It cost less than the consultant's lunch.
+N: On Wednesday Hany came to her desk.
+Hany: The cabinet is a mess. Can we change how it's arranged?
+Rania: It's your cabinet. How would you do it?
+N: He drew it on the back of an old report. They did it together on Thursday, and he put the tape on the shelves himself.
+N: In June the consultant came back to take his photos. He asked who had designed the system. Rania pointed at Hany.
+Hany: We just fixed what was annoying us.
++ with folded arms = مربّعين إيديهم
++ nobody had asked them that before = ماحدش سألهم قبل كده
++ the cabinet is a mess = الدولاب مكركب
++ how would you do it = لو إنت هتعملها إزاي؟
++ we just fixed what was annoying us = صلّحنا اللي كان مضايقنا وبس
+? Why did it fail in January? | The people who work there were not asked | The tape was too expensive | It was too cold
+? What was Rania's first question? | What makes you angry every day? | Where is the tape? | Who is the best?
+> Tell the story of a small improvement. What was annoying, what did you change, and what happened?
+
+# bex-4 | web | Five steps on a page | خمس خطوات في ورقة | 3 | ورقة مراجعة بسيطة قللت العدوى في مستشفيات ميشيجان، بس الورقة ماكانتش السر. | Facts from AHRQ Patient Safety Network, interview with Dr. Peter Pronovost. Retold in our own words. | https://psnet.ahrq.gov/perspective/conversation-withpeter-j-pronovost-md-phd-0
+N: In hospitals, a thin tube in a large vein can save your life. It can also bring an infection into your blood.
+N: Doctor Peter Pronovost worked on this problem, first in one hospital, and then in more than a hundred intensive care units in the state of Michigan. Part of the answer was a short checklist. The steps were not new, and every doctor already knew them.
+N: The results were famous. Infections fell by about seventy percent, and in the typical unit they went down to zero. The change lasted for more than three years.
+N: So other places copied the paper. Later, every American state said it was using the checklist. But only eleven of them were measuring infections, and none had the same results.
+N: Pronovost says the checklist is only part of the story. In Michigan the teams measured every month and saw their own numbers. And nurses were told to speak up if a doctor missed a step. He says that was the hardest part.
+N: A checklist is easy to copy. A culture where anybody can say stop is not. If you want an improvement to stay, copy that part.
++ every doctor already knew them = كل دكتور كان عارفها أصلا
++ they went down to zero = نزلت لصفر
++ only part of the story = جزء بس من الحكاية
++ speak up = يتكلم ومايسكتش
++ that was the hardest part = ده كان أصعب جزء
+? What happened when others only copied the paper? | They did not get the same results | They got better results | They stopped using tubes
+? What was the hardest part? | Getting nurses to speak up | Printing the list | Finding doctors
+> Explain why a checklist alone is not enough. Use an example from your own site.
+
+# bex-5 | story | The green chart | الشارت الأخضر | 3 | كل المؤشرات خضرا والعميل زعلان.
+N: Every chart in the meeting room was green. The customer was still angry.
+N: Sherif had joined two weeks before, so he could still ask stupid questions.
+Sherif: If delivery is ninety-eight percent, why did they call us three times this month?
+Peter: They're a difficult customer.
+Sherif: Can I see how we calculate it?
+N: It took him an hour to find it. When an order was late, the planner agreed on a new date with the customer. Then the system compared the delivery with the new date. Every late order became an order on time.
+N: Nobody had cheated. Somebody had made that choice years ago, and then everybody forgot.
+N: Sherif changed one line and used the first date. The number fell to seventy-one.
+Peter: You can't show that. The director will be here on Monday.
+Sherif: Then on Monday we'll finally have something to talk about.
+N: On Monday the director looked at the red number for a long time.
+Director: Is this new?
+Sherif: The number is new. The problem isn't.
+N: She didn't shout. She pulled up a chair and asked for the ten latest orders. By lunch they knew that seven of the ten were waiting for the same small supplier.
+N: Four months later it was at ninety. The customer sent a short email. Whatever you changed, please don't change it back.
++ can I see how we calculate it = ممكن أشوف بنحسبها إزاي؟
++ nobody had cheated = ماحدش كان غشّ
++ you can't show that = ماينفعش تعرض ده
++ something to talk about = حاجة نتكلم فيها
++ please don't change it back = من فضلك ماترجّعهاش زي الأول
+? Why was the old number so good? | It used the new date, not the first one | The factory was perfect | The customer lied
+? What did the director do? | She asked for the latest orders | She fired Sherif | She deleted the chart
+> A number looks good, but you don't believe it. Explain why, and ask to see how it is calculated.

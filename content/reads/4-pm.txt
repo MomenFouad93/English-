@@ -1,0 +1,102 @@
+@ pm | Project management | إدارة المشروعات | Scope, dates, risks, and telling people bad news early.
+
+# pm-1 | words | A project in plain words | المشروع بكلام بسيط | 1 | Scope, milestone, critical path, buffer.
+N: A project has a start, an end, and a result. If it never ends, it is not a project. It is your job.
+N: The scope says what is included, and also what is not. Write down the second part. It will save you later.
+N: A milestone is a clear point on the way, like the day the machine arrives on site. It takes no time by itself. You either reached it or you didn't.
+N: The critical path is the longest chain of tasks. If one task on it is a day late, the whole project is a day late. Other tasks have some slack.
+N: Small extra requests are normal. When nobody says no to them, we call it scope creep. Each one looks tiny, and together they eat your time.
+N: So keep a buffer, talk about risks early, and never hide a delay. Bad news does not get better with age.
++ what is included = إيه اللي داخل
++ the critical path = المسار الحرج
++ the whole project is a day late = المشروع كله يتأخر يوم
++ scope creep = توسّع نطاق المشروع بالتدريج
++ never hide a delay = عمرك ما تخبّي تأخير
+? What is a milestone? | A clear point on the way | A long task | A kind of cost
+? What happens if a task on the critical path is late? | The whole project is late | Nothing | The budget goes down
+> Describe a project you worked on. Give the scope, two milestones, and one risk.
+
+# pm-2 | talk | We are going to be late | هنتأخر | 2 | بتقول خبر وحش لصاحب المشروع، بدري وبحل.
+Mark: Thanks for calling. How are we doing on the new line?
+You: I have good news and bad news. Which one first?
+Mark: The bad one.
+You: The electrical panel will arrive two weeks late. The supplier confirmed it this morning.
+Mark: Two weeks? Does that move the start date?
+You: It would, if we did nothing. The panel is on the critical path.
+Mark: So what is your plan?
+You: We can bring the mechanical tests forward and do them without the panel. That wins back eight days.
+Mark: And the other six?
+You: I need your approval for three extra weekends with the contractor. They cost about four thousand euros.
+Mark: What if I say no?
+You: Then we start six days late. I would rather tell you now than on the last day.
+Mark: I appreciate that. Send me both options in writing, and I will answer today. And the good news?
+You: The training is finished, and everybody passed.
++ how are we doing on = إحنا واصلين لفين في
++ the supplier confirmed it = المورّد أكدها
++ bring the mechanical tests forward = نقدّم الاختبارات الميكانيكية
++ I would rather tell you now = أفضّل أقولك دلوقتي
++ send me both options in writing = ابعت لي الاختيارين مكتوبين
+? How late is the panel? | Two weeks | Six days | Eight days
+? What does he need approval for? | Extra weekend work | A new supplier | A longer training
+> Tell your sponsor about a delay. Give the reason, two options, and what you need from him.
+
+# pm-3 | story | The small favor | خدمة صغيرة | 2 | كل واحد طلب حاجة صغيرة، والمشروع اتأخر.
+N: The project was simple. Move one packing machine from building A to building B. Six weeks, one team, one budget.
+N: In week one, the production manager stopped Dina in the corridor.
+Tom: While you're moving it, could you turn it around? It's a small thing.
+Dina: Sure, no problem.
+N: Turning it around meant a new air pipe. The new pipe needed a hole in the wall. The wall needed a permit.
+N: In week two, somebody asked for a bigger table. In week three, somebody wanted another camera. Everybody was polite, and everything was small.
+N: In week seven the machine was still in pieces, and the director asked for a meeting.
+Helen: What happened, Dina? This was a six-week job.
+Dina: I said yes eleven times. I have the list here. Each one was small.
+N: Helen read the list slowly.
+Helen: Who approved these?
+Dina: I did, by being nice.
+N: They kept four items and dropped seven. Dina wrote one page with a simple rule. Any change is welcome. It comes with a cost, a delay, and a name.
+N: The next day Tom stopped her again in the corridor.
+Tom: One small thing.
+Dina: Great. Put it on the form, and I'll tell you what it costs.
+N: Tom thought about it for a moment. Then he said it could wait.
++ it's a small thing = دي حاجة بسيطة
++ the machine was still in pieces = المكنة كانت لسه متفككة
++ who approved these = مين اللي وافق على دول؟
++ any change is welcome = أي تغيير أهلا بيه
++ he said it could wait = قال إنها ممكن تستنى
+? Why was the project late? | Dina said yes to many small changes | The machine was broken | The budget was cut
+? What does every change need now? | A cost, a delay, and a name | A new manager | A party
+> Someone asks for a small change in your project. Answer nicely, but protect your scope.
+
+# pm-4 | web | The spacecraft and the wrong unit | مركبة فضاء ضاعت بسبب وحدة قياس | 3 | ناسا خسرت مركبة المريخ لأن فريق اشتغل بوحدة مختلفة. | Facts from NASA, "Lost in Translation", System Failure Case Studies, August 2009. Retold in our own words. | https://sma.nasa.gov/docs/default-source/safety-messages/safetymessage-2009-08-01-themarsclimateorbitermishap.pdf
+N: On September twenty-third, 1999, a NASA spacecraft arrived at Mars. It went behind the planet, and nobody ever heard from it again.
+N: The Mars Climate Orbiter was much too low. The plan was to pass about two hundred and twenty-six kilometers above the surface. Later, engineers worked out that the real number was about fifty-seven.
+N: The reason sounds almost funny. Software on the ground gave its results in pounds of force. The rest of the system expected newtons. So every small push was wrong by a factor of about four and a half.
+N: The requirements asked for metric units. Nobody checked that the software really used them.
+N: But here is the part that every project manager should remember. People had noticed. The navigation team saw strange numbers months before. They talked about it, but informally. The concern never went through the official channel, so it slipped through the cracks.
+N: NASA's advice afterwards was simple. Check the important things independently. Bring every team into the key meetings. And if something looks strange, write it down and report it.
++ nobody ever heard from it again = ماحدش سمع عنها تاني
++ wrong by a factor of = غلط بنسبة كذا ضعف
++ people had noticed = الناس كانت ملاحظة
++ it slipped through the cracks = وقعت من بين إيدينا
++ if something looks strange = لو حاجة شكلها غريب
+? What was the technical mistake? | Two different units of force | A broken engine | A bad camera
+? What happened to the early concerns? | They were only discussed informally | They were fixed at once | They were reported to the press
+> Explain this story in one minute to your team. End with one lesson for your own projects.
+
+# pm-5 | web | A square box in a round hole | مربع في خُرم مدوّر | 3 | إزاي فريق الأرض حل مشكلة أبولو 13 بحاجات موجودة على المركبة. | Facts from NASA, "Apollo Expeditions to the Moon", chapter 13.4. Retold in our own words. | https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-13-4.html
+N: In April 1970, three astronauts were on their way to the Moon when an oxygen tank exploded. They had to leave their main ship and live in the small lunar module.
+N: The module was built for two men for a short time. Now it had to keep three men alive for days.
+N: Soon there was a new problem. Every breath added carbon dioxide to the air, and the filters in the module were nearly full.
+N: There were plenty of clean filters in the main ship. But those were square, and the holes in the module were round.
+N: On the ground, a team got to work. They had one rule. Use only what the astronauts have on board. That meant plastic bags, cardboard, a hose from a space suit, and a lot of tape.
+N: They built it first on the ground and tested it. Then they read the steps to the crew by radio, slowly, one by one.
+N: It was not pretty, but it worked. The level went down, and the crew came home.
+N: It is a good lesson in managing a crisis. Know exactly what you have. Test before you tell people to do it. And give clear steps, one at a time.
++ on their way to = في طريقهم لـ
++ there were plenty of = كان فيه كتير من
++ use only what the astronauts have = استخدموا بس اللي عند رواد الفضاء
++ it was not pretty, but it worked = شكلها مش حلو بس اشتغلت
++ one at a time = واحدة واحدة
+? Why couldn't they use the clean filters directly? | They had the wrong shape | They were broken | They were too heavy
+? What did the team on the ground do first? | They built and tested it themselves | They called the families | They sent a new ship
+> Describe a time you solved a problem with only the things you had around you.

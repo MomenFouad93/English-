@@ -1,0 +1,103 @@
+@ biz | Business and money | البيزنس والفلوس | Prices, suppliers, starting something small, and ideas that grow.
+
+# biz-1 | words | Can you make money with it? | الموضوع ده بيكسب؟ | 1 | إيراد، تكلفة ثابتة، هامش ربح، نقطة تعادل.
+N: Imagine you sell coffee from a small cart. Every cup sells for sixty pounds. That is your revenue, not your profit.
+N: The coffee, the milk, and the cup cost you twenty-five. Those are variable costs. The more you sell, the more you pay.
+N: The license, the salary, and the cart cost you the same every month, even if it rains. Those are fixed costs.
+N: So you keep thirty-five pounds from every cup. That is your margin. First it pays the fixed costs. If they are thirty-five thousand a month, you need to sell a thousand cups to break even. After that, you start to earn.
+N: Many small businesses die with good sales. They run out of cash, because money goes out today and comes in next month. So watch your cash flow before you watch your likes.
++ the more you sell, the more you pay = كل ما تبيع أكتر تدفع أكتر
++ fixed costs = تكاليف ثابتة
++ that is your margin = ده هامش الربح بتاعك
++ to break even = عشان توصل لنقطة التعادل
++ they run out of cash = الكاش بيخلص منهم
+? The salary and the license are | fixed costs | variable costs | revenue
+? How many cups are needed to break even? | A thousand | Sixty | Thirty-five
+> Explain a small business idea. Give the price, the cost, and how many you need to sell.
+
+# biz-2 | talk | Let's talk about the price | نتكلم في السعر | 2 | تفاوض مع مورّد: مش بس السعر.
+Anna: So, you have seen our offer. What do you think?
+You: The quality is what we need. The price is higher than we expected.
+Anna: It includes delivery and two years of support.
+You: I understand. We have another offer that is twelve percent lower.
+Anna: Is it for the same product?
+You: Not exactly, to be fair. That is why we are still talking. Is there any room on the price?
+Anna: On the price, very little. Maybe three percent.
+You: What if we order for the whole year instead of three months?
+Anna: That changes things. For a yearly order I could do seven.
+You: We could agree on seven if the payment is sixty days instead of thirty.
+Anna: Sixty is hard for us. Can we meet in the middle? Forty-five days.
+You: Seven percent, forty-five days, and support for three years. Then I can recommend it today.
+Anna: You are good at this. Let me confirm the third year with my manager.
+You: Of course. Shall we talk again at four?
++ higher than we expected = أعلى من اللي توقعناه
++ is there any room on the price = فيه مجال في السعر؟
++ that changes things = ده يفرق
++ can we meet in the middle = نتقابل في النص؟
++ then I can recommend it today = ساعتها أقدر أرشّحه النهارده
+? What makes a bigger discount possible? | A yearly order | A faster delivery | A smaller order
+? What payment time does Anna suggest? | Forty-five days | Sixty days | Ten days
+> Negotiate with a supplier. Ask for a lower price, and offer something in return.
+
+# biz-3 | story | Twelve boxes of dates | اتناشر علبة تمر | 2 | مشروع صغير بدأ من مطبخ، والدرس كان من الزباين.
+N: Salma made stuffed dates for her cousin's wedding. By the end of the night three people had asked her for the price.
+N: She didn't have a price. She didn't have a business. She had a kitchen and a good recipe.
+N: Her brother wanted to do it properly.
+Amr: You need a logo, a website, and a thousand boxes. Boxes are cheaper if you buy a thousand.
+Salma: Cheaper than what? I haven't sold one yet.
+N: She bought twelve boxes. She sold them to people at work, and she asked every one of them the same question.
+Salma: If you could change one thing, what would it be?
+N: She was sure they would talk about the taste. Nine of the twelve talked about the box. It was too big to finish and too plain to give as a gift.
+N: So she made a small box for four people, with a ribbon. She raised the price a little. The next thirty were gone in a week.
+Amr: And if we had bought a thousand of the big ones?
+Salma: We would be sitting on them. Literally.
+N: Now she sells three hundred a month. The logo is still a photo of her kitchen table. She says she will change it when a customer asks.
++ to do it properly = يعملها صح
++ I haven't sold one yet = لسه مابعتش ولا واحدة
++ if you could change one thing = لو تقدر تغيّر حاجة واحدة
++ too plain to give as a gift = سادة زيادة على إنها تبقى هدية
++ the next thirty were gone in a week = التلاتين اللي بعدهم خلصوا في أسبوع
+? What did most customers want to change? | The box | The taste | The website
+? Why was it good that she bought only twelve? | She learned before she spent much | They were cheaper | She had no friends
+> You want to test a business idea with very little money. Explain your first three steps.
+
+# biz-4 | web | A melon that changed medicine | شمامة غيّرت الطب | 3 | إزاي البنسلين اتحوّل من اكتشاف في معمل لإنتاج بكميات كبيرة. | Facts from the U.S. Department of Agriculture, Agricultural Research Service. Retold in our own words. | https://www.ars.usda.gov/midwest-area/peoria-il/national-center-for-agricultural-utilization-research/docs/penicillin-opening-the-era-of-antibiotics/
+N: Everybody knows that Alexander Fleming discovered penicillin in 1928. Fewer people know the second half of the story. For years, nobody could make enough of it.
+N: In 1941 two scientists from Oxford took the problem to America. They were sent to a government laboratory in Peoria, a farming city in Illinois.
+N: The people there knew a lot about corn. When you process corn, you get a thick liquid that nobody really wanted. A chemist called Andrew Moyer fed it to the mold. The mold loved it, and the yield went up more than ten times.
+N: The next problem was space. The mold only grew on the surface, so it needed thousands of flat bottles. The team learned to grow it deep inside big tanks, with air pumped through the liquid.
+N: Then they looked for a stronger mold. They searched all over the world. The best one came from a rotten melon in a market in Peoria, close to the laboratory.
+N: So the discovery was one part of the work. Making it at scale needed waste from corn processing, better tanks, and a lot of patience. If you work in production, this is your story too.
++ the second half of the story = النص التاني من الحكاية
++ nobody could make enough of it = ماحدش عرف يعمل منه كمية كفاية
++ the yield went up = الإنتاجية زادت
++ they searched all over the world = دوّروا في العالم كله
++ making it at scale = إنك تنتجه بكميات كبيرة
+? What helped the mold grow better? | A liquid left over from corn | Cold water | Sunlight
+? Where did the best mold come from? | A melon from a local market | Oxford | The Moon
+> Explain the difference between discovering something and producing it at scale.
+
+# biz-5 | story | The customer who left | العميل اللي مشي | 2 | عميل قديم مشي وماحدش سأله ليه.
+N: Mister Fathy had bought from the same shop for nine years. In October he stopped.
+N: Nobody noticed until January, when Heba was looking at the sales list.
+Heba: Where is Mister Fathy? He used to order every month.
+Wael: Maybe he found a cheaper place. People only care about the price.
+N: Heba didn't like that answer, so she called him.
+Heba: Good morning, Mister Fathy. This isn't a sales call. I noticed that you left, and I'd like to know what we did wrong.
+N: He was quiet for a moment.
+Fathy: You're the first person who asked. It wasn't the price. In September I called twice about a wrong invoice. Both times somebody promised to call me back.
+Heba: And nobody did.
+Fathy: Nobody did. I don't mind mistakes. I mind waiting.
+N: She fixed the invoice in ten minutes, while he was still on the line. She didn't ask him to come back.
+N: Then she wrote every open promise on the wall. A name, a date, a phone number. There were twenty-six. They closed them all in one week.
+N: Mister Fathy ordered again in February. He never mentioned the price.
+Wael: So what do people care about?
+Heba: That we do what we said.
++ nobody noticed until January = ماحدش خد باله لحد يناير
++ what we did wrong = إحنا غلطنا في إيه
++ promised to call me back = وعد إنه يكلمني تاني
++ I don't mind mistakes = الغلط مش مضايقني
++ we do what we said = نعمل اللي قلنا عليه
+? Why did Mister Fathy leave? | Nobody called him back | The price was too high | He moved away
+? What did Heba write on the wall? | Every open promise | The prices | Her name
+> Call a customer who stopped buying from you. Ask what went wrong, and promise one thing.

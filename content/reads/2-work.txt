@@ -1,0 +1,103 @@
+@ work | Work and meetings | الشغل والاجتماعات | Updates, disagreements, emails that go wrong, and people from other countries.
+
+# work-1 | words | A meeting that ends on time | اجتماع بيخلص في ميعاده | 1 | كلمات أي اجتماع: أجندة، قرار، مين هيعمل إيه.
+N: A good meeting starts before the meeting. Someone sends a short agenda, so nobody is surprised.
+N: The first minute matters. Say why we are here, and what we need to decide.
+N: During the meeting, stick to the agenda. If a new topic comes up, write it down and say, let's take this offline.
+N: Some people talk a lot, and some say nothing. A good host asks the quiet ones directly. You can say, I would like to hear from Sara on this.
+N: Before you close, wrap up. Repeat every decision, and give each action an owner and a due date. An action without a name belongs to nobody.
+N: Then finish five minutes early. People will remember you for it.
++ stick to the agenda = خلّينا في الأجندة
++ if a new topic comes up = لو موضوع جديد ظهر
++ let's take this offline = نتكلم فيها بعد الاجتماع
++ I would like to hear from = عايز أسمع رأي
++ an owner and a due date = مسؤول وميعاد تسليم
+? What should you do with a new topic? | Write it down for later | Discuss it for an hour | Ignore it
+? What does every action need? | An owner and a due date | A budget | A long email
+> Open a meeting in thirty seconds. Say why you are here and what you need to decide.
+
+# work-2 | talk | Saying no to your manager | تقول لأ لمديرك بذوق | 2 | المدير عايز حاجة بكرة، وإنت عندك أولويات.
+Julie: Do you have a minute? I need the full report by tomorrow morning.
+You: I want to help. Can I check what you need it for?
+Julie: The director asked about it. He has a call at eleven.
+You: I see. The full report needs two days, because half of the data is still missing.
+Julie: Two days is too late. Is there anything you can do?
+You: I can give you one page with the three main numbers tonight. The full report can follow on Thursday.
+Julie: Would one page be enough for the call?
+You: I think so. He usually asks about cost, time, and risk. I will cover those three.
+Julie: And what about the audit file you are working on?
+You: That is the trade-off. If I do the page tonight, the audit file moves to tomorrow afternoon. Are you okay with that?
+Julie: Yes, that works for me. Go ahead.
+You: Perfect. You will have it before eight.
++ do you have a minute = عندك دقيقة؟
++ can I check what you need it for = ممكن أعرف محتاجه في إيه؟
++ the full report can follow on Thursday = التقرير الكامل يجي بعده الخميس
++ that is the trade-off = دي المقايضة
++ that works for me = مناسب ليا
+? What does he offer for tonight? | One page with three numbers | The full report | Nothing
+? What happens to the audit file? | It moves to tomorrow afternoon | It is cancelled | Julie does it
+> Your manager asks for something impossible by tomorrow. Say no, and offer something else.
+
+# work-3 | story | Reply all | رد على الكل | 2 | نور بعتت رد غلط لكل الناس، واتصرفت صح.
+N: Nour read the email twice. The supplier had changed the delivery date again, for the third time.
+N: She was tired, and she typed fast. These people have no idea what they are doing. Then she pressed send.
+N: Two seconds later her stomach dropped. She had not replied to Omar. She had replied to all.
+Omar: Nour, did you mean to send that to everyone?
+Nour: No. The supplier is on that email. What do I do now?
+Omar: You have two choices. Hide, or call them before they call you.
+N: She wanted to hide. Instead, she picked up the phone.
+Nour: Good afternoon, Anna. I sent an email a minute ago, and it was not professional. I am sorry.
+Anna: Yes, I'm looking at it now.
+Nour: I was frustrated about the date, but that is no excuse. You deserve a better message.
+N: There was a long silence.
+Anna: Honestly, I'm frustrated too. Our factory lost a machine, and nobody told you the real reason. That's on us.
+N: They talked for twenty minutes. It was the first open conversation they had ever had. By the end they had a date that both of them believed.
+N: Nour still writes angry emails sometimes. But now she leaves the address line empty until the next morning.
++ did you mean to = كنت تقصد
++ that is no excuse = ده مش عذر
++ she picked up the phone = مسكت التليفون واتصلت
++ that's on us = دي غلطتنا إحنا
++ it was not professional = ماكانش أسلوب محترف
+? What was her mistake? | She replied to everyone | She forgot the date | She called the wrong person
+? What did she do about it? | She called and said sorry | She waited a week | She blamed Omar
+> Say sorry for a mistake at work, without excuses, and say what you will do next.
+
+# work-4 | web | When does a problem snowball? | المشكلة لما تكبر زي كورة التلج | 2 | معنى كلمة snowball وإزاي تستخدمها. من موقع صوت أمريكا لتعليم الإنجليزي. | "When Does a Problem 'Snowball'?" by Anna Matteo, VOA Learning English, December 16, 2023. Public domain, shortened. | https://learningenglish.voanews.com/a/when-does-a-problem-snowball-/7398657.html
+N: A snowball might hurt a bit, but it would not cause a lot of damage. But imagine that snowball rolling down a hill. As it rolls, it picks up more and more snow. It gets bigger and bigger until it crashes into something and causes damage!
+N: And that gives us "snowball" as a verb.
+N: If something like a project, campaign, or business snowballs, its progress rapidly increases and grows.
+N: However, when we use this expression the ending results are usually not good. Something that snowballs in a bad way goes downhill quickly. For example, when we do not take care of small problems, they can snowball into bigger ones.
+N: Next, let's talk about the expression snowball effect.
+N: A snowball effect is a situation where one action or event causes many other similar actions or events. And these actions or events grow and grow bigger and more problematic, just like a snowball rolling down a hill.
+N: A snowball effect is similar to a chain of events. However, with a chain of events, one thing leads to another. But these events do not necessarily intensify or grow bigger.
++ it picks up more and more snow = بتلم تلج أكتر وأكتر
++ goes downhill quickly = بتسوء بسرعة
++ they can snowball into bigger ones = ممكن تكبر وتبقى مشاكل أكبر
++ a chain of events = سلسلة أحداث
++ one thing leads to another = حاجة بتجر حاجة
+? When we say a problem snowballs, it usually | gets worse quickly | goes away | stays the same
+? In a simple chain of events, the events | do not always grow bigger | always grow bigger | never stop
+> Describe a small problem at work that snowballed.
+
+# work-5 | story | The silent engineer | المهندس الساكت | 2 | ياسين فاهم كل حاجة وساكت في الاجتماع، لحد ما اتكلم.
+N: Yassin understood every word in the Monday call. The problem was his mouth. By the time he built the sentence in his head, the topic had changed.
+N: In March they discussed a new filling machine. The team in Lyon wanted the big model.
+N: Yassin knew the big model would not go through the door of the room. He had measured it himself. He waited for someone else to say it. Nobody did.
+Claire: Good. If there are no other comments, let's move forward.
+N: His heart was beating fast. He forgot about grammar.
+Yassin: Sorry, can I jump in? One problem. The door.
+Claire: The door?
+Yassin: The door is two meters. The machine is two meters thirty. It does not enter.
+N: Nobody laughed. Nobody noticed the grammar. Three people opened the drawing at the same time.
+Claire: He's right. We would have found out on delivery day. Yassin, thank you. Can you send us the measurements?
+Yassin: Yes. You will have them in ten minutes.
+N: After the call his manager walked past his desk. He put one hand on his shoulder and said only four words. Speak earlier next time.
+N: Yassin wrote three phrases on a small card and kept it next to his screen. Can I jump in. I see one problem. Can I suggest something. He used one of them every week.
++ by the time = على ما
++ let's move forward = يلا نكمّل
++ can I jump in = ممكن أقاطع؟
++ we would have found out = كنا هنكتشف
++ can I suggest something = ممكن أقترح حاجة؟
+? What did Yassin know? | The machine was too big for the door | The machine was too expensive | The team was late
+? What did people think about his grammar? | They did not notice it | They laughed | They corrected it
+> You see a problem in a meeting. Jump in, say the problem in one sentence, and suggest one thing.

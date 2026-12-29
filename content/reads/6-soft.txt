@@ -1,0 +1,107 @@
+@ soft | Soft skills | المهارات الشخصية | Feedback, listening, staying calm, and leading people.
+
+# soft-1 | words | Feedback people can use | فيدباك ينفع يتعمل بيه حاجة | 1 | إزاي تقول ملاحظة من غير ما تجرح.
+N: Good feedback is specific. If you say, you are careless, that helps nobody. If you say, the last two reports had the wrong date, that is something a person can fix.
+N: Talk about what happened, not about who they are. Describe the situation, what the person did, and the effect it had.
+N: Say it soon, and say it in private. Praise can be public. Criticism should not be.
+N: Ask before you advise. A simple question like, how do you see it, often saves you ten minutes of talking. Sometimes you find out that you were wrong.
+N: And when somebody gives you feedback, don't defend yourself. Say thank you, and ask for an example. You don't have to agree. You only have to understand.
++ something a person can fix = حاجة الواحد يقدر يصلّحها
++ the effect it had = التأثير اللي عملته
++ say it in private = قولها بينك وبينه
++ how do you see it = إنت شايفها إزاي؟
++ don't defend yourself = ماتدافعش عن نفسك
+? Good feedback is about | what happened | a person's character | old mistakes from last year
+? What should you do when you get feedback? | Say thank you and ask for an example | Explain why it is wrong | Leave the room
+> Give feedback to someone who comes late. Describe the situation, the effect, and ask how he sees it.
+
+# soft-2 | talk | He is good, but he is late | شاطر بس بيتأخر | 2 | مكالمة صعبة مع واحد من فريقك.
+You: Thanks for coming, Adam. I want to talk about the mornings.
+Adam: Okay. Did something happen?
+You: This week you arrived after eight on three days. On Tuesday the line waited for you for twenty-five minutes.
+Adam: I know. I'm sorry. The traffic is terrible.
+You: It is. But I have a feeling there is more to it. How are things?
+Adam: Honestly? My mother is in hospital. I take my daughter to school now, and the school opens at half past seven.
+You: I'm sorry to hear that. I wish you had told me.
+Adam: I didn't want it to look like an excuse.
+You: It isn't an excuse. It's information. Let's find something that works for you and for the line.
+Adam: If I started at half past eight, I could stay later.
+You: Could you swap the first hour with Samir for the next month?
+Adam: He would do it. I helped him last summer.
+You: Good. Talk to him today and let me know. And Adam, if anything changes, tell me early. That is all I ask.
+Adam: I will. Thank you for asking.
++ I have a feeling there is more to it = حاسس إن الموضوع أكبر من كده
++ I'm sorry to hear that = زعلت لما سمعت كده
++ I wish you had told me = ياريتك كنت قلتلي
++ something that works for you = حاجة تناسبك
++ that is all I ask = ده كل اللي بطلبه
+? Why is Adam late? | He takes his daughter to school | He sleeps too much | He has another job
+? What is the solution? | He swaps the first hour with Samir | He leaves the company | He moves house
+> Start a difficult conversation with someone in your team. Give facts first, then ask a question.
+
+# soft-3 | story | The new team leader | قائدة الفريق الجديدة | 2 | هدى بقت مديرة أصحابها، وأول شهر كان صعب.
+N: On Sunday Hoda was one of the team. On Monday she was their boss.
+N: She wanted to prove herself, so she did everything. She checked every report, answered every call, and fixed every problem. She went home at nine, and the team went home at four.
+N: After a month she was exhausted, and nobody was happy. Her old manager, Frank, invited her for coffee.
+Frank: Who is the best technician in your team?
+Hoda: Me, I think.
+Frank: That was your old job. What did your team learn this month?
+N: She didn't have an answer.
+Frank: When they bring you a problem, what do you say?
+Hoda: I tell them the solution. It's faster.
+Frank: It's faster today. Next time, ask what they would do. Then be quiet for ten seconds. It'll feel like an hour.
+N: The next day Mina came with a problem on line four.
+Mina: The pressure is dropping. What should I do?
+N: Hoda knew the answer. She held on to her cup.
+Hoda: What would you do?
+N: One second. Five seconds. Eight.
+Mina: I'd check the valve first. If it's fine, I'd look for a leak.
+Hoda: Go for it. Tell me what you find.
+N: It was the valve. Mina came back smiling, and for the first time in a month, Hoda went home at four.
++ she wanted to prove herself = كانت عايزة تثبت نفسها
++ what would you do = إنت لو مكاني هتعمل إيه؟
++ I'd check the valve first = هبص على المحبس الأول
++ go for it = يلا اعملها
++ for the first time in a month = لأول مرة من شهر
+? What was Hoda's mistake in the first month? | She solved everything herself | She was too quiet | She went home early
+? What was Frank's advice? | Ask what they would do, then wait | Work until nine | Find a new team
+> Someone from your team brings you a problem. Don't give the answer. Ask questions until he finds it.
+
+# soft-4 | web | Calm voices, five minutes | هدوء في خمس دقايق | 3 | الطيارة اللي نزلت في نهر هدسون: كلام قصير وواضح تحت ضغط. | Facts from the FAA lessons-learned page on US Airways Flight 1549. Retold in our own words. | https://www.faa.gov/lessons_learned/transport_airplane/accidents/N160US
+N: On January fifteenth, 2009, a plane took off from New York with a hundred and fifty-five people on board. Less than two minutes later it hit a flock of large birds. Both engines lost almost all their power.
+N: The first officer was flying. The captain took over with two words. My aircraft. The first officer didn't argue. He opened the emergency checklist and started reading.
+N: The controller on the ground offered one runway, and then another. The captain answered with one word. Unable. When there was no more time, he said where they were going to be. In the Hudson.
+N: To the passengers he said a few words only. This is the captain, brace for impact.
+N: The whole flight took about five minutes. The plane landed on the river, and everybody got out alive.
+N: Investigators praised the way the two pilots worked together. Listen to how they did it. One person decides, and the other one helps. Short words. No blame. No long explanations.
+N: You will probably never land on a river. But one day the line will stop, the phone will ring, and five people will talk at once. Lower your voice, and say who does what.
++ the captain took over = الكابتن استلم القيادة
++ there was no more time = مابقاش فيه وقت
++ everybody got out alive = كلهم طلعوا عايشين
++ five people will talk at once = خمسة هيتكلموا مع بعض
++ say who does what = قول مين يعمل إيه
+? What did the captain say to take control? | My aircraft | Help me | Be quiet
+? Which style worked in the crisis? | Short, clear words | Long explanations | Loud arguments
+> The line stops and everyone is talking. Take control in four short sentences.
+
+# soft-5 | story | The presentation without slides | برزنتيشن من غير سلايدز | 2 | الكهربا قطعت وهو على المسرح.
+N: Ziad had forty slides and twenty minutes. He had practiced for a week, mostly reading the text on the screen.
+N: There were sixty people in the room, and half of them were from other countries. He pressed the button. The first slide appeared, then the lights went out.
+Host: I'm so sorry. The power is out. We can wait, or you can start without it.
+N: Ziad looked at the dark screen. All his sentences were in there.
+Ziad: Okay. Let me ask you something. Who here has been woken up by a phone call from the factory?
+N: Hands went up. People laughed.
+Ziad: Mine was at three in the morning, in February. I drove for an hour in the rain. When I arrived, the problem was a loose cable. Ten seconds of work.
+N: He told them how he had felt, and what he decided on the way home. Then he told them about the sensors, the first failure, and the second try that worked. He only remembered three numbers, so he only used three numbers.
+N: He spoke for eleven minutes. When the lights came back, nobody looked at the screen.
+Lucia: That was the best talk today. Can you send me the slides?
+Ziad: I can. But I think you already have the important part.
+N: On the plane home he opened the file and deleted thirty-four slides.
++ the lights went out = النور قطع
++ let me ask you something = خلّيني أسألكم حاجة
++ a loose cable = سلك سايب
++ the second try that worked = المحاولة التانية اللي نجحت
++ you already have the important part = المهم وصلك خلاص
+? Why did he speak without slides? | The power went out | He forgot his laptop | He didn't like them
+? What did he do on the plane? | He deleted most of his slides | He wrote a long report | He slept
+> Start a presentation without slides. Open with a question, then tell a one-minute story.
