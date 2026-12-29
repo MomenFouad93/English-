@@ -1,4 +1,4 @@
-const C='sa-shell-2026-12-29-832c08a',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','fonts/fira-Regular.woff','fonts/fira-SemiBold.woff','fonts/fira-ExtraBold.woff'];
+const C='sa-shell-2026-12-29-dc1b5d9',F=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png','fonts/fira-Regular.woff','fonts/fira-SemiBold.woff','fonts/fira-ExtraBold.woff'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith('sa-shell-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);
