@@ -15,9 +15,20 @@ function sound(o){const O=x=>x&&typeof x==='object'&&!Array.isArray(x),N=x=>type
   return O(o)&&o.v===1&&O(o.items)&&Object.values(o.items).every(m=>O(m)&&N(m.l)&&m.l>=0&&m.l<=7&&N(m.due))&&Array.isArray(o.own)&&o.own.every(x=>O(x)&&typeof x.p==='string'&&/^own-[a-z0-9]+$/.test(x.id))
     &&O(o.days)&&Object.values(o.days).every(O)&&(o.check===undefined||Array.isArray(o.check))&&(o.course==null||(O(o.course)&&O(o.course.done)&&O(o.course.exam)&&N(o.course.from)&&(o.course.at==null||(O(o.course.at)&&Object.values(o.course.at).every(x=>O(x)&&N(x.u)&&N(x.n)&&(x.s==null||Array.isArray(x.s)))))))&&(o.acc==null||(O(o.acc)&&O(o.acc.done)&&O(o.acc.best)))&&(o.read==null||(O(o.read)&&Object.values(o.read).every(N)))&&(o.flu==null||(Array.isArray(o.flu)&&o.flu.every(f=>O(f)&&N(f.t)&&(f.k==='fast'?N(f.start):N(f.rate)&&N(f.longest)&&N(f.ppm)))))&&(o.set===undefined||(O(o.set)&&(o.set.focus===undefined||(Array.isArray(o.set.focus)&&o.set.focus.length>0))))}
 /* a backup from outside: only his own phrases may hold free text, the rest is ids and numbers */
-const plain=o=>{let ok=true;JSON.stringify(o,(k,v)=>{if(k==='own')return;if(/[<>"&]/.test(k)||(typeof v==='string'&&/[<>"&]/.test(v)))ok=false;return v});return ok};
-function load(){let s;try{s=JSON.parse(localStorage.getItem('sa1')||'null')}catch(e){}if(s&&!sound(s))s=null;
-  s=Object.assign(JSON.parse(JSON.stringify(DEF)),s||{});s.set=Object.assign({},DEF.set,s.set);if(!s.course){s.course={done:{},exam:{},from:1};s.set.mode='course'}if(!s.course.at)s.course.at={};if(!s.acc)s.acc={done:{},best:{}};if(!Array.isArray(s.flu))s.flu=[];if(!s.read)s.read={};if(s.set.mode==='recall')s.set.mode='mixed';return s}
+const plain=o=>{let ok=true;JSON.stringify(Object.assign({},o,{own:0}),(k,v)=>{if(/[<>"&]/.test(k)||(typeof v==='string'&&/[<>"&]/.test(v)))ok=false;return v});return ok};
+/* one damaged part must not wipe the rest: the good parts stay, and the raw text is kept in sa1-damaged */
+function mend(s){const g=JSON.parse(JSON.stringify(DEF));if(s&&typeof s==='object')for(const k of Object.keys(s)){
+    if((k==='items'||k==='days')&&s[k]&&typeof s[k]==='object'){for(const i of Object.keys(s[k]))if(sound(Object.assign({},g,{[k]:{[i]:s[k][i]}})))g[k][i]=s[k][i]}
+    else if((k==='own'||k==='flu')&&Array.isArray(s[k]))g[k]=s[k].filter(x=>sound(Object.assign({},g,{[k]:[x]})));
+    else if(sound(Object.assign({},g,{[k]:s[k]})))g[k]=s[k]}return g}
+/* values from a file or an old version that would stop the app from opening are put back to normal */
+function tidy(s){const num=v=>Number.isInteger(v)&&v>=0,one=(k,l)=>{if(!l.includes(s.set[k]))s.set[k]=DEF.set[k]};
+  one('min',[5,10,15,20,30,45]);one('rate',[.85,1,1.15,1.3]);one('gap',['short','normal','long']);one('mode',['course','mixed','accent','shadow','dialogue','own']);
+  s.dlg=num(s.dlg)?s.dlg:0;['best','talk','light'].forEach(k=>{if(k in s&&!num(s[k]))delete s[k]});if(!num(s.course.from)||s.course.from<1)s.course.from=1;
+  if(s.ear&&Object.values(s.ear).some(v=>!num(v)))delete s.ear;if(s.pend&&!(Array.isArray(s.pend.ids)&&Array.isArray(s.pend.asked)))delete s.pend;
+  s.own=s.own.map(o=>{const t=k=>typeof o[k]==='string'?o[k].slice(0,300):'';return {id:o.id,p:t('p'),ar:t('ar'),s:t('s'),cue:t('cue')}});return s}
+function load(){let s,raw=null;try{raw=localStorage.getItem('sa1');s=JSON.parse(raw||'null')}catch(e){}if(raw&&!sound(s)){try{localStorage.setItem('sa1-damaged',raw)}catch(e){}s=mend(s)}
+  s=Object.assign(JSON.parse(JSON.stringify(DEF)),s||{});s.set=Object.assign({},DEF.set,s.set);if(!s.course){s.course={done:{},exam:{},from:1};s.set.mode='course'}if(!s.course.at)s.course.at={};if(!s.acc)s.acc={done:{},best:{}};if(!Array.isArray(s.flu))s.flu=[];if(!s.read)s.read={};if(s.set.mode==='recall')s.set.mode='mixed';return tidy(s)}
 function save(){if(demo)return;try{localStorage.setItem('sa1',JSON.stringify(S))}catch(e){toast('Your progress could not be saved. Free some space on the phone.')}}
 const day=()=>S.days[E.dayKey()]||(S.days[E.dayKey()]={min:0,say:0,rev:0,fresh:0,spk:0});
 const bank=[],byId={};
@@ -307,7 +318,8 @@ function finish(done){
 
 /* ---------- microphone ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-let srBad=!SR,srUsed=0,srNow=null;
+let srBad=!SR,srNet=false,srUsed=0,srNow=null;
+addEventListener('online',()=>{if(srNet)srNet=srBad=false});
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 /* stopping early can trigger the iPhone bug, so there it is done only when the screen is left */
 const unlisten=left=>{const r=srNow;if(r&&(left||!IOS)){srNow=null;try{r.abort()}catch(e){}if(r.done)r.done({fail:'quiet'})}}; // leaving is not a fault of the recognition, so its watchdog ends here
@@ -324,7 +336,7 @@ async function listen(maxMs){
     try{r=new SR();r.lang='en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=4;
       r.onresult=e=>{let t='',f=false,a=[];for(const x of e.results){t+=x[0].transcript+' ';if(x.isFinal){f=true;for(let i=0;i<x.length;i++)a.push(x[i].transcript)}}
         last=t.trim();const live=$('#heard');if(live)live.textContent=last;if(f)end({text:last,alts:e.results.length===1?a:[last]})};
-      r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){srBad=true;end({fail:'denied'})}else if(e.error==='no-speech')end({fail:'quiet'});else if(e.error!=='aborted')end(last?{text:last,alts:[last]}:{fail:'quiet'})};
+      r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'){srBad=true;end({fail:'denied'})}else if(e.error==='no-speech')end({fail:'quiet'});else if(e.error==='network'&&!last){srNet=srBad=true;end({fail:'net'})}else if(e.error!=='aborted')end(last?{text:last,alts:[last]}:{fail:'quiet'})};
       r.onend=()=>end(last?{text:last,alts:[last]}:{fail:'quiet'});
       r.done=end;r.start();srNow=r;
     }catch(e){srBad=true;end({fail:'stuck'})}
@@ -584,7 +596,7 @@ function fromArabic(box,q,o){
   const next=ok=>{const x=q[i];if(ok)good++;else miss.push(x);if(mem(x.id)&&mem(x.id).l){if(!ok||E.isDue(mem(x.id)))S.items[x.id]=E.grade(mem(x.id),ok?2:0)}else S.items[x.id]=E.driveMark(mem(x.id),false);day().rev++;save();hush();i++;face()};
   async function mic(){if(busy)return;hush();if(srBad){day().say++;save();res();return}const n=++tk;busy=true;const b=box.querySelector('[data-b=mic]');b.disabled=true;b.innerHTML=ico.mic+'Listening';
     const r=await listen(4500+q[i].p.length*90);if(!live(n))return;busy=false;
-    if(r.fail){toast(r.fail==='quiet'?'I did not hear anything. Tap and speak right away.':r.fail==='denied'?'The microphone is blocked. Allow it in your browser settings.':'Speech recognition is not answering. Judge yourself this time.');face();return}
+    if(r.fail){toast(r.fail==='quiet'?'I did not hear anything. Tap and speak right away.':r.fail==='denied'?'The microphone is blocked. Allow it in your browser settings.':r.fail==='net'?'Speech recognition needs the internet. Judge yourself this time.':'Speech recognition is not answering. Judge yourself this time.');face();return}
     let best=null;for(const a of r.alts.concat(r.text)){const c=E.compare(q[i].p,a);if(!best||c.score>best.score)best=Object.assign(c,{t:a})}day().say++;save();res(best,best.t)}
   box.onclick=e=>{const b=e.target.closest('[data-b]');if(!b)return;const a=b.dataset.b;if(a!=='mic'){tk++;busy=false}
     if(a==='mic'||a==='re'){if(a==='re')face();mic()}if(a==='q'){hush();face();play(q[i].id+'.q')}if(a==='p')play(q[i].id+'.p');if(a==='pass'){hush();res(null,'',true)}if(a==='ok')next(true);if(a==='no')next(false)};
@@ -725,7 +737,7 @@ after.drill=one=>{
     const x=q[i];shell(`<section class="sign"><div><p class="big">${h(target())}</p>${full?'':ar(x.ar)}</div></section>`,
      `<div class="row"><button class="btn" data-b="hear">${ico.play}Listen</button><button class="btn" data-b="slow">Slowly</button></div>
       <button class="btn yes wide mt" data-b="mic" style="min-height:72px;font-size:20px">${ico.mic}${srBad?'Record yourself':'Say it'}</button><p id="heard" class="soft mt" aria-live="polite"></p>
-      ${srBad?`<p class="soft small">${SR?'Speech recognition is not answering on this phone right now, so you record and compare. Closing and reopening the app usually fixes it.':'This browser has no speech recognition, so you record and compare.'}</p>`:`<label class="sw" style="padding:10px 0"><span>Hands-free<br><span class="soft small">It plays, listens, checks you and moves on by itself.</span></span><input type="checkbox" data-b2="auto" ${auto?'checked':''}></label>`}
+      ${srBad?`<p class="soft small">${srNet?'Speech recognition needs the internet, so for now you record and compare.':SR?'Speech recognition is not answering on this phone right now, so you record and compare. Closing and reopening the app usually fixes it.':'This browser has no speech recognition, so you record and compare.'}</p>`:`<label class="sw" style="padding:10px 0"><span>Hands-free<br><span class="soft small">It plays, listens, checks you and moves on by itself.</span></span><input type="checkbox" data-b2="auto" ${auto?'checked':''}></label>`}
       <button class="btn wide" data-b="skip">Skip</button>`);
   }
   function step(good){ // phrase, then the full sentence, then the next phrase
@@ -737,7 +749,7 @@ after.drill=one=>{
     if(srBad){auto=false;return record(n)}
     busy=true;const b=box.querySelector('[data-b=mic]');b.innerHTML=ico.mic+'Listening';b.disabled=true;
     const r=await listen(2500+target().length*90);if(!live(n))return;busy=false;
-    if(r.fail){if(r.fail==='quiet')toast('I did not hear anything. Tap and speak right away.');else if(r.fail==='denied')toast('The microphone is blocked. Allow it in your browser settings.');else toast('Speech recognition is not answering. Switched to record and compare.');if(auto&&(r.fail!=='quiet'||++tries>=3)){auto=false;tries=0}face();if(auto)run();return}
+    if(r.fail){if(r.fail==='quiet')toast('I did not hear anything. Tap and speak right away.');else if(r.fail==='denied')toast('The microphone is blocked. Allow it in your browser settings.');else toast(r.fail==='net'?'Speech recognition needs the internet. Switched to record and compare.':'Speech recognition is not answering. Switched to record and compare.');if(auto&&(r.fail!=='quiet'||++tries>=3)){auto=false;tries=0}face();if(auto)run();return}
     let best=null;for(const a of r.alts.concat(r.text)){const c=E.compare(target(),a);if(!best||c.score>best.score)best=Object.assign(c,{t:a})}
     day().say++;save();const good=best.score>=(full?.75:.85);tries++;
     shell(`<section class="sign ${good?'go':''}"><div><p>${good?'Clear':best.score>=.5?'Almost':'Not yet'}</p><p class="big">${Math.round(best.score*100)}%</p></div></section><p class="words">${best.words.map(w=>`<span class="${w.ok?'y':'n'}">${h(w.w)}</span>`).join(' ')}</p><p class="soft mt">I heard: ${h(best.t)}</p>`,
@@ -783,7 +795,7 @@ function role(){
     if(a==='ok'){hush();const k=i;busy=true;if(!srBad||hint<2){box.querySelectorAll('button').forEach(x=>x.disabled=true)}await play(`dlg-${d.id}.${k}`);busy=false;if(!alive)return;i++;hint=0;next()}
     if(a==='mic'){hush();if(srBad){day().say++;save();hint=2;turn();play(`dlg-${d.id}.${i}`);return}
       busy=true;b.innerHTML=ico.mic+'Listening';const r=await listen(3500+d.lines[i][1].length*90);busy=false;if(!alive)return;
-      if(r.fail){toast(r.fail==='quiet'?'I did not hear anything. Tap and speak right away.':'Speech recognition is not answering. Say it, then tap I said it.');turn();return}
+      if(r.fail){toast(r.fail==='quiet'?'I did not hear anything. Tap and speak right away.':r.fail==='net'?'Speech recognition needs the internet. Say it, then tap I said it.':'Speech recognition is not answering. Say it, then tap I said it.');turn();return}
       day().say++;save();const c=Object.assign(E.compare(d.lines[i][1],r.text),{t:r.text});sum+=c.score;n++;turn(c)}};
   box.scrollIntoView({block:'start'});next();
 }
@@ -945,8 +957,9 @@ const act={
   voice(d){if(D)return;hush();S.set[d.k]=d.v;save();const keep=new Set(myPacks());Object.keys(packs).forEach(p=>{if(!keep.has(p))delete packs[p]});const y=scrollY;draw();scrollTo(0,y);const f=document.querySelector(`[data-a=voice][data-v="${d.v}"]`);if(f)f.focus({preventScroll:true})},
   async offline(d,b){if(saving)return;saving=true;b.disabled=true;let ks,n;
     try{do{ks=myPacks();n=0;for(const p of ks){if(b.isConnected)b.textContent=`Saving ${++n} of ${ks.length}`;else ++n;const had=packs[p];await getPack(p);if(!had&&!D)delete packs[p]}}while(ks.join()!==myPacks().join()); // he may choose another voice while it runs
+      let lost=0;try{const c=await caches.open(AC),k=(await c.keys()).map(r=>r.url);lost=ks.filter(p=>!k.some(u=>u.endsWith(url(p)))).length}catch(e){lost=ks.length}
       if(!demo)try{const c=await caches.open(AC),keep=new Set(ks.map(p=>new URL(url(p),location.href).href));for(const r of await c.keys())if(!keep.has(r.url))await c.delete(r)}catch(e){} // voices he no longer uses would fill the phone
-      try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}toast('Your voices are saved.')}
+      try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}toast(lost?`${lost} voice files could not be saved. Free some space on the phone, then try again.`:'Your voices are saved.')}
     catch(e){toast('The download stopped. Check the internet and try again.')}saving=false;if(!D&&(view==='settings'||view==='voices')){const y=scrollY;draw();scrollTo(0,y)}},
   export(){if(demo){toast('Leave the example first.');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'}));a.download=`say-again-backup-${E.dayKey()}.json`;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)},
   import(){if(demo){toast('Leave the example first.');return}$('#imp').click()}

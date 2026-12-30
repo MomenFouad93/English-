@@ -9,6 +9,9 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 - Own phrases use the phone voice (screen on). To give them recorded voices, add them to a pack in `content/packs`.
 
 - Security (2026-12-29): `tools/build.py` writes a policy with the hashes of the two scripts, so nothing else can run in the page. Keep it. A restored backup may hold free text only in `own` (`plain()` in `src/app.js`).
+- Saved state (2026-12-30): `load()` keeps every good part of a damaged state (`mend()`), puts the raw text aside in localStorage `sa1-damaged`, and `tidy()` puts back values that would stop the app from opening. A new field in `S` that is checked by `sound()` needs nothing else.
+- Speech recognition error `network` = no internet: said plainly, record and compare until the phone is online again (`srNet`). "Your voices are saved" appears only when all files are really in the cache.
+- Test: `python3 test/e2e_safe.py`. Full check on 2026-12-30: all 551 screens on phone and laptop, every clip id against the files in all 8 voice pairs, update from the last published version, lock-screen handlers. No text was changed, so nothing has to be recorded again.
 
 ## The course
 - 8 levels x 5 lessons in `content/course/l1..l8.json` (format in `SPEC.md` there, checker `tools/course_check.py`). Engine: `lesson()` in `src/engine.js`. Learner speaks about half of the time (he asked to speak a lot).
@@ -50,7 +53,7 @@ Owner: Momen (iPhone 14 Pro Max, iOS 26). Live: https://momenfouad93.github.io/E
 ## Update steps
 1. Content change: edit `content/`, run `python3 tools/clips.py`, push main. GitHub Actions records only new clips and commits `audio/`.
 2. Read `audio/report.json` (speech-to-text check) for clips with low `r`.
-3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`; `python3 test/e2e_time.py`; `python3 test/e2e_voices.py`; `python3 test/e2e_stories.py`.
+3. `node test/engine.test.js`; `python3 tools/build.py`; `python3 test/e2e.py`; `python3 test/e2e_course.py`; `python3 test/e2e_accent.py [mic.wav]`; `python3 test/e2e_time.py`; `python3 test/e2e_voices.py`; `python3 test/e2e_stories.py`; `python3 test/e2e_safe.py`.
 4. `tools/publish.sh "message"` (pushes `dist/` to `gh-pages`). Installed copies compare `version.json` when opened and reload by themselves.
 
 ## Not verified on a real iPhone
